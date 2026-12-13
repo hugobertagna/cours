@@ -1,0 +1,942 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:50;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#0b0b10;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)">← Tous les cours</a>
+<title>Cloud &amp; Virtualisation — Révisions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: en-tête, onglets par thème (défilement horizontal), fiches de notions, tableaux, onglet Commandes, puis quiz technique à correction immédiate */
+:root{
+  --bg:#f2f4f3; --surface:#ffffff; --fg:#15211d; --muted:#55645e; --line:#d5dcd9;
+  --accent:#c85f00; --accent-soft:#fbe9d6; --accent-fg:#ffffff;
+  --code-bg:#e8edeb; --ok:#1f7a4d; --ok-soft:#dcf1e5; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --f-display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121816; --surface:#1b2420; --fg:#e7eeea; --muted:#9aaaa3; --line:#2e3b36;
+  --accent:#f2a04a; --accent-soft:#3a2a17; --accent-fg:#1b1208;
+  --code-bg:#242f2a; --ok:#6fd3a0; --ok-soft:#1c3a2b; --bad:#ff9a90; --bad-soft:#3d1f1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121816; --surface:#1b2420; --fg:#e7eeea; --muted:#9aaaa3; --line:#2e3b36;
+  --accent:#f2a04a; --accent-soft:#3a2a17; --accent-fg:#1b1208;
+  --code-bg:#242f2a; --ok:#6fd3a0; --ok-soft:#1c3a2b; --bad:#ff9a90; --bad-soft:#3d1f1d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--f-body);padding-inline:16px;padding-block:0 48px}
+.wrap{max-width:1040px;margin-inline:auto}
+header{padding-block:28px 12px}
+h1{font:800 clamp(2rem,6vw,3rem)/1.05 var(--f-display);margin:0 0 6px;letter-spacing:-.02em;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+nav button{flex:0 0 auto;font:600 14px var(--f-body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{padding-block:22px}
+.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+h2{font:700 1.15rem var(--f-display);margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.card h3{font:700 1rem var(--f-display);margin:0 0 4px}
+.card p{margin:0;font-size:.95rem}
+code{font:400 .86em var(--f-mono);background:var(--code-bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{font:400 13px/1.5 var(--f-mono);background:var(--code-bg);padding:12px 14px;border-radius:8px;overflow-x:auto;margin:10px 0 0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .78rem var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.yes{color:var(--ok);font-weight:600}
+.no{color:var(--accent);font-weight:600}
+/* quiz */
+.score{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-weight:600;flex-wrap:wrap}
+.bar{flex:1 1 160px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.reset,.btn{font:600 13px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:7px 12px;cursor:pointer}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.filters button{font:600 13px var(--f-body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.qs{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.qh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.tag{font:600 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tag.type{color:var(--accent)}
+.pill{margin-left:auto;font:600 .72rem var(--f-body);padding:2px 9px;border-radius:99px}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.ko{background:var(--bad-soft);color:var(--bad)}
+.qt{margin:0;font-weight:600}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{text-align:left;font:400 .95rem var(--f-body);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default;opacity:1;color:var(--fg)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fillrow input{flex:1 1 240px;min-width:0;font:400 14px var(--f-mono);padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.fb{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.good{background:var(--ok-soft)}
+.fb.bad{background:var(--bad-soft)}
+.fb.neutral{background:var(--code-bg)}
+.fb p{margin:0 0 8px}
+.fb ol,.fb ul{margin:6px 0 8px;padding-left:1.2em}
+.fb pre{background:var(--surface)}
+.link{font:600 13px var(--f-body);background:none;border:0;color:var(--accent);cursor:pointer;padding:0;margin-left:6px;text-decoration:underline}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* questions détaillées */
+details.qa{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+details.qa summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none}
+details.qa summary::before{content:"▸ ";color:var(--accent)}
+details.qa[open] summary::before{content:"▾ "}
+details.qa[open] summary{border-bottom:1px solid var(--line)}
+.qa-a{padding:4px 16px 14px;font-size:.95rem}
+.qa-a p{margin:10px 0 0}
+.qa-a ul,.qa-a ol{margin:8px 0 0;padding-left:1.3em}
+.qa-a li{margin:3px 0}
+.qa-a table{margin-top:10px;border:1px solid var(--line)}
+/* flashcards */
+.fcw{max-width:640px;margin-inline:auto}
+.fcm{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-bottom:10px}
+.fc{perspective:1200px;height:300px;cursor:pointer}
+.fci{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.fcf.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.fcf .tag{margin-bottom:10px}
+.fcf .ft{font:700 1.35rem/1.3 var(--f-display)}
+.fcf.back .ft{font:400 1rem/1.55 var(--f-body)}
+.fcr{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+@media (prefers-reduced-motion:reduce){.bar i,.fci{transition:none}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Cloud &amp; Virtualisation</h1>
+  <p>Cours 1 (virtualisation) et cours 2 (cloud et datacenter), notions des TP Proxmox 2 à 11, réponses à toutes les questions de CR, commandes, flashcards et quiz avec correction immédiate.</p>
+</header>
+<nav id="tabs" role="tablist" aria-label="Thèmes"></nav>
+<main id="view"></main>
+</div>
+
+<script>
+/* Contenu ajouté : cours 1 et 2, questions des TP 02 à 10 */
+var C1 = {id:"cours1",label:"Cours 1 · Virtualisation",intro:"Cours « Infrastructure Cloud Privé » : pourquoi virtualiser, les modes de virtualisation, les hyperviseurs, les fonctionnalités avancées, le stockage (RAID, LVM).",
+ items:[
+  ["Définition","La virtualisation crée une <b>version logicielle d'une entité physique</b> (abstraction). On virtualise des machines, des applications, des serveurs, du stockage, des réseaux. Exemples réseau : l'interface loopback <code>lo</code>, les sous-interfaces <code>eth0.10</code>."],
+  ["Machine virtuelle","Vue par l'OS hôte comme <b>un processus comme un autre</b> (via l'hyperviseur). Elle exécute un OS complet, accède à du matériel virtuel, et se compose de <b>fichiers</b> : son stockage et l'état de sa mémoire."],
+  ["Historique","1964 IBM CP-40 / System/360 (temps partagé, mémoire virtuelle) · 2001 VMware ESX (x86) · 2003 Xen · 2005-2006 <b>Intel VT-x / AMD-V</b> · 2007 <b>KVM</b> · 2008 Hyper-V."],
+  ["Pourquoi virtualiser","Serveurs physiques utilisés à ~<b>15 %</b> seulement. Économies (matériel, surface, maintenance, énergie : Green IT), indépendance matérielle, allocation dynamique et surallocation, déploiement rapide, PRA/PCA facilités (HA, migration), isolation « sandbox »."],
+  ["Multi-tenant","Mutualisation de plusieurs clients, systèmes et applis sur le même matériel. <b>+</b> flexibilité, allocation dynamique, déploiement rapide, RSI, PRA/PCA. <b>−</b> compétences pour migrer, calcul des licences, décentralisation des informations, compatibilité."],
+  ["CapEx et OpEx","Sans virtualisation, un PRA oblige à doubler l'infra (surface, coûts, maintenance). Virtualisé : moins de serveurs, une console centrale, provisionnement dynamique, moins d'interventions : on baisse l'<b>OpEx</b> (coûts de fonctionnement)."],
+  ["Jeux d'instructions VT-x / AMD-V","Points faibles historiques de la virtualisation : émulation des périphériques et gestion de la mémoire de chaque invité. Remède : des instructions CPU (Intel VT « Vanderpool », AMD-V « Pacifica ») qui donnent un accès direct aux ressources physiques."],
+  ["Fonctionnalités avancées","<b>Migration à chaud</b> (vMotion chez VMware), <b>HA</b> (reprise des VM sur les serveurs restants), <b>répartition de charge</b> (DRS), <b>snapshots</b> (base des migrations, restauration), <b>modèles</b> (VM préfabriquée), compression du stockage, <b>mirroring</b> entre baies."],
+  ["Étude de cas VMware","École d'ingénieurs : 50 serveurs physiques remplacés par 2 serveurs ESXi (4 Xeon, 192 Go chacun) + un NAS de 40 To (RAID 5). vSphere (GUI), vCenter (orchestrateur, load balancer, vMotion), <b>VMFS</b> : système de fichiers propriétaire permettant à plusieurs VM d'accéder en même temps au même stockage."],
+  ["Virtualisation du poste et des applis","Postes : pool de VM au datacenter, accès RDP, stockage différentiel à partir d'un master (Wisper, Citrix). Applications : VMware ThinApp, Citrix (streaming d'applis) ; limite : gestion des périphériques."],
+  ["Virtualisation du stockage","Sépare la présentation physique de la présentation logique : on agrège des disques hétérogènes (SATA, SAS, SSD, iSCSI, FC) en un seul espace. Déduplication, <b>thin provisioning</b>, tiering (données sur le support adapté), gestion unique : une personne gère des pétaoctets."],
+  ["LVM","<b>PV</b> (volume physique) = une partition · <b>VG</b> (groupe de volumes) = un ensemble de PV · <b>LV</b> (volume logique) = ce qu'on formate en système de fichiers."],
+  ["Proxmox : carte de visite","<b>+</b> gratuit (édition communautaire), pare-feu intégré au cluster, Open vSwitch, interface web, KVM pour les VM, LXC pour les conteneurs, plugins de stockage. <b>−</b> compétences de migration, licences (support), compatibilité."]
+ ],
+ tables:[
+  {title:"Modes de virtualisation, du plus léger au plus lourd",head:["Mode","Principe","Vitesse","Exemples"],rows:[
+   ["Isolateur (conteneurs)","OS invité inchangé ; l'hôte partage son <b>noyau</b>, accès restreint par <b>namespaces</b> (PID, NET, MNT) et <b>cgroups</b>","Très rapide ≈ natif","LXC, Docker, OpenVZ"],
+   ["Paravirtualisation","OS invité <b>modifié</b>, il sait qu'il est virtualisé ; l'hyperviseur traite ses « requêtes API » vers le matériel","Rapide, presque natif","Xen (invités Linux), pilotes VirtIO sous KVM/Proxmox/ESXi"],
+   ["Hyperviseur (virtualisation complète assistée)","Intergiciel qui gère les VM invitées avec accès direct aux ressources physiques (VT-x/AMD-V)","Proche du natif","Proxmox (KVM), VMware, VirtualBox"],
+   ["Émulateur","Émulation complète du matériel ; OS invité inchangé, « dupé » ; architectures différentes possibles","Lent (instructions une à une)","QEMU seul"]
+  ]},
+  {title:"Types d'hyperviseurs",head:["Type","Où il tourne","Exemples"],rows:[
+   ["Type 1 · bare-metal","Directement sur le matériel","Proxmox VE, VMware ESXi, Hyper-V, Xen"],
+   ["Type 2 · hébergé","Programme sur un OS hôte","VirtualBox, VMware Workstation"]
+  ]},
+  {title:"Niveaux de RAID",head:["Niveau","Principe","Disques min","Rendement","Tolérance","Perf."],rows:[
+   ["RAID 0","Striping sans parité","2","1","0 disque","++"],
+   ["RAID 1","Mirroring","2","1/n","n−1 disques","="],
+   ["RAID 5","Striping + parité simple","3","1 − 1/n","1 disque","+"],
+   ["RAID 6","Striping + double parité","4","1 − 2/n","2 disques","+"]
+  ]}
+ ],
+ note:"OpenVZ (isolateur) repose sur 3 blocs : namespaces, gestion des ressources matérielles, checkpoint / migration à chaud. Côté Proxmox, un RAID logiciel ZFS (ex. RAID 1) présente un disque virtuel unique au client."
+};
+
+var C2 = {id:"cours2",label:"Cours 2 · Cloud & datacenter",intro:"Cours « Infrastructures Cloud » : du on-premise au cloud, datacenters, régions et AZ, réseau et stockage, sauvegarde, sécurité, IaaS / PaaS / SaaS.",
+ items:[
+  ["On-premise","Tout gérer soi-même : achat, câblage, installation, mises à jour, sécurité passive et active, astreintes. Il faut <b>prédire la capacité</b> : sur-dimensionner coûte cher, sous-dimensionner rend indisponible."],
+  ["CapEx / OpEx","<b>CapEx</b> = investissement (hébergement, matériel, personnel, installation). <b>OpEx</b> = fonctionnement (électricité, réseau, gardiennage, licences, dépannage, stock)."],
+  ["Cloud computing","Ce n'est ni un lieu, ni une technologie, ni un bouton magique : c'est la <b>délégation</b> de l'infra par contrat (XaaS). Services accessibles par <b>API</b>, <b>paiement à l'usage</b> (PAYG, 0 € si inutilisé), allocation dynamique « infinie », déploiement en minutes."],
+  ["Public / privé / hybride","<b>Public</b> : multi-clients, ressources mutualisées. <b>Privé</b> : un seul client, ressources dédiées (on-premise ou via Internet). <b>Hybride</b> : combinaison des deux."],
+  ["Datacenter","Lieu et services de stockage, échange, traitement et sécurisation des données. Types : propriétaire (AWS, Azure, GCP, OVHcloud), centres de calcul scientifiques (CERN, CEA, CCIN2P3), in-house / infogérance, co-location."],
+  ["Tiers (Uptime Institute)","Classification des datacenters de Tier I à Tier IV selon le niveau de <b>redondance</b> (alimentation, refroidissement, réseau) et donc de disponibilité."],
+  ["PUE","<b>Power Usage Effectiveness</b> = énergie totale du DC / énergie des équipements IT (indicateur du Green Grid, 2007). Moyenne 2-3, optimisé 1,7, OVHcloud &lt; 1,2 (refroidissement par eau). Plus il est proche de 1, mieux c'est."],
+  ["Régions et AZ","<b>Région</b> = zone géographique, avec au moins 2 AZ, reliées par la dorsale du fournisseur. <b>AZ</b> = groupe de datacenters isolé (électricité, réseau indépendants), relié aux autres AZ à faible latence (&lt; 10 ms). La réplication entre AZ est à faire par le client."],
+  ["Choisir une région","Gouvernance et contraintes légales (<b>RGPD</b>), latence (Paris ~23 ms contre ~100 ms en Virginie depuis la France), services disponibles, coût."],
+  ["Points of Presence","Edge locations et regional edge caches : servent au <b>CDN</b> (CloudFront) pour une faible latence."],
+  ["Serveurs","Rack (1U, 2U…), tour, lames. Composants : CPU avec VT/AMD-V, RAM, disques et contrôleurs RAID, NIC, HBA (SAS, Fibre Channel), alimentations redondantes, <b>IPMI</b> (gestion à distance). Open Compute Project (Meta, 2011) : matériel ouvert et économe."],
+  ["Réseau du DC","LAN, SAN ou réseau convergé LAN + SAN (10 à 100 Gbit/s, très faible latence). Architecture classique en 3 tiers. L'<b>API réseau</b> crée réseaux privés, adressage, interfaces, règles de sécurité, load balancers (AWS VPC, Azure VNet, OpenStack Octavia, AWS ELB), floating IP."],
+  ["RTO et RPO","<b>RTO</b> = durée pour rétablir le service (au moins en mode dégradé). <b>RPO</b> = quantité de données qu'on accepte de perdre. Plus ils sont petits, plus c'est cher."],
+  ["Politique de sauvegarde","Fréquence et rétention (jour, semaine, mois, année), type (<b>complète, incrémentale, différentielle</b>, incrémentale inversée, dédupliquée), fenêtre de sauvegarde (la nuit, 19 h-6 h)."],
+  ["Sécurité","Anti-DDoS, pare-feu, chiffrement ; normes (ISO 27001, PCI DSS pour le paiement, <b>HDS</b> pour les données de santé, OIV). Sécurité physique : badges, biométrie, caméras, sas, SOC, campagnes de phishing internes. Le plus gros risque reste l'humain."],
+  ["L'API, clé de voûte du IaaS","Point d'entrée unique, automatisable, en <b>HTTP REST</b> : POST crée, GET interroge, PUT modifie, DELETE supprime une ressource."],
+  ["Souveraineté","RGPD (Europe) face au <b>Cloud Act</b> et au Freedom Act américains : un fournisseur américain peut être contraint de livrer des données même hébergées en Europe."]
+ ],
+ tables:[
+  {title:"IaaS, PaaS, SaaS",head:["Modèle","Ce qu'on loue","Image","Exemples · utilisateurs"],rows:[
+   ["IaaS","L'infrastructure : serveurs, stockage, réseau virtualisés","Appartement vide","EC2, OVH Public Cloud · sysadmins, DevOps"],
+   ["PaaS","La plateforme de développement et d'exécution","Appartement meublé","Heroku, Cloud9 · développeurs"],
+   ["SaaS","L'application complète, accès par navigateur","Séjour à l'hôtel","Gmail, Microsoft 365, Salesforce, Dropbox · utilisateurs finaux"]
+  ]},
+  {title:"SAN ou NAS",head:["","SAN (Storage Area Network)","NAS (Network Attached Storage)"],rows:[
+   ["Accès","Mode <b>bloc</b>","Mode <b>fichier</b>"],
+   ["Protocoles","iSCSI, Fibre Channel, FCoE","NFS, CIFS/SMB, AFS"],
+   ["Réseau","Dédié, haut débit","IP, souvent le même LAN que les données"],
+   ["Coût et dispo","Plus cher, QoS et haute disponibilité","Économique, pas de haute disponibilité native"]
+  ]},
+  {title:"Équivalences on-premise / AWS",head:["On-premise","AWS"],rows:[
+   ["Pare-feu, ACL, administrateurs","Security groups, Network ACL, IAM"],
+   ["Routeur, switch, réseau","Amazon VPC, Elastic Load Balancing"],
+   ["Serveurs","EC2 (instances lancées depuis une AMI)"],
+   ["DAS / SAN / NAS / SGBD","EBS / EFS / S3 / RDS"]
+  ]},
+  {title:"Repères historiques du IaaS",head:["Année","Événement"],rows:[
+   ["2006","Lancement d'AWS"],["2009","Heroku, premier PaaS (sur AWS)"],["2010","OpenStack, Microsoft Azure"],["2011","Google Cloud Platform"],["2015","Public Cloud OVH"]
+  ]}
+ ]
+};
+
+var TPQ = {id:"tpq",label:"Questions des TP",intro:"Toutes les questions de compte rendu des TP 02 à 10, avec une réponse prête à relire. Celles du TP 11 (cluster, HA) sont dans l'onglet Cluster & HA.",
+ items:[],
+ qa:[
+  {g:"TP 02 · Installation",q:"À quoi sert l'option « Discard » du disque ?",a:"<p>Elle transmet au stockage de l'hôte les commandes <b>TRIM/UNMAP</b> de l'invité : quand on supprime un fichier dans la VM, les blocs correspondants sont réellement libérés sur l'hôte. Indispensable avec un stockage <b>thin</b> (LVM-thin, ZFS, qcow2) pour que le disque ne grossisse pas sans fin. Dans l'invité, <code>fstrim -av</code> force un TRIM.</p>"},
+  {g:"TP 02 · Installation",q:"Pourquoi cocher « Qemu Agent » ?",a:"<p>Il ouvre un canal entre l'hyperviseur et un service dans la VM (<code>qemu-guest-agent</code>, à installer dans l'invité). Proxmox peut alors : faire un <b>arrêt propre</b>, <b>afficher l'IP</b> de la VM, et <b>figer le système de fichiers</b> (fs-freeze) pendant une sauvegarde ou un snapshot à chaud pour qu'ils soient cohérents. Équivalent des VMware Tools.</p>"},
+  {g:"TP 02 · Installation",q:"La VM accède-t-elle à Internet ? Comment l'avoir testé, comment est-ce possible ?",a:"<p>Oui. Config statique dans <code>/etc/network/interfaces</code> : <code>address 10.10.10.2/24</code>, <code>gateway 10.10.10.1</code>, <code>dns-nameservers 192.168.17.254</code>. Tests dans l'ordre : <code>ping</code> de la passerelle, ping d'une IP publique, puis <code>curl</code> sur un nom de domaine (valide aussi le DNS).</p><p>C'est possible parce que la carte de la VM est branchée sur un <b>bridge</b> de l'hôte, qui la relie à son réseau ; l'hôte ou le routeur du lab fait ensuite le routage et le NAT vers Internet.</p>"},
+  {g:"TP 02 · Installation",q:"Pourquoi le type de processeur « host » pour le Proxmox imbriqué ?",a:"<p>Il expose à la VM <b>toutes les instructions du CPU réel</b>, dont les extensions de virtualisation <b>VT-x / AMD-V</b>. Sans elles, le Proxmox imbriqué ne peut pas lancer de VM KVM. Inconvénient : la migration vers un hôte avec un CPU différent peut échouer.</p>"},
+  {g:"TP 02 · Installation",q:"Différence entre contrôleur SCSI et SATA ?",a:"<p><b>SATA</b> émule un contrôleur classique, compatible partout mais moins performant. <b>SCSI (VirtIO SCSI)</b> est paravirtualisé : meilleures performances, prise en charge de discard, iothread, beaucoup de disques. C'est le choix par défaut en virtualisation, à condition que l'OS invité ait les pilotes VirtIO (natifs sous Linux).</p>"},
+  {g:"TP 02 · Installation",q:"Diagramme réseau jusqu'à Internet (avec Proxmox imbriqué)",a:"<pre><code>VM interne → bridge du PVE imbriqué (10.10.10.100) → carte virtuelle du PVE imbriqué\n→ bridge du PVE hôte (192.168.17.18) → carte physique → routeur / NAT du lab → Internet\nRéseau 10.10.10.0/24 · passerelle 10.10.10.1 · DNS 192.168.17.254</code></pre><p>Mise à jour du système : désactiver le dépôt enterprise, activer <code>pve-no-subscription</code>, puis Updates → Refresh → Upgrade.</p>"},
+  {g:"TP 03 · Configuration",q:"Types de dépôts Proxmox et spécificités",a:"<ul><li><b>pve-enterprise</b> : stable, testé, recommandé en production, <b>abonnement payant</b> (sinon erreur 401 à <code>apt update</code>).</li><li><b>pve-no-subscription</b> : gratuit, moins testé, pour labs et tests.</li><li><b>pvetest</b> : paquets en développement.</li><li>Dépôts <b>Debian</b> (système + debian-security) et <b>Ceph</b> (enterprise, no-subscription, test).</li></ul>"},
+  {g:"TP 03 · Configuration",q:"Comment configurer un dépôt APT ?",a:"<p>Par l'interface : nœud → <b>Updates → Repositories</b> → Add / Enable / Disable. Ou à la main dans <code>/etc/apt/sources.list</code> et <code>/etc/apt/sources.list.d/*.sources</code> (format deb822 depuis Debian 13), puis <code>apt update</code>.</p>"},
+  {g:"TP 03 · Configuration",q:"Étapes pour synchroniser l'heure avec NTP",a:"<ol><li>Chrony est installé par défaut (depuis PVE 7).</li><li>Sauvegarder puis éditer <code>/etc/chrony/chrony.conf</code> : commenter les <code>pool</code> par défaut, ajouter <code>server ntp.univ-lyon1.fr iburst</code>.</li><li><code>systemctl restart chrony</code>.</li><li>Vérifier : <code>chronyc sources</code> (* = source retenue), <code>chronyc tracking</code>, <code>timedatectl status</code>, <code>journalctl -u chrony</code>.</li></ol>"},
+  {g:"TP 03 · Configuration",q:"Avantages de NTP dans Proxmox",a:"<p>Heure identique sur tous les nœuds : indispensable au <b>cluster</b> (corosync, quorum), à <b>Ceph</b>, à la cohérence des <b>logs</b> et des tâches planifiées (sauvegardes), aux certificats, et au <b>2FA TOTP</b> (codes calculés à partir de l'heure).</p>"},
+  {g:"TP 03 · Configuration",q:"xterm.js ou noVNC ?",a:"<p><b>xterm.js</b> : terminal <b>texte</b> HTML5, léger, copier-coller, pour le shell de l'hôte et les conteneurs. <b>noVNC</b> : affichage <b>graphique</b> (VNC) d'une VM, pour l'installation d'un OS, le BIOS/UEFI, un bureau. Une VM n'a xterm.js que si elle a un port série (<code>serial0</code>) avec un getty.</p>"},
+  {g:"TP 03 · Configuration",q:"Qu'est-ce qu'un realm ? PAM ou PVE ?",a:"<p>Un <b>realm</b> est la <b>source d'authentification</b> d'un utilisateur, qui s'écrit <code>user@realm</code>.</p><ul><li><b>Linux PAM</b> (<code>@pam</code>) : comptes Linux de l'hôte ; l'utilisateur doit exister côté système. Réservé à root et aux admins expérimentés, car il touche directement aux comptes de l'OS (root@pam a tous les droits sur l'hôte et le cluster).</li><li><b>Proxmox VE Authentication Server</b> (<code>@pve</code>) : base propre à Proxmox, hachages dans <code>/etc/pve/priv/shadow.cfg</code>. Idéal pour les comptes d'administration courants.</li><li>Autres : <b>LDAP</b>, <b>Active Directory</b> (annuaire d'entreprise centralisé), <b>OpenID Connect</b> (SSO fédéré). Intérêt : une seule identité par personne, gestion centralisée des départs.</li></ul>"},
+  {g:"TP 03 · Configuration",q:"Rôle des chemins dans les permissions ? Que représente « / » ?",a:"<p>Une permission = <b>chemin + utilisateur ou groupe + rôle</b>. Le chemin désigne l'objet concerné ; <b>« / »</b> est la racine : tout le datacenter. Avec <b>Propagate</b>, le droit s'applique à tous les objets enfants.</p><p>Exemple : rôle <code>PVEVMAdmin</code> sur <code>/pool/TP-etudiants</code> pour le groupe Étudiants, et <code>PVEAuditor</code> sur <code>/</code> : ils gèrent leurs VM et ne font que consulter le reste. Autres chemins : <code>/vms/101</code>, <code>/storage/local</code>, <code>/nodes/pve02</code>.</p>"},
+  {g:"TP 03 · Configuration",q:"2FA : rôle du QR code, de l'Authenticator, avantages",a:"<p>Le <b>QR code</b> transmet le <b>secret partagé</b> au téléphone sans erreur de saisie. L'application <b>Authenticator</b> calcule localement, à partir de ce secret et de l'heure, un code à 6 chiffres renouvelé toutes les 30 s (TOTP). Avantages : un mot de passe volé ne suffit plus ; protection contre le phishing simple et le bourrage d'identifiants. Garder les <b>recovery keys</b> en lieu sûr.</p>"},
+  {g:"TP 04 · VM et CT",q:"Rôle du bouton Add pour les disques d'un CT ; paramètres d'un point de montage",a:"<p><b>Add</b> ajoute un <b>mount point</b> (<code>mp0</code>, <code>mp1</code>…) en plus du <code>rootfs</code>. Paramètres : ID, <b>stockage</b> (ex. local-lvm), <b>taille</b>, <b>chemin dans le CT</b> (ex. <code>/mnt/data</code>), options backup, replicate (skip replication), ACL, quota, lecture seule.</p>"},
+  {g:"TP 04 · VM et CT",q:"Pourquoi la config CPU d'un CT est-elle plus simple que celle d'une VM ?",a:"<p>Un CT <b>partage le noyau de l'hôte</b> : il n'y a ni CPU virtuel à émuler, ni type de CPU, ni sockets ; on règle seulement le nombre de cœurs visibles et des limites (<code>cpulimit</code>, <code>cpuunits</code>) appliquées par les <b>cgroups</b>.</p><p><b>+</b> démarrage en secondes, surcoût quasi nul, plus de densité. <b>−</b> isolation plus faible (faille noyau = hôte exposé), <b>Linux uniquement</b>, même version de noyau, pas de modules noyau propres, pas de migration à chaud.</p>"},
+  {g:"TP 04 · VM et CT",q:"Rôle du swap ; quand l'utiliser ; pourquoi vérifier les applis",a:"<p>Le <b>swap</b> est de l'espace disque utilisé comme mémoire quand la RAM est pleine. Utile pour absorber des <b>pics</b> ou garder en réserve des pages peu utilisées, au lieu de voir le noyau tuer des processus (OOM killer). Mais il est <b>bien plus lent</b> que la RAM. Certaines applications le supportent mal ou le déconseillent (bases de données, Elasticsearch, Kubernetes) : performances effondrées ou comportement imprévisible. D'où le swap à 0 dans le TP.</p>"},
+  {g:"TP 04 · VM et CT",q:"Bind mount ou volume ?",a:"<p><b>Volume</b> : géré par Proxmox sur un stockage (taille, snapshots, sauvegarde vzdump, redimensionnement, migration). <b>Bind mount</b> : un dossier de l'hôte monté dans le CT ; pratique pour partager des données, mais <b>hors des stockages Proxmox</b> : pas sauvegardé par vzdump, pas de snapshot, attention aux droits (UID décalés en CT non privilégié).</p>"},
+  {g:"TP 04 · VM et CT",q:"Limitation des I/O disque d'un CT",a:"<p>Proxmox ne propose pas de limite d'I/O disque permanente pour un CT dans <code>pct</code> : l'option <b>bwlimit</b> limite seulement le débit pendant la création, la migration ou la restauration. Pour un vrai plafond, il faut passer par les cgroups (<code>io.max</code>) ou le stockage. Les VM, elles, ont des limites par disque (MB/s, IOPS).</p>"},
+  {g:"TP 04 · VM et CT",q:"Réseau avancé d'un CT : VLAN, plusieurs bridges",a:"<p>Jusqu'à 10 cartes (<code>net0</code> à <code>net9</code>), chacune sur un bridge différent, avec : <b>VLAN tag</b> ou <b>trunks</b>, IP statique ou DHCP (IPv4/IPv6), passerelle, <b>limite de débit</b>, MTU, adresse MAC, case <b>pare-feu</b>.</p>"},
+  {g:"TP 04 · VM et CT",q:"Hook scripts : automatiser le démarrage et l'arrêt",a:"<p>On place un script dans un stockage qui autorise le contenu <b>snippets</b> (ex. <code>/var/lib/vz/snippets/hook.pl</code>), on le rend exécutable, puis <code>pct set 201 --hookscript local:snippets/hook.pl</code>. Il est appelé à chaque phase : <code>pre-start</code>, <code>post-start</code>, <code>pre-stop</code>, <code>post-stop</code> (ex. monter un partage, prévenir un monitoring, ajouter une règle réseau).</p>"},
+  {g:"TP 04 · VM et CT",q:"Types de modèles de CT et mises à jour des templates",a:"<p>Templates <b>système</b> (Debian, Ubuntu, Alpine, Rocky…) et <b>TurnKey Linux</b> (applis prêtes : WordPress, GitLab…). L'outil <code>pveam</code> gère la liste : mise à jour automatique quotidienne, ou <code>pveam update</code>, puis <code>pveam available</code> et <code>pveam download</code>. Un template téléchargé ne se met pas à jour : on en télécharge une version plus récente, ou on met à jour le CT après création.</p>"},
+  {g:"TP 05 · Stockage",q:"Stockage partagé ou local : avantages et inconvénients",a:"<p><b>Partagé</b> (NFS, iSCSI, Ceph) : vu par tous les nœuds, donc migration à chaud sans copier les disques et <b>HA</b> possible ; mais dépend du réseau (latence, panne), plus complexe, coût. <b>Local</b> : simple, rapide, pas de dépendance réseau ; mais migration lente (copie des disques) et pas de reprise HA sans réplication.</p>"},
+  {g:"TP 05 · Stockage",q:"Les content tags et ceux d'un Directory",a:"<ul><li><code>images</code> : disques de VM (Disk image)</li><li><code>rootdir</code> : données de CT (Container)</li><li><code>iso</code> : images ISO</li><li><code>vztmpl</code> : templates de CT</li><li><code>backup</code> : sauvegardes vzdump</li><li><code>snippets</code> : scripts et fichiers de config (hookscripts, cloud-init)</li></ul><p>Un <b>Directory</b> les accepte tous (plus <code>import</code>). <b>Tous les stockages ne les acceptent pas</b> : LVM, LVM-thin et ZFS n'ont que <code>images</code> et <code>rootdir</code> ; iSCSI seulement <code>images</code>.</p>"},
+  {g:"TP 05 · Stockage",q:"File level ou block level",a:"<p><b>File level</b> : un système de fichiers, on stocke des fichiers de tout type (Directory, NFS, CIFS, CephFS). <b>Block level</b> : des volumes bruts, surtout pour les disques de VM (LVM, LVM-thin, iSCSI, Ceph RBD, ZFS zvol). ZFS est les deux : zvols pour les VM, datasets pour les CT.</p>"},
+  {g:"TP 05 · Stockage",q:"Que signifie « modèle de stockage flexible » ? Les snippets ?",a:"<p>On peut déclarer autant de stockages qu'on veut, de types différents, choisir pour chacun ses <b>contenus</b> et ses <b>nœuds</b>, tout depuis <code>/etc/pve/storage.cfg</code> partagé par le cluster : on mélange local rapide pour les VM et NAS pour les ISO et sauvegardes. Les <b>snippets</b> sont de petits fichiers (hookscripts, configs cloud-init) rangés dans un stockage qui autorise ce contenu.</p>"},
+  {g:"TP 05 · Stockage",q:"LVM : rôle, matériel, 4 LVM séparés, niveau, contenus",a:"<ul><li>LVM découpe l'espace de disques en <b>volumes logiques</b> (PV → VG → LV) redimensionnables, utilisés comme disques de VM.</li><li>Il ne fait <b>pas de redondance</b> : on le pose souvent sur un <b>RAID matériel</b>.</li><li>4 LVM séparés sur 4 disques = 4 stockages indépendants, sans redondance : un disque mort = toutes les données qu'il porte perdues.</li><li><b>Block level</b>. Contenus : <code>images</code> et <code>rootdir</code> ; pas d'ISO, templates, backups ni snippets.</li></ul>"},
+  {g:"TP 05 · Stockage",q:"LVM-thin : thin provisioning, avantages, risques, différence avec qcow2, contenus",a:"<ul><li><b>Thin provisioning</b> : les blocs ne sont alloués qu'au moment de l'écriture ; un disque de 100 Go vide n'occupe presque rien. LVM classique réserve tout dès la création.</li><li>Avantages : <b>sur-allocation</b>, meilleure utilisation de l'espace, snapshots et clones rapides.</li><li>Risques : si le pool atteint 100 %, <b>erreurs d'E/S et corruption</b> ; surveiller <code>lvs</code> (Data%, Meta%). Pas de redondance (RAID matériel nécessaire). Local à un nœud.</li><li>qcow2 fait le thin au niveau du <b>fichier image</b> de la VM ; LVM-thin le fait au niveau du <b>pool</b>, avec des volumes raw.</li><li>Contenus : <code>images</code>, <code>rootdir</code>.</li></ul>"},
+  {g:"TP 05 · Stockage",q:"Directory : principe, systèmes de fichiers, RAID, contenus",a:"<p>Un simple <b>dossier</b> d'un système de fichiers déjà monté (ex. <code>/var/lib/vz</code>, ou un disque monté via <code>/dev/disk/by-uuid/...</code>). Systèmes de fichiers : <b>ext4</b>, <b>xfs</b> (les plus courants). Aucune redondance propre, d'où un <b>RAID matériel</b> pour les données critiques. Tous les contenus ; c'est du <b>file level</b> (les disques de VM y sont des fichiers raw ou qcow2).</p>"},
+  {g:"TP 05 · Stockage",q:"ZFS : différences, redondance sans RAID matériel, contenus, intégrité, limites",a:"<ul><li>ZFS réunit <b>gestionnaire de volumes + système de fichiers + RAID logiciel</b>, avec checksums, snapshots, clones, compression, cache ARC.</li><li>Redondance gérée par ZFS lui-même (mirror, RAIDZ) : il voit chaque disque et <b>répare</b> un bloc corrompu grâce aux checksums.</li><li>Contenus <code>images</code>, <code>rootdir</code> ; file + block level.</li><li>Thin provisioning natif, snapshots instantanés, réplication <code>zfs send</code>.</li><li>Limites : <b>gourmand en RAM</b> (ARC), incompatible avec un contrôleur RAID matériel (passer en <b>HBA/IT</b>), plus complexe.</li></ul>"},
+  {g:"TP 05 · Stockage",q:"Niveaux de RAID ZFS et choix",a:"<ul><li><b>RAID0</b> : performance, aucune tolérance.</li><li><b>Mirror</b> : n−1 disques, ~50 % utile, meilleurs IOPS.</li><li><b>RAID10</b> : miroirs agrégés, le meilleur pour des VM.</li><li><b>RAIDZ1/Z2/Z3</b> : 1, 2 ou 3 disques de parité ; plus de capacité, IOPS plus faibles. RAIDZ2 = bon compromis.</li><li><b>dRAID</b> : très grands pools, reconstruction plus rapide.</li></ul>"},
+  {g:"TP 05 · Stockage",q:"BTRFS (optionnel)",a:"<p>Système de fichiers copy-on-write avec snapshots, RAID logiciel, checksums, comme ZFS, mais intégré au noyau Linux et moins gourmand en RAM. Dans Proxmox il est en <b>technology preview</b> : RAID 5/6 instables, moins éprouvé, donc déconseillé en production. Tous les contenus (file level). Création : <code>mkfs.btrfs /dev/sdX</code>, montage, puis ajout dans storage.cfg (type btrfs). Intérêt : labo, machine avec peu de RAM, besoin de snapshots sans ZFS.</p>"},
+  {g:"TP 05 · Stockage",q:"NFS : principe, usage, limites, contenus",a:"<p>Le <b>stockage réseau</b> place les données sur un serveur accessible par plusieurs machines. <b>NFS</b> (Network File System) est le partage de fichiers des systèmes <b>Unix/Linux</b>. Limites : sécurité faible par défaut (contrôle par IP, pas de chiffrement en NFSv3), dépendance au réseau, requêtes réessayées indéfiniment si le serveur ne répond plus, pas de snapshots natifs (via qcow2). Contenus : <b>les 6</b>.</p>"},
+  {g:"TP 05 · Stockage",q:"CIFS/SMB : acronyme, sécurité, inconvénients, compatibilité, contenus",a:"<p><b>CIFS</b> = Common Internet File System, interchangeable avec <b>SMB</b> (Server Message Block), le partage de fichiers Windows. Sécurité : authentification par <b>compte utilisateur</b>, chiffrement avec SMB3. Inconvénients : plus lourd que NFS, moins performant pour des disques de VM, droits Unix mal gérés. Compatibilité : <b>SMB1 non supporté</b> (vieux NAS), versions et dialectes variables. Contenus : les 6.</p>"},
+  {g:"TP 05 · Stockage",q:"iSCSI : rôle, avantages, inconvénients, niveau, contenus",a:"<p><b>iSCSI</b> (Internet Small Computer System Interface) transporte des commandes SCSI sur IP : un serveur (target) expose des <b>LUN</b>, que Proxmox voit comme des disques. Avantages : stockage centralisé, partagé, extensible, sur un réseau Ethernet standard. Inconvénients : sensible à la latence, idéalement réseau dédié, <b>trafic non chiffré</b> par défaut (CHAP pour l'authentification). <b>Block level</b>. Contenu : seulement <code>images</code> ; pas d'ISO, backups, templates ni snippets. Souvent on pose un <b>LVM</b> dessus (contenu « none » sur l'iSCSI).</p>"},
+  {g:"TP 07 · Sauvegardes",q:"Snapshot ou sauvegarde complète ?",a:"<p>Un <b>snapshot</b> fige l'état d'une VM à un instant, <b>sur le même stockage</b>, et dépend du disque d'origine. Une <b>sauvegarde</b> (vzdump) est une <b>copie complète et indépendante</b> (disques + config) qu'on stocke ailleurs et qu'on restaure même sur un autre serveur.</p>"},
+  {g:"TP 07 · Sauvegardes",q:"Utilité, limites et critères de stockage des snapshots",a:"<ul><li>Utile avant une mise à jour, un changement de config, un test : retour arrière en secondes.</li><li>Ce n'est pas une sauvegarde : même stockage, donc si le stockage tombe, tout est perdu.</li><li>Limites : pas de redondance, espace consommé qui grandit, performances qui baissent avec une longue chaîne.</li><li>Critères : stockage qui gère les snapshots (<b>ZFS, LVM-thin, Ceph, qcow2</b>), capacité, performances, fiabilité (RAID).</li></ul>"},
+  {g:"TP 07 · Sauvegardes",q:"VZDump : différence, scénarios, options, inconvénients, désastre",a:"<ul><li>Archive <b>complète et autonome</b> (<code>.vma.zst</code> pour une VM, <code>.tar.zst</code> pour un CT).</li><li>Recommandé pour les sauvegardes régulières, la protection contre une panne matérielle, la migration vers un autre serveur.</li><li>Options : planification (<code>sun 01:00</code>), exécution manuelle, compression <b>zstd</b>, notifications mail, rétention, protection.</li><li>Inconvénients : plus lent, plus de CPU, d'I/O et de réseau, plus d'espace.</li><li>Solution de désastre car l'archive peut être stockée <b>ailleurs</b> (NAS, PBS, autre site) et restaurée sur n'importe quel Proxmox.</li></ul>"},
+  {g:"TP 07 · Sauvegardes",q:"Les modes Stop, Suspend, Snapshot",a:"<ul><li><b>Stop</b> : arrêt de la VM, sauvegarde, redémarrage. Cohérence maximale (bases de données) ; service coupé.</li><li><b>Suspend</b> : compromis, coupure plus courte que Stop ; mais coupure quand même et espace temporaire (CT : rsync, courte suspension, second rsync).</li><li><b>Snapshot</b> : à chaud, aucune coupure ; cohérence moins garantie, charge sur le serveur. L'agent QEMU fige le système de fichiers.</li></ul><p>Le mode Snapshot de vzdump produit une <b>archive indépendante</b> ; un snapshot de l'onglet Snapshots est un <b>point de retour</b> sur le même stockage.</p>"},
+  {g:"TP 09 · Réseau",q:"Types réseau OVS et apports par rapport à Linux",a:"<p><b>OVS Bridge</b>, <b>OVS Bond</b>, <b>OVS IntPort</b> (port interne avec IP ou VLAN, sans équivalent Linux direct). Apports d'Open vSwitch : supervision (<b>NetFlow, sFlow, miroir de ports</b>), VLAN plus fins, tunnels <b>GRE/VXLAN</b>, <b>OpenFlow/SDN</b>, QoS.</p>"},
+  {g:"TP 09 · Réseau",q:"Pourquoi l'IP sur vmbr0 et pas sur la carte physique ?",a:"<p>La carte physique devient un <b>port du bridge</b> : elle n'est plus qu'un câble vers le switch et reste en <code>inet manual</code>. Le bridge est le commutateur virtuel où se branchent l'hôte et les VM ; l'IP de l'hôte est donc posée sur <b>vmbr0</b>, comme sur l'interface de gestion d'un switch. Une IP sur la carte physique ne serait pas joignable correctement (trames capturées par le bridge) et casserait le réseau des VM.</p>"},
+  {g:"TP 09 · Réseau",q:"Que sont les interfaces tap101i0 ?",a:"<p>Le <b>port virtuel côté hôte</b> de la carte <code>net0</code> de la VM 101 (<code>tap&lt;vmid&gt;i&lt;n&gt;</code>), branché sur le bridge. Il a une <b>adresse MAC</b> (de l'hôte), <b>pas d'IP</b> : l'IP est configurée dans la VM. Avec le pare-feu activé : <code>tap101i0 → fwbr101i0 → vmbr0</code>. Un CT utilise <code>veth201i0</code>.</p>"},
+  {g:"TP 09 · Réseau",q:"Noms d'interfaces prédictibles",a:"<p><code>en</code> Ethernet, <code>wl</code> Wi-Fi ; puis <code>o</code> onboard, <code>p</code> bus PCI, <code>s</code> slot, <code>f</code> fonction, <code>u</code> port USB, <code>x</code> adresse MAC.</p><ul><li><code>eno1</code> : Ethernet intégré à la carte mère n°1</li><li><code>enp3s0f1</code> : Ethernet PCI bus 3, slot 0, fonction 1</li><li><code>wlp0s20u2</code> : Wi-Fi sur bus 0, slot 20, port USB 2</li><li><code>enxABBA0000ACDC</code> : Ethernet nommé d'après sa MAC</li></ul>"},
+  {g:"TP 09 · Réseau",q:"Chemin d'un paquet avec un bridge VLAN-aware",a:"<pre><code>VM eth0 (192.168.20.10/24, trames non taguées)\n→ tap101i0 (port du bridge, VLAN Tag = 20 sur la carte de la VM)\n→ vmbr0 VLAN-aware : ajoute le tag 802.1Q 20\n→ eno1 : lien physique en trunk (VLAN 10, 20…), sans IP\n→ switch (port trunk) → routeur, interface VLAN 20 en 192.168.20.1\n→ NAT sur le WAN → Internet\nGestion du PVE : vmbr0.10 (IP dans le VLAN 10)</code></pre>"},
+  {g:"TP 09 · Réseau",q:"NAT/Masquerading : bridgé ou routé ; iptables global ou par interface ?",a:"<p><b>Bridgé</b> : les VM sont sur le LAN, c'est le routeur du réseau qui fait le NAT. <b>Routé</b> : réseau privé derrière l'hôte (vmbr1 sans port physique) ; l'hôte route et masque.</p><pre><code>auto vmbr1\niface vmbr1 inet static\n    address 10.10.10.1/24\n    bridge-ports none\n    bridge-stp off\n    bridge-fd 0\n    post-up   echo 1 > /proc/sys/net/ipv4/ip_forward\n    post-up   iptables -t nat -A POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE\n    post-down iptables -t nat -D POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE</code></pre><p>Les règles iptables sont <b>globales</b> (tables Netfilter du noyau), pas attachées à une interface : le <code>post-up</code> ne fait que les installer, et <code>-s</code>/<code>-o</code> limitent leur portée.</p>"},
+  {g:"TP 09 · Réseau",q:"Bonds : MAC, modes sans config switch, IP, cas 4 interfaces",a:"<ul><li>MAC par défaut : celle du <b>premier esclave</b>, utilisée par tout le bond.</li><li>Sans config du switch : <b>active-backup</b>, <b>balance-tlb</b>, <b>balance-alb</b>. ALB répartit aussi la réception en modifiant les <b>réponses ARP</b> : chaque voisin apprend la MAC d'une carte différente. balance-rr, balance-xor et 802.3ad (LACP) exigent un LAG sur le switch.</li><li>Oui, l'IP se met sur <code>bond0</code> (ou sur le bridge posé dessus), jamais sur les esclaves.</li></ul><pre><code>auto eno1\niface eno1 inet manual\nauto vmbr0\niface vmbr0 inet static\n    address 10.10.10.11/24\n    bridge-ports eno1\n    bridge-stp off\n    bridge-fd 0\niface eno2 inet manual   (idem eno3, eno4, eno5)\nauto bond0\niface bond0 inet static\n    address 192.168.1.11/24\n    bond-slaves eno2 eno3 eno4 eno5\n    bond-mode 802.3ad\n    bond-miimon 100\n    bond-xmit-hash-policy layer2+3</code></pre><p>PVE2 en .12 ; switch de stockage avec un LAG LACP de 4 ports par PVE.</p>"},
+  {g:"TP 09 · Réseau",q:"Mode « transparent » des VLAN sur vmbrX",a:"<p>Le bridge <b>VLAN-aware</b> transporte tous les VLAN 802.1Q de façon transparente sur un trunk : il garde le tag des trames. Le tag défini sur la carte d'une VM en fait un <b>port d'accès</b> (le bridge tague et détague pour elle) ; sans tag, la VM peut recevoir un trunk. Une interface <code>vmbrX.20</code> n'est utile que si l'hôte lui-même a besoin d'une IP dans le VLAN 20. Le port du switch doit être en trunk.</p>"},
+  {g:"TP 09 · Pare-feu",q:"Zones ; protocoles ou macros ; tester une règle",a:"<ul><li>Zones : <b>Host</b> (trafic vers ou depuis le nœud), <b>VM</b> (trafic d'une VM ou d'un CT), <b>VNet</b> (trafic qui traverse un réseau SDN). Directions IN, OUT, FORWARD (FORWARD avec le pare-feu nftables).</li><li><b>Protocole</b> : choix précis (TCP, UDP, ICMP + port). <b>Macro</b> : service prédéfini qui regroupe protocoles et ports (SSH = TCP/22, DNS = TCP et UDP/53).</li><li>Test : dans la VM <code>python3 -m http.server 18080 --bind 0.0.0.0</code>, vérifier avec <code>ss -lnt</code>, puis depuis le poste autorisé <code>curl --connect-timeout 3 http://IP:18080/</code> (réponse) ; règle désactivée ou autre IP : échec.</li></ul>"},
+  {g:"TP 10 · CLI",q:"À quoi servent qm, pct et pveam ?",a:"<ul><li><b>qm</b> (QEMU Manager) : gérer les <b>VM</b> : <code>qm list</code>, <code>qm config 100</code>, <code>qm start/stop/shutdown</code>, <code>qm set</code>, <code>qm destroy</code>, <code>qm migrate</code>.</li><li><b>pct</b> (Proxmox Container Toolkit) : la même chose pour les <b>conteneurs LXC</b> : <code>pct list</code>, <code>pct enter</code>, <code>pct console</code>, <code>pct restore</code>.</li><li><b>pveam</b> (Appliance Manager) : les <b>templates de CT</b> : <code>pveam update</code>, <code>available</code>, <code>download</code>, <code>list</code>.</li></ul>"},
+  {g:"TP 10 · CLI",q:"Que font qm config 100 | grep ^memory, vzdump 100 --mode stop --storage local et qm destroy 100 ?",a:"<ul><li><code>qm config 100 | grep ^memory</code> : affiche la config de la VM 100 et ne garde, grâce au pipe, que la ligne qui commence par <code>memory</code> (la RAM allouée).</li><li><code>vzdump 100 --mode stop --storage local</code> : sauvegarde complète de la VM 100 en l'arrêtant pendant la copie, archive rangée sur le stockage <code>local</code>.</li><li><code>qm destroy 100</code> : <b>supprime</b> la VM 100 et ses disques, <b>sans confirmation</b>. Utile pour forcer la suppression d'une VM que l'interface n'arrive plus à détruire (avec <code>--purge</code>, la retire aussi des jobs et de la HA).</li></ul>"},
+  {g:"TP 10 · CLI",q:"lvmdiskscan, lvmdump, pveperf, pveversion -v, pvesubscription get",a:"<ul><li><code>lvmdiskscan</code> : liste les périphériques blocs utilisables par LVM et ceux qui sont déjà des PV.</li><li><code>lvmdump</code> : rassemble toute la config et l'état LVM dans une archive de diagnostic (pour le support).</li><li><code>pveperf</code> : mini-benchmark du nœud : puissance CPU, hachages par seconde, débit disque, fsyncs par seconde (critique pour les VM), temps de résolution DNS.</li><li><code>pveversion -v</code> : version de Proxmox et de tous ses paquets (noyau, qemu, lxc, corosync…).</li><li><code>pvesubscription get</code> : état de l'abonnement du nœud (ici « notfound », pas de clé).</li></ul>"},
+  {g:"TP 10 · CLI",q:"Quand le WebGUI est inaccessible mais la CLI fonctionne ?",a:"<p>Service <code>pveproxy</code> ou <code>pvedaemon</code> planté, certificat HTTPS cassé, port 8006 bloqué par une règle de pare-feu, <b>perte du quorum</b> (/etc/pve en lecture seule), erreur dans la config réseau, disque système plein, mise à jour qui a échoué. On répare alors en SSH ou sur la console physique (<code>systemctl restart pveproxy</code>, <code>pvecm expected 1</code>, édition de <code>/etc/network/interfaces</code>).</p>"},
+  {g:"TP 10 · CLI",q:"Les 3 façons d'accéder à la CLI et leurs usages",a:"<ul><li><b>Console physique</b> (écran + clavier, ou IPMI/iDRAC à distance) : marche même sans réseau ; dernier recours quand le réseau ou SSH sont cassés.</li><li><b>Shell de l'interface web</b> (xterm.js ou noVNC) : pratique au quotidien, mais dépend de pveproxy et du navigateur.</li><li><b>SSH</b> : depuis n'importe quel poste du réseau, scriptable, copier-coller, scp ; dépend du réseau et du service sshd.</li></ul><p>Sur une <b>VM</b>, seul noVNC est proposé tant qu'elle n'a pas de port série (<code>serial0</code>) avec un getty : xterm.js a besoin d'un terminal texte, alors que noVNC affiche l'écran graphique.</p>"},
+  {g:"TP 10 · CLI",q:"Pourquoi avoir coché « QEMU Agent » à la première VM ?",a:"<p>Pour que Proxmox communique avec l'invité : <b>arrêt propre</b>, affichage de l'<b>IP</b>, <b>gel du système de fichiers</b> pendant les sauvegardes et snapshots à chaud (cohérence), synchronisation de l'heure. Le paquet <code>qemu-guest-agent</code> doit aussi tourner dans la VM.</p>"}
+ ]
+};
+
+var NEWQ = [
+/* Cours 1 */
+{t:"qcm",s:"cours1",q:"Quel est le taux d'utilisation typique d'un serveur physique non virtualisé, selon le cours ?",o:["~15 %","~50 %","~80 %","~95 %"],a:0,e:"D'où l'intérêt de mutualiser plusieurs VM sur un même serveur."},
+{t:"qcm",s:"cours1",q:"Dans quel mode de virtualisation l'OS invité est-il modifié et sait-il qu'il est virtualisé ?",o:["Isolateur","Paravirtualisation","Émulation","Hyperviseur hébergé"],a:1,e:"Exemple : Xen pour invités Linux, ou les pilotes VirtIO sous KVM."},
+{t:"qcm",s:"cours1",q:"Quels mécanismes du noyau Linux isolent les conteneurs ?",o:["VT-x et AMD-V","Namespaces et cgroups","VMFS et vMotion","RAID et LVM"],a:1,e:"Namespaces (PID, NET, MNT) pour l'isolation, cgroups pour limiter les ressources."},
+{t:"qcm",s:"cours1",q:"Quel mode est le plus lent car il traduit les instructions une à une ?",o:["Émulation (QEMU seul)","Isolateur","Paravirtualisation","Hyperviseur avec VT-x"],a:0,e:"Avantage : il permet de faire tourner un OS d'une autre architecture."},
+{t:"qcm",s:"cours1",q:"Proxmox VE est un hyperviseur…",o:["de type 1 (bare-metal)","de type 2 (hébergé)","émulateur pur","isolateur uniquement"],a:0,e:"Comme ESXi, Hyper-V et Xen. VirtualBox et VMware Workstation sont de type 2."},
+{t:"qcm",s:"cours1",q:"À quoi servent Intel VT-x et AMD-V ?",o:["Chiffrer la mémoire des VM","Donner aux VM un accès direct aux ressources physiques via des instructions CPU","Accélérer le réseau","Remplacer le BIOS"],a:1,e:"Ils corrigent les points faibles : émulation des périphériques et gestion mémoire de chaque invité."},
+{t:"qcm",s:"cours1",q:"Comment s'appelle la migration à chaud chez VMware ?",o:["vMotion","DRS","VMFS","vCenter"],a:0,e:"DRS fait la répartition de charge, VMFS est le système de fichiers partagé, vCenter l'outil de gestion."},
+{t:"qcm",s:"cours1",q:"Qu'est-ce que VMFS ?",o:["Un système de fichiers propriétaire permettant à plusieurs VM d'accéder au même stockage en même temps","Un format de sauvegarde","Un pare-feu VMware","Un protocole de migration"],a:0,e:"VMware Management File Storage."},
+{t:"qcm",s:"cours1",q:"RAID 5 avec 4 disques : rendement et tolérance ?",o:["3/4 utile, 1 disque peut tomber","1/2 utile, 2 disques","100 %, aucun disque","1/4 utile, 3 disques"],a:0,e:"Rendement 1 − 1/n, tolérance d'un disque grâce à la parité."},
+{t:"qcm",s:"cours1",q:"Quel RAID n'offre aucune tolérance de panne ?",o:["RAID 0","RAID 1","RAID 5","RAID 6"],a:0,e:"Le striping sans parité est rapide, mais un disque perdu = tout perdu."},
+{t:"qcm",s:"cours1",q:"Combien de disques minimum pour un RAID 6 ?",o:["2","3","4","6"],a:2,e:"Double parité : il tolère la perte de 2 disques."},
+{t:"qcm",s:"cours1",q:"Dans LVM, qu'est-ce qu'un VG ?",o:["Une partition","Un ensemble de volumes physiques","Un système de fichiers","Un disque virtuel de VM"],a:1,e:"PV = partition, VG = groupe de PV, LV = volume logique qu'on formate."},
+{t:"qcm",s:"cours1",q:"Que représente une VM pour l'OS hôte ?",o:["Un processus comme un autre (via l'hyperviseur)","Un périphérique matériel","Un utilisateur","Un module noyau"],a:0,e:"Et elle se compose de fichiers : stockage et état de la mémoire."},
+{t:"qcm",s:"cours1",q:"Quelle fonctionnalité répartit automatiquement les VM selon la charge des serveurs ?",o:["Répartition de charge (DRS chez VMware)","HA","Snapshot","Mirroring"],a:0,e:"La HA, elle, relance les VM d'un serveur en panne sur les autres."},
+/* Cours 2 */
+{t:"qcm",s:"cours2",q:"Que mesure le PUE d'un datacenter ?",o:["Énergie totale du DC / énergie des équipements IT","Nombre de serveurs par baie","Débit réseau par serveur","Taux de disponibilité"],a:0,e:"Plus il est proche de 1, plus le DC est efficace (OVHcloud < 1,2)."},
+{t:"qcm",s:"cours2",q:"RPO, c'est…",o:["La quantité de données qu'on accepte de perdre","Le temps pour rétablir le service","Le prix d'une sauvegarde","Le nombre de copies"],a:0,e:"RTO = durée de rétablissement. Plus RPO et RTO sont petits, plus c'est cher."},
+{t:"qcm",s:"cours2",q:"Location d'une plateforme de développement et d'exécution, sans gérer l'infra :",o:["PaaS","IaaS","SaaS","On-premise"],a:0,e:"IaaS = appartement vide, PaaS = meublé, SaaS = hôtel."},
+{t:"qcm",s:"cours2",q:"Gmail ou Microsoft 365 sont des exemples de…",o:["SaaS","PaaS","IaaS","CaaS"],a:0,e:"Le fournisseur gère tout, l'utilisateur accède par navigateur."},
+{t:"qcm",s:"cours2",q:"Un SAN donne un accès en mode…",o:["bloc (iSCSI, Fibre Channel)","fichier (NFS, SMB)","objet (S3)","base de données"],a:0,e:"Le NAS, lui, donne un accès fichier sur IP."},
+{t:"qcm",s:"cours2",q:"Qu'est-ce qu'une Availability Zone ?",o:["Un groupe de datacenters isolé (élec, réseau) dans une région","Un pays","Un seul serveur","Un CDN"],a:0,e:"Une région compte au moins 2 AZ, reliées à faible latence (< 10 ms)."},
+{t:"qcm",s:"cours2",q:"Qui doit répliquer les données entre AZ chez AWS ?",o:["Le client","AWS, automatiquement","L'Uptime Institute","Personne, c'est inutile"],a:0,e:"AWS le recommande, mais ne le fait pas automatiquement."},
+{t:"qcm",s:"cours2",q:"Quel critère n'entre PAS dans le choix d'une région ?",o:["La couleur du logo du fournisseur","Les contraintes légales (RGPD)","La latence","Le coût et les services disponibles"],a:0,e:"Gouvernance, latence, services, coût."},
+{t:"qcm",s:"cours2",q:"Dans une API IaaS REST, quelle méthode crée une ressource ?",o:["POST","GET","PUT","DELETE"],a:0,e:"GET interroge, PUT modifie, DELETE supprime."},
+{t:"qcm",s:"cours2",q:"CapEx désigne…",o:["l'investissement initial (matériel, hébergement)","les coûts de fonctionnement","le prix à l'usage","les licences annuelles uniquement"],a:0,e:"OpEx = électricité, licences, maintenance."},
+{t:"qcm",s:"cours2",q:"Un cloud privé, c'est…",o:["un cloud mono-client avec des ressources dédiées","un cloud forcément hébergé chez soi","un cloud gratuit","un cloud sans virtualisation"],a:0,e:"Il peut être on-premise ou accessible via Internet."},
+{t:"qcm",s:"cours2",q:"Que classe l'Uptime Institute avec ses Tiers I à IV ?",o:["Le niveau de redondance et de disponibilité des datacenters","La puissance des serveurs","Les fournisseurs cloud","Les normes de sécurité"],a:0,e:"Un Tier IV est redondé sur tous ses circuits."},
+{t:"qcm",s:"cours2",q:"À quoi servent les edge locations (Points of Presence) ?",o:["Au CDN, pour servir le contenu avec une faible latence","À héberger les bases de données","À la facturation","Aux sauvegardes"],a:0,e:"Exemple : Amazon CloudFront."},
+{t:"qcm",s:"cours2",q:"Quelle loi américaine pose un problème de souveraineté pour des données hébergées en Europe ?",o:["Le Cloud Act","Le RGPD","La loi HDS","L'ISO 27001"],a:0,e:"Un fournisseur américain peut être contraint de livrer des données, même stockées hors des États-Unis."},
+{t:"qcm",s:"cours2",q:"Quel type de sauvegarde ne copie que ce qui a changé depuis la dernière sauvegarde, quelle qu'elle soit ?",o:["Incrémentale","Complète","Différentielle","Miroir"],a:0,e:"La différentielle copie ce qui a changé depuis la dernière complète."},
+{t:"qcm",s:"cours2",q:"Équivalent AWS d'un stockage NAS (fichiers partagés) ?",o:["Amazon EFS","Amazon EBS","Amazon EC2","Amazon RDS"],a:0,e:"EBS ≈ disque attaché (DAS/SAN), S3 = objet, RDS = base de données."},
+/* TP 10 CLI */
+{t:"qcm",s:"cmd",q:"Quelle commande gère les templates de conteneurs ?",o:["pveam","qm","pct","pvesm"],a:0,e:"qm = VM, pct = conteneurs, pvesm = stockages."},
+{t:"qcm",s:"cmd",q:"Que fait qm destroy 100 ?",o:["Supprime la VM 100 et ses disques, sans confirmation","Arrête la VM 100","Sauvegarde la VM 100","Met la VM 100 en pause"],a:0,e:"La CLI ne demande pas de confirmation : prudence."},
+{t:"qcm",s:"cmd",q:"Quelle commande mesure notamment les fsyncs par seconde du disque ?",o:["pveperf","pveversion -v","lvmdiskscan","pvesubscription get"],a:0,e:"Un faible nombre de fsyncs rend les VM lentes."},
+{t:"qcm",s:"cmd",q:"Dans qm config 100 | grep ^memory, que fait le | ?",o:["Il envoie la sortie de la première commande en entrée de la seconde","Il lance les deux commandes en parallèle","Il redirige vers un fichier","Il commente la suite"],a:0,e:"grep ^memory ne garde que la ligne qui commence par memory."},
+{t:"qcm",s:"cmd",q:"Pourquoi une VM n'a-t-elle que noVNC et pas xterm.js ?",o:["Elle n'a pas de port série (serial0) avec un getty","Le navigateur est trop vieux","Le pare-feu bloque xterm.js","Le QEMU Agent est absent"],a:0,e:"xterm.js est un terminal texte, il lui faut une console série."},
+{t:"qcm",s:"cmd",q:"Le WebGUI ne répond plus mais SSH marche. Quelle commande essayer en premier ?",o:["systemctl restart pveproxy","qm destroy 100","pveam update","zpool create"],a:0,e:"pveproxy sert l'interface web sur le port 8006."},
+{t:"qcm",s:"cmd",q:"Quel accès CLI fonctionne même quand tout le réseau du nœud est cassé ?",o:["La console physique (ou IPMI)","SSH","Le shell du WebGUI","L'API REST"],a:0,e:"SSH et le shell web dépendent du réseau."},
+/* Questions des TP */
+{t:"qcm",s:"tpq",q:"Pourquoi faut-il ouvrir le contenu snippets sur un stockage pour un hookscript ?",o:["Le script doit être rangé dans un stockage qui autorise ce type de contenu","Pour chiffrer le script","Pour le sauvegarder","Ce n'est pas nécessaire"],a:0,e:"Ex. local:snippets/hook.pl, rendu exécutable."},
+{t:"qcm",s:"tpq",q:"Un CT ne peut faire tourner que…",o:["Linux, avec le même noyau que l'hôte","Windows","N'importe quel OS","Des OS 32 bits"],a:0,e:"Il partage le noyau de l'hôte."},
+{t:"qcm",s:"tpq",q:"Pourquoi le swap est-il souvent mis à 0 pour des bases de données ?",o:["Le swap disque effondre les performances et rend le comportement imprévisible","Il consomme du CPU","Il est payant","Il empêche les sauvegardes"],a:0,e:"Le swap est bien plus lent que la RAM."},
+{t:"qcm",s:"tpq",q:"Quel système de fichiers n'est qu'en « technology preview » dans Proxmox ?",o:["BTRFS","ZFS","ext4","xfs"],a:0,e:"Ses RAID 5/6 sont instables, il est déconseillé en production."},
+{t:"qcm",s:"tpq",q:"Sur un iSCSI, pourquoi régler le contenu à « none » ?",o:["Pour utiliser les LUN comme base d'un LVM","Pour désactiver le stockage","Pour accepter les ISO","Pour le chiffrer"],a:0,e:"Seul images est un contenu direct d'iSCSI."},
+{t:"qcm",s:"tpq",q:"Avec quel protocole CIFS est-il interchangeable dans Proxmox ?",o:["SMB","NFS","iSCSI","FTP"],a:0,e:"SMB1 n'est pas supporté."},
+{t:"qcm",s:"tpq",q:"Sur quel type de systèmes NFS est-il principalement utilisé ?",o:["Unix / Linux","Windows uniquement","Mainframes","Smartphones"],a:0,e:"CIFS/SMB est la référence côté Windows."}
+];
+
+var S = [C1, C2,
+{id:"base",label:"Bases",intro:"Ce qu'est Proxmox VE et les réglages de départ.",
+ items:[
+  ["Proxmox VE","Hyperviseur basé sur Debian : KVM/QEMU pour les VM, LXC pour les conteneurs, le tout géré par une interface web."],
+  ["VM vs conteneur (CT)","Une VM a son propre noyau et un matériel virtuel. Un CT partage le noyau de l'hôte : plus léger et rapide, mais moins isolé, et pas d'autre OS que Linux."],
+  ["Proxmox imbriqué","Un Proxmox installé dans une VM. Le CPU de la VM doit être en type <code>host</code> pour exposer les fonctions de virtualisation."],
+  ["Discard","Propage TRIM/UNMAP : un fichier supprimé dans la VM libère l'espace sur le stockage de l'hôte. <code>fstrim -av</code> dans l'invité force un TRIM."],
+  ["QEMU Agent","Canal hyperviseur ↔ VM : arrêt propre, récupération d'IP, sauvegardes à chaud cohérentes. Il faut aussi le service <code>qemu-guest-agent</code> dans la VM."],
+  ["SCSI vs SATA","SATA est simple et courant. SCSI (VirtIO SCSI) est le standard en virtualisation."],
+  ["Dépôts APT","<code>pve-enterprise</code> : stable, abonnement payant. <code>pve-no-subscription</code> : gratuit, pour labo, déconseillé en production. <code>pvetest</code> : paquets en développement. Plus les dépôts Debian et Ceph."],
+  ["NTP / Chrony","Chrony est le client NTP par défaut (<code>/etc/chrony/chrony.conf</code>). Une heure juste est critique pour le cluster, Ceph et les codes TOTP."],
+  ["xterm.js vs noVNC","xterm.js : terminal texte (shell hôte ou CT). noVNC : écran graphique d'une VM (installation, BIOS, bureau)."]
+ ],
+ tables:[{title:"Le lab",head:["Machine","Adresse","Accès"],rows:[
+  ["Hôte Proxmox physique","192.168.17.18","https://…:8006 via VPN"],
+  ["Proxmox VE imbriqué","10.10.10.100","<code>ssh -L 8006:10.10.10.100:8006 root@192.168.17.18</code>"],
+  ["VM Debian","10.10.10.2","Passerelle 10.10.10.1, DNS 192.168.17.254"],
+  ["Proxmox Backup Server","10.10.10.201","<code>ssh -L 8007:10.10.10.201:8007 root@192.168.17.18</code>"]
+ ]}],
+ code:[
+  {title:"IP statique de la VM Debian (/etc/network/interfaces)",text:"auto lo\niface lo inet loopback\n\nauto ens18\niface ens18 inet static\n    address 10.10.10.2/24\n    gateway 10.10.10.1\n    dns-nameservers 192.168.17.254"},
+  {title:"Chemin d'un paquet vers Internet",text:"VM interne → Proxmox VE imbriqué → bridge virtuel (vmbr) → Proxmox hôte\n→ carte physique → routeur / NAT → Internet"}
+ ]},
+{id:"secu",label:"Accès & sécurité",intro:"Qui peut se connecter et faire quoi.",
+ items:[
+  ["Realm (royaume)","Source d'authentification d'un utilisateur. L'identité s'écrit <code>user@realm</code>, par exemple <code>root@pam</code> ou <code>admin@pve</code>."],
+  ["PAM vs PVE","PAM : comptes Linux de l'hôte, donc sensible (root@pam a tous les droits). PVE : base interne à Proxmox, hachages dans <code>/etc/pve/priv/shadow.cfg</code>."],
+  ["Autres realms","LDAP et Active Directory pour un annuaire d'entreprise, OpenID Connect pour l'authentification fédérée."],
+  ["Permissions","Un droit = chemin (<code>/</code>) + utilisateur ou groupe + rôle. Propagate étend le droit aux objets enfants. Sans droit, l'interface reste vide."],
+  ["Rôles prédéfinis","<code>PVEAdmin</code> : tout sauf la config système. <code>PVEAuditor</code> : lecture seule. <code>PVEDatastoreAdmin</code> : gestion des stockages. <code>PVESDNAdmin</code> : réseau SDN."]
+ ],
+ tables:[{title:"Les facteurs 2FA",head:["Facteur","Principe","Limite"],rows:[
+  ["TOTP","Code à 6 chiffres renouvelé toutes les 30 s, secret partagé via QR code","Heure synchronisée obligatoire"],
+  ["WebAuthn","Biométrie ou clé FIDO2 intégrée, résistant au phishing","Lié à un appareil, HTTPS valide requis"],
+  ["YubiKey","Clé matérielle USB à brancher ou toucher","Achat d'une clé physique"],
+  ["Recovery keys","10 codes à usage unique générés à l'activation","Si tout est épuisé, il faut un admin en CLI"]
+ ]}]},
+{id:"ct",label:"Conteneurs",intro:"LXC : conteneurs système légers.",
+ items:[
+  ["CPU et mémoire","On règle les cœurs et des limites, sans matériel virtuel. Le swap est du disque utilisé quand la RAM manque : utile en pic, mais bien plus lent."],
+  ["Mount point","Disque supplémentaire monté dans le CT (<code>mp0</code>, taille, chemin comme <code>/mnt/data</code>). Les données survivent au redémarrage."],
+  ["Bind mount vs volume","Bind mount : dossier de l'hôte partagé avec le CT. Volume : géré par Proxmox, donc snapshots et redimensionnement possibles."],
+  ["Réseau d'un CT","Jusqu'à <code>net0</code> à <code>net9</code>, chacun sur un bridge, avec VLAN (tag ou trunks), IP, débit et pare-feu."],
+  ["Hookscript","Script associé au CT (<code>hookscript</code>, ex. <code>local:snippets/script.pl</code>), exécuté aux étapes du cycle de vie : démarrage, arrêt."],
+  ["Templates","Modèles de CT. <code>pveam update</code> rafraîchit la liste, puis on télécharge l'image voulue."]
+ ],
+ code:[{title:"Migrer un CT vers une autre instance Proxmox",text:"# sur la source\nvzdump 201 --mode stop --compress zstd --dumpdir /var/lib/vz/dump\nscp /var/lib/vz/dump/vzdump-lxc-201-*.tar.zst root@<IP_DEST>:/var/lib/vz/dump/\n\n# sur la destination\npvesm set local --content iso,vztmpl,backup,rootdir,images\npct restore 201 /var/lib/vz/dump/vzdump-lxc-201-*.tar.zst --storage local\npct config 201\npct start 201"}]},
+{id:"stock",label:"Stockage",intro:"File level : on voit des fichiers. Block level : on voit des volumes bruts.",
+ items:[
+  ["File level","Système de fichiers POSIX, tout type de contenu. Exemples : Directory, NFS, CIFS."],
+  ["Block level","Volumes blocs, surtout pour les disques de VM. Exemples : LVM, iSCSI, Ceph RBD."],
+  ["Thin provisioning","Les blocs ne sont alloués qu'à l'écriture. On peut sur-allouer, mais un pool plein provoque des erreurs d'E/S et de la corruption : surveiller l'espace libre."],
+  ["qcow2 vs LVM-thin","qcow2 : thin provisioning au niveau du format d'image. LVM-thin : au niveau du pool, avec des volumes raw."],
+  ["Stockage partagé","NFS, iSCSI ou Ceph sont accessibles par tous les nœuds : migration à chaud sans recopier les disques. Un stockage local reste physiquement distinct sur chaque nœud."],
+  ["Content tags","<code>images</code> disques de VM, <code>rootdir</code> données de CT, <code>iso</code>, <code>vztmpl</code> modèles de CT, <code>backup</code> sauvegardes vzdump, <code>snippets</code> scripts, <code>import</code> OVA et disques à importer."],
+  ["Configuration","Tous les stockages sont déclarés dans <code>/etc/pve/storage.cfg</code>, distribué à tout le cluster. Directory utilise <code>/var/lib/vz</code> pour <code>local</code>."]
+ ],
+ tables:[
+  {title:"Types de stockage",head:["Type","Niveau","Tags pris en charge","À retenir"],rows:[
+   ["Directory","File","images, rootdir, iso, vztmpl, backup, snippets","Simple dossier (ext4 ou xfs), aucune redondance"],
+   ["LVM","Block","images, rootdir","Volumes logiques, aucune redondance"],
+   ["LVM-thin","Block","images, rootdir","Thin provisioning, local uniquement"],
+   ["ZFS","File + Block","images, rootdir","RAID logiciel, checksums, snapshots, compression, cache ARC"],
+   ["NFS","File","les 6 tags","Partagé, idéal ISO, backups et migration. Retries infinis en cas de timeout"],
+   ["CIFS/SMB","File","les 6 tags","Authentification par compte, SMB1 non supporté"],
+   ["iSCSI","Block","images seulement","LUN distants, trafic non chiffré par défaut"]
+  ]},
+  {title:"Niveaux de RAID ZFS",head:["Niveau","Tolérance","Quand le choisir"],rows:[
+   ["RAID0 (stripe)","aucune","Performance pure, un disque perdu = pool perdu"],
+   ["Mirror (RAID1)","n-1 disques","VM : meilleurs IOPS, environ 50 % de capacité utile"],
+   ["RAID10","1 par miroir","VM : miroirs agrégés"],
+   ["RAIDZ1 / Z2 / Z3","1 / 2 / 3 disques","Meilleure capacité utile, RAIDZ2 = bon compromis"],
+   ["dRAID","selon config","Très grands pools"]
+  ]}
+ ],
+ note:"ZFS doit accéder directement aux disques : avec un contrôleur RAID matériel, passer en mode HBA/IT."},
+{id:"backup",label:"Sauvegardes",intro:"Snapshot pour revenir en arrière vite, vzdump pour se protéger d'une panne.",
+ items:[
+  ["Snapshot","Point de retour sur le même stockage, dépendant du disque d'origine. Utile avant une mise à jour ou un test. Si le stockage tombe, VM et snapshots sont perdus ensemble. Option « Include RAM » pour garder l'état mémoire."],
+  ["VZDump","Copie complète et indépendante (disques + config) dans une archive. Peut être stockée ailleurs et restaurée sur un autre serveur."],
+  ["Compression et notifications","ZSTD : rapide et efficace, économise de l'espace. Les notifications mail suivent succès et échecs."],
+  ["Backup planifié","Job de sauvegarde avec stockage, mode, sélection des VM/CT et horaire (ex. <code>sun 01:00</code>)."],
+  ["Protected","Marque une sauvegarde pour qu'elle ne soit pas supprimée par la rétention."],
+  ["PBS (Proxmox Backup Server)","Serveur de sauvegarde dédié (interface sur le port 8007) avec un datastore. On le relie à Proxmox VE avec son adresse, un compte, le datastore et le fingerprint du certificat. Il sert ensuite de stockage de backup."]
+ ],
+ tables:[{title:"Modes de sauvegarde",head:["Mode","Principe","Avantage","Inconvénient"],rows:[
+  ["Stop","Arrête la VM/CT pendant la copie","Cohérence maximale","Service indisponible"],
+  ["Suspend","Met en pause pendant la copie","Coupure plus courte que Stop","Coupure quand même, plus d'espace temporaire pour les CT"],
+  ["Snapshot","Copie à chaud","Aucune interruption","Cohérence moins garantie, charge sur le serveur"]
+ ]},
+ {title:"Mise en place du PBS (atelier défi)",head:["Étape","Où","Action"],rows:[
+  ["1","PVE","Créer la VM PBS (10.10.10.201) et installer depuis l'ISO"],
+  ["2","Poste","Tunnel <code>ssh -L 8007:10.10.10.201:8007 root@192.168.17.18</code>, puis https://localhost:8007"],
+  ["3","PVE puis PBS","Ajouter un disque à la VM PBS, puis dans PBS : Disks → Directory → Create, qui crée le datastore"],
+  ["4","PBS","Dashboard → Show Fingerprint (empreinte SHA-256 du certificat auto-signé)"],
+  ["5","PVE","Datacenter → Storage → Add → Proxmox Backup Server : serveur, compte, datastore, fingerprint"],
+  ["6","PVE","Sauvegarde vers <code>pbs</code>, job <code>sun 01:00</code> vers <code>pbs</code>, puis restauration testée"]
+ ]},
+ {title:"Stockages déclarés dans le lab",head:["ID","Type","Contenu","Partagé"],rows:[
+  ["local","Directory (/var/lib/vz)","Backup, ISO, templates CT","<span class='no'>Non</span>"],
+  ["local-lvm","LVM-Thin","Disques VM, conteneurs","<span class='no'>Non</span>"],
+  ["iso-images","NFS","ISO","<span class='yes'>Oui</span>"],
+  ["iSCSI-target","iSCSI (FreeNAS)","Disques","<span class='yes'>Oui</span>"],
+  ["partage","SMB/CIFS","Backup, disques, import, ISO, CT","<span class='yes'>Oui</span>"],
+  ["pbs","Proxmox Backup Server","Backup","<span class='yes'>Oui</span>"]
+ ]}],
+ code:[{title:"Exemple de job vzdump (journal du TP)",text:"vzdump 201 --node pve-student-18 --storage local --mode stop \\\n       --compress zstd --protected 1 --notes-template '{{guestname}}'\n# → /var/lib/vz/dump/vzdump-lxc-201-2026_09_29-10_50_28.tar.zst\n#   mount points inclus : rootfs (/) et mp0 (/mnt/data)\n#   notification : mail-to-root"}]},
+{id:"reseau",label:"Réseau",intro:"Bridges, NAT, VLAN, bonds : du schéma à /etc/network/interfaces.",
+ items:[
+  ["Linux Bridge (vmbr)","Commutateur L2 virtuel. L'IP et la passerelle de l'hôte se mettent sur le bridge. La carte physique devient un port du bridge (<code>inet manual</code>, sans IP)."],
+  ["tap101i0","Port virtuel créé côté hôte pour la carte <code>net0</code> de la VM 101 (<code>tap&lt;vmid&gt;i&lt;n&gt;</code>), relié au bridge. A une MAC, pas d'IP (elle est dans la VM)."],
+  ["Noms prédictibles","<code>en</code> Ethernet, <code>wl</code> Wi-Fi. Puis <code>o</code> onboard, <code>p</code> bus PCI, <code>s</code> slot, <code>f</code> fonction, <code>u</code> port USB, <code>x</code> MAC. Ex : <code>enp3s0f1</code> = PCI bus 3, slot 0, fonction 1."],
+  ["Bridgé vs routé","Bridgé : la VM est sur le LAN, le NAT est fait par le routeur. Routé : réseau privé derrière le PVE, qui route et masque (MASQUERADE)."],
+  ["iptables","Les règles NAT sont globales (tables Netfilter du noyau), pas attachées à une interface. <code>-s</code> et <code>-o</code> limitent leur portée."],
+  ["Open vSwitch (OVS)","Types : OVS Bridge, OVS Bond, OVS IntPort. En plus de Linux : supervision (NetFlow, sFlow, miroir de ports), VLAN fins, tunnels GRE/VXLAN, OpenFlow/SDN, QoS."],
+  ["VLAN aware","Le bridge transporte plusieurs VLAN 802.1Q sur un trunk. Un tag sur la carte de la VM en fait un port d'accès. <code>vmbrX.20</code> n'est créé que si le PVE a besoin d'une IP dans le VLAN 20. Le port du switch doit être en trunk."],
+  ["Bond","Agrégation de liens. L'IP se met sur <code>bond0</code>, pas sur les esclaves. Un bond ne relie que des cartes, il faut un bridge au-dessus pour les VM. MAC par défaut : celle du premier esclave."]
+ ],
+ tables:[{title:"Modes de bond",head:["Mode","Principe","Config switch ?"],rows:[
+  ["balance-rr","Paquets à tour de rôle","<span class='no'>Oui</span>"],
+  ["active-backup","Une carte active, les autres en secours","<span class='yes'>Non</span>"],
+  ["balance-xor","Répartition par hash de MAC","<span class='no'>Oui</span>"],
+  ["broadcast","Chaque paquet sur toutes les cartes","Compatible requis"],
+  ["802.3ad","LACP dynamique","<span class='no'>Oui (LAG/LACP)</span>"],
+  ["balance-tlb","Émission répartie selon la charge","<span class='yes'>Non</span>"],
+  ["balance-alb","TLB + réception répartie via réponses ARP modifiées","<span class='yes'>Non</span>"]
+ ]}],
+ code:[
+  {title:"Routé avec NAT (vmbr1 = réseau privé)",text:"auto vmbr1\niface vmbr1 inet static\n    address 10.10.10.1/24\n    bridge-ports none\n    bridge-stp off\n    bridge-fd 0\n    post-up   echo 1 > /proc/sys/net/ipv4/ip_forward\n    post-up   iptables -t nat -A POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE\n    post-down iptables -t nat -D POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE"},
+  {title:"Bridgé (l'IP est sur le bridge)",text:"auto eno1\niface eno1 inet manual\n\nauto vmbr0\niface vmbr0 inet static\n    address 192.168.17.18/24\n    gateway 192.168.17.254\n    bridge-ports eno1\n    bridge-stp off\n    bridge-fd 0"},
+  {title:"Bond LACP avec IP",text:"auto bond0\niface bond0 inet static\n    address 192.168.1.11/24\n    bond-slaves eno2 eno3\n    bond-mode 802.3ad\n    bond-miimon 100\n    bond-xmit-hash-policy layer2+3"}
+ ]},
+{id:"fw",label:"Pare-feu",intro:"Règles par zone, avec des objets réutilisables.",
+ items:[
+  ["Activation","Le pare-feu doit être activé au niveau Datacenter, puis sur la VM/CT, et l'option Firewall cochée sur sa carte réseau. Sinon les règles n'ont aucun effet."],
+  ["Zones","<code>Host</code> : trafic vers/depuis le PVE (routé inclus). <code>VM</code> : trafic d'une VM ou d'un CT. <code>VNet</code> : trafic qui traverse un réseau SDN."],
+  ["Directions","<code>IN</code> entrant dans la zone, <code>OUT</code> sortant, <code>FORWARD</code> transitant. FORWARD demande le pare-feu nftables (<code>proxmox-firewall</code>)."],
+  ["Protocole vs macro","Protocole : choix précis (TCP, UDP, ICMP) avec port. Macro : service prédéfini qui regroupe protocole et ports (SSH = TCP/22, DNS = TCP et UDP/53)."],
+  ["Security group","Ensemble de règles réutilisable, inséré dans plusieurs pare-feux."],
+  ["Alias","Nom pour une IP ou un CIDR (ex. <code>ubuntu-ct</code> = 10.10.10.10)."],
+  ["IPSet","Groupe d'IP ou d'alias utilisable comme source ou destination."],
+  ["Autres protocoles vus","<code>igmp</code> : appartenance aux groupes multicast. <code>egp</code> : ancien protocole de routage entre systèmes autonomes. <code>ipencap</code> : IP dans IP (tunnel)."]
+ ],
+ code:[{title:"Tester une règle de pare-feu",text:"# Règle : IN, ACCEPT, TCP, port 18080, source <IP_poste_test>/32\n# Dans la VM\npython3 -m http.server 18080 --bind 0.0.0.0\nss -lnt                      # vérifie l'écoute sur 18080\n\n# Depuis le poste autorisé : doit répondre\ncurl --connect-timeout 3 http://<IP_VM>:18080/\n# Désactiver la règle (ou autre IP) : doit échouer ou expirer"}]},
+{id:"cluster",label:"Cluster & HA (TP 11)",intro:"Trois PVE réunis en Cluster-01 : gestion commune, migration, réplication ZFS et haute disponibilité. Réponses détaillées aux questions du TP en bas de page.",
+ items:[
+  ["Cluster Proxmox","Plusieurs nœuds PVE gérés comme un seul : une interface web sur n'importe quel nœud, utilisateurs, permissions et stockages partagés. Base : <b>corosync</b> (communication, quorum) + <b>pmxcfs</b> (/etc/pve répliqué)."],
+  ["pmxcfs","Système de fichiers du cluster monté sur <code>/etc/pve</code>. Stocké dans une base SQLite (<code>/var/lib/pve-cluster/config.db</code>) et répliqué en temps réel sur tous les nœuds via corosync. Passe en <b>lecture seule</b> sans quorum."],
+  ["Créer / rejoindre","Datacenter → Cluster → <b>Create Cluster</b> sur le 1er nœud, puis <b>Join Information</b> → copie → <b>Join Cluster</b> sur les autres (mot de passe root du 1er nœud). CLI : <code>pvecm create</code>, <code>pvecm add &lt;IP&gt;</code>, <code>pvecm status</code>."],
+  ["Migration","Offline : VM arrêtée, on déplace config + disques. Online (VM uniquement) : copie de la RAM à chaud. Un <b>CT</b> n'a que le <b>Restart Mode</b> : arrêt, déplacement, redémarrage."],
+  ["Blocages de migration vus","<b>CD/DVD local</b> monté (« Cannot migrate VM with local CD/DVD ») → Do not use any media. <b>Trop de vCPU</b> pour la cible (« MAX 1 vcpus allowed ») → la cible doit pouvoir accueillir la même config."],
+  ["Réplication","Copie périodique des <b>disques</b> d'une VM/CT vers un autre nœud par snapshots ZFS incrémentaux (<code>zfs send/receive</code>). <b>ZFS uniquement</b>, pool de <b>même nom</b> sur chaque nœud. Ne crée pas de VM/CT sur la cible."],
+  ["Pool ZFS par nœud","<code>storage.cfg</code> déclare le stockage pour tout le cluster, mais le pool est <b>local</b> : il faut le créer sur chaque nœud (<code>zpool create zfs-vol /dev/sdb</code>). Sinon : « Active: No », icône ?, et erreur « missing replicate feature » / échec SSH."],
+  ["HA en PVE 9","Datacenter → HA → <b>Resources</b> → Add (ex. <code>ct:201</code>). Les <b>HA Groups</b> sont remplacés par les <b>Node Affinity Rules</b> (HA → Affinity Rules) : nœuds autorisés, priorités, strict."],
+  ["CRM et LRM","<b>CRM</b> (<code>pve-ha-crm</code>) : un seul master élu, décide pour tout le cluster (placement, relocalisation, fencing). <b>LRM</b> (<code>pve-ha-lrm</code>) : sur chaque nœud, exécute localement start/stop/migrate. États : active, idle, wait_for_agent_lock."],
+  ["Fencing","Un nœud qui perd le quorum alors qu'il a des ressources HA <b>se redémarre lui-même</b> via le watchdog (60 s, softdog ou watchdog matériel). Garantit qu'une VM ne tourne jamais deux fois avant d'être relancée ailleurs."]
+ ],
+ tables:[
+  {title:"Ce qui sert à quoi",head:["Besoin","Stockage requis","Pourquoi"],rows:[
+   ["Migration manuelle offline","Local possible","Les disques sont copiés vers la cible (lent si gros)"],
+   ["Migration live d'une VM","Partagé idéal, local possible (VM)","Partagé : seule la RAM voyage. Local : disques copiés en plus par drive-mirror"],
+   ["Réplication","ZFS local, même nom de pool partout","S'appuie sur zfs send/receive de snapshots"],
+   ["HA (relocalisation auto)","Partagé (NFS, iSCSI, Ceph) ou ZFS répliqué","Quand un nœud meurt, on ne peut plus rien copier depuis lui"]
+  ]},
+  {title:"Statut HA (Datacenter → HA)",head:["Ligne","Sens"],rows:[
+   ["quorum OK","Le cluster a la majorité des votes"],
+   ["master pveXX (active)","Le CRM qui détient le verrou de manager et prend les décisions"],
+   ["lrm XX (active)","L'agent local a au moins une ressource HA à gérer et tient son verrou (watchdog armé)"],
+   ["lrm XX (idle)","Rien à gérer sur ce nœud"],
+   ["ct:201 started / Failback true","Ressource gérée par la HA, état demandé started ; retour automatique vers le nœud prioritaire"]
+  ]}
+ ],
+ code:[
+  {title:"Commandes cluster",text:"pvecm status              # quorum, votes, membres\npvecm nodes               # liste des nœuds et ID\ncorosync-cfgtool -s       # état des liens corosync (knet)\ncorosync-cmapctl | grep -E 'totem.token|consensus'   # timers effectifs\nha-manager status         # vue HA en CLI\nzpool list ; pvesm status # pool ZFS et stockages actifs par nœud"},
+  {title:"Créer le pool ZFS sur un nœud (pve02, pve03)",text:"for h in /sys/class/scsi_host/host*/scan; do echo \"- - -\" > $h; done\nlsblk                                        # nouveau disque sdb\nzpool create -o ashift=12 zfs-vol /dev/sdb\npvesm set zfs-vol --nodes VM-PVE,pve02,pve03"}
+ ],
+ qa:[
+  {g:"Création du cluster",q:"1. Type du réseau « Cluster » ? Pour quels échanges ?",a:"<p>C'est le <b>réseau corosync</b> : un réseau IP en <b>UDP unicast</b> (transport <b>Kronosnet / knet</b>, ports <b>UDP 5405-5412</b>), chiffré et authentifié.</p><p>Il est réservé aux échanges de <b>contrôle du cluster</b> :</p><ul><li>appartenance (qui est vivant) et <b>quorum</b> ;</li><li>réplication de <b>/etc/pve</b> (pmxcfs) : configs de VM, utilisateurs, stockages, HA ;</li><li>messages du gestionnaire HA.</li></ul><p>Il ne transporte <b>pas</b> la RAM des migrations, ni les données de stockage, ni le trafic des VM. Corosync exige une <b>latence faible et stable (&lt; 5 ms)</b> et supporte mal la gigue : on lui dédie idéalement un réseau physique. On peut définir jusqu'à <b>8 liens</b> (link0…link7) pour éviter un point unique de défaillance ; seul le lien de plus haute priorité sert tant qu'il fonctionne.</p>"},
+  {g:"Création du cluster",q:"2. Que contiennent les informations de jonction ? Le fingerprint ?",a:"<p>Le bloc « Join Information » est un texte encodé (base64 d'un JSON) qui contient : l'<b>adresse IP</b> du nœud existant, le <b>nom du cluster</b>, la configuration <b>totem / des liens</b> corosync, et le <b>fingerprint</b> du certificat du nœud.</p><p>Il ne contient <b>pas le mot de passe</b> : on saisit à part celui de <code>root@pam</code> du nœud existant.</p><p>Le <b>fingerprint</b> est l'empreinte <b>SHA-256</b> du certificat HTTPS du nœud existant. Le nœud qui rejoint vérifie que le serveur présente bien ce certificat avant de lui envoyer le mot de passe root : protection contre un <b>homme du milieu</b>, alors que le certificat est auto-signé.</p>"},
+  {g:"Création du cluster",q:"3. Pourquoi PVE-02 ne s'affiche plus et demande de recharger la page ?",a:"<p>En rejoignant le cluster, PVE-02 :</p><ul><li><b>remplace son /etc/pve</b> par celui du cluster : sa clé d'authentification change, donc le ticket de session du navigateur devient invalide ;</li><li>reçoit un <b>nouveau certificat HTTPS signé par la CA du cluster</b>, et <code>pveproxy</code> redémarre.</li></ul><p>Le navigateur voit un certificat différent sur la même adresse : « Secure Connection Failed », la tâche ne se termine pas à l'écran. Le nœud reste joignable par son IP ; il suffit de recharger, accepter le certificat et se reconnecter. Il apparaît ensuite dans l'arbre de tous les nœuds.</p>"},
+  {g:"Migration",q:"1. La migration à chaud fait-elle un instantané ? Quel mécanisme ?",a:"<p><b>Pas de snapshot</b> au sens Proxmox. La migration à chaud QEMU utilise l'algorithme de <b>pré-copie</b> (pre-copy) :</p><ol><li><b>Vérifications</b> : le nœud cible doit pouvoir accueillir la même config (CPU, RAM, pas de ressource locale comme un CD monté). C'est cette phase qui a échoué avec « MAX 1 vcpus ».</li><li><b>Démarrage de la VM cible</b> en mode <code>-incoming</code> : processus QEMU vide, en pause, qui attend l'état.</li><li><b>Disques</b> : si stockage partagé, rien à copier. Si disques locaux : <b>drive-mirror</b> (copie bloc à bloc par NBD), avec suivi des blocs modifiés pendant la copie.</li><li><b>Copie itérative de la RAM</b> : 1re passe = toute la mémoire ; ensuite, seules les pages <b>modifiées entre-temps</b> (dirty pages, suivies par le dirty logging de KVM) sont renvoyées, à chaque passe moins nombreuses.</li><li><b>Stop-and-copy</b> : quand le reste est assez petit pour tenir dans le temps d'arrêt toléré (<code>migrate_downtime</code>, 0,1 s par défaut), la VM source est mise en pause, on envoie les dernières pages + l'état des périphériques et des registres CPU.</li><li><b>Reprise</b> sur la cible, arrêt de la source. Le <b>conntrack state</b> (case vue dans la fenêtre) transfère l'état des connexions du pare-feu.</li></ol><p>Si la VM écrit plus vite que le réseau ne transfère, la migration ne converge pas : QEMU peut ralentir la VM (<b>auto-converge</b>) ou basculer en <b>post-copie</b>. Pour un <b>CT</b>, aucune migration à chaud : Restart Mode.</p>"},
+  {g:"Migration",q:"2. Propre à Proxmox ou ouvert ? Comparaison avec les autres hyperviseurs",a:"<p>Le mécanisme est celui de <b>QEMU/KVM</b>, open source (protocole de migration QEMU). Proxmox ne fait qu'<b>orchestrer</b> : vérifications, démarrage de la cible, tunnel SSH ou réseau de migration dédié, nettoyage. La pré-copie vient des travaux de Clark et al. (Xen, 2005) et est devenue le standard.</p><table><tr><th>Système</th><th>Approche</th></tr><tr><td>QEMU/KVM (Proxmox)</td><td>Pré-copie, option post-copie, auto-converge, compression XBZRLE ; drive-mirror pour les disques locaux</td></tr><tr><td>VMware vMotion</td><td>Pré-copie, propriétaire ; Storage vMotion pour déplacer les disques ; réseau vMotion dédié</td></tr><tr><td>Xen</td><td>Pré-copie (papier fondateur de 2005)</td></tr><tr><td>Hyper-V</td><td>Pré-copie, transport TCP compressé ou SMB Direct (RDMA) ; « shared nothing » possible</td></tr></table><p>Tous partagent le principe : copier la RAM pendant que la VM tourne, puis une courte pause finale.</p>"},
+  {g:"Migration",q:"3. La migration prend-elle un instantané implicite des disques ?",a:"<ul><li><b>Stockage partagé</b> : non, les disques ne bougent pas, seule la RAM est transférée.</li><li><b>Disques locaux, migration à chaud</b> : non, c'est un <b>drive-mirror</b> (copie continue + suivi des blocs modifiés), pas un snapshot.</li><li><b>Disques locaux, migration offline</b> : dépend du stockage. Sur <b>ZFS</b>, Proxmox crée un <b>snapshot temporaire</b> pour faire un <code>zfs send</code> ; avec une réplication existante, seul le delta depuis le dernier snapshot de réplication est envoyé. Pour qcow2/raw sur Directory, le fichier est copié (export/import en flux).</li></ul>"},
+  {g:"Migration",q:"4. Quel stockage pour la migration i) manuelle ii) automatique ?",a:"<p><b>i) Manuelle</b> : un stockage <b>local</b> suffit, les disques sont copiés vers la cible (lent : 15 Gio dans notre cas, d'où l'avertissement). Un stockage <b>partagé</b> évite la copie. Interdit : ressource locale non transférable (ISO montée).</p><p><b>ii) Automatique (HA)</b> : il faut que les disques soient <b>déjà disponibles sur le nœud cible</b> au moment de la panne : <b>stockage partagé</b> (NFS, iSCSI, Ceph) ou <b>réplication ZFS</b>. Un nœud en panne ne peut plus envoyer ses disques. Avec la réplication, on perd ce qui a été écrit depuis le dernier sync (RPO = intervalle de réplication).</p>"},
+  {g:"Réplication",q:"1. La réplication crée-t-elle une autre VM ou CT ?",a:"<p><b>Non.</b> Elle ne copie que les <b>volumes disques</b>, sous forme de snapshots ZFS incrémentaux, dans le pool du nœud cible. La configuration reste celle du nœud source, et la VM/CT n'existe qu'une fois dans le cluster (un seul VMID).</p><p>Les copies servent à accélérer une <b>migration</b> (seul le delta est envoyé) et à permettre à la <b>HA</b> de redémarrer la machine sur la cible si la source tombe.</p>"},
+  {g:"Réplication",q:"2. Conditions et paramètres nécessaires ?",a:"<ul><li>Un <b>cluster</b> fonctionnel (quorum) et un réseau entre nœuds (SSH entre nœuds).</li><li>Des disques sur un stockage <b>ZFS local</b>, avec un <b>pool du même nom</b> sur la source et la cible (ici <code>zfs-vol</code>).</li><li>De la <b>place</b> sur la cible.</li><li>Paramètres du job : nœud cible, <b>planification</b> (ex. <code>*/30</code>), limite de débit, commentaire. Option <b>Skip replication</b> par disque.</li></ul>"},
+  {g:"Questions avancées",q:"1. Principe et nécessité du quorum",a:"<p>Le <b>quorum</b> est la règle : une partie du cluster n'a le droit d'agir que si elle détient la <b>majorité stricte des votes</b>. Chaque nœud a 1 vote : quorum = ⌊N/2⌋ + 1. Avec 3 nœuds : 2 votes. On peut perdre 1 nœud.</p><p>Il évite le <b>split-brain</b> : si le réseau se coupe en deux, chaque moitié croit l'autre morte. Sans quorum, les deux pourraient démarrer la même VM sur le même disque partagé, et donc le corrompre, ou modifier /etc/pve chacune de leur côté. Avec le quorum, une seule moitié au plus peut être majoritaire.</p><p>Sans quorum : <b>/etc/pve passe en lecture seule</b>, on ne peut plus démarrer ni modifier de VM, et les nœuds HA isolés <b>se fencent</b>. À 2 nœuds, on ajoute un <b>QDevice</b> (vote externe). <code>pvecm expected 1</code> force le quorum en dépannage, à manier avec prudence.</p>"},
+  {g:"Questions avancées",q:"2. Protocole, algorithme et temporisateurs du quorum",a:"<p><b>Corosync</b> (Corosync Cluster Engine), avec trois briques :</p><ul><li><b>Transport knet</b> : UDP unicast, chiffré, multi-liens.</li><li><b>Totem</b> (Single Ring Ordering and Membership protocol) : les nœuds forment un <b>anneau logique</b> où circule un <b>jeton</b>. Seul le détenteur du jeton peut diffuser ses messages, ce qui donne un <b>ordre total</b> identique pour tous (virtual synchrony) : tous les nœuds appliquent les modifications de /etc/pve dans le même ordre. Si le jeton n'est pas revu à temps, Totem déclare une perte, et les nœuds survivants négocient une <b>nouvelle appartenance</b> (membership).</li><li><b>votequorum</b> : à chaque nouvelle appartenance, compte les votes et décide si la partition est <b>quorate</b>.</li></ul><p><b>Temporisateurs</b> (section <code>totem</code>) :</p><ul><li><code>token</code> : délai sans jeton avant de déclarer un nœud perdu. Proxmox calcule <b>token = 3000 + (N − 2) × token_coefficient</b> ms (coefficient 650 ms par défaut, 125 ms sur les nouveaux clusters PVE ≥ 9.2). 3 nœuds → 3 650 ms.</li><li><code>consensus</code> = <b>1,2 × token</b> : temps pour s'accorder sur la nouvelle appartenance. Il doit être supérieur au token.</li><li><code>token_coefficient</code> : allonge le délai avec le nombre de nœuds, car le jeton doit faire tout le tour de l'anneau.</li></ul><p><b>Pourquoi ces valeurs</b> : assez court pour détecter une panne en quelques secondes, assez long pour ne pas exclure un nœud à cause d'une simple gigue réseau (faux positif). Contrainte : <b>token + consensus &lt; 30 s</b>, et même &lt; 45 s avec HA, pour rester bien en dessous du <b>watchdog de 60 s</b> : le cluster doit avoir reformé son quorum avant qu'un nœud sain ne se fence. Vérifier avec <code>corosync-cmapctl | grep totem</code>.</p><p>Côté HA : un tour du gestionnaire toutes les ~10 s, watchdog de 60 s, soit environ <b>2 minutes</b> entre la panne d'un nœud et le redémarrage de ses ressources ailleurs.</p>"},
+  {g:"Questions avancées",q:"3. À quoi sert la « Priorité » dans la HA ?",a:"<p>Dans un groupe HA (PVE 8) ou une <b>Node Affinity Rule</b> (PVE 9), chaque nœud reçoit une priorité. La ressource tourne sur le nœud disponible de <b>plus haute priorité</b> ; à priorité égale, la HA répartit selon la charge.</p><p>Avec <b>Failback</b> activé, quand un nœud prioritaire revient, la ressource y <b>retourne automatiquement</b>. Avec <b>strict</b>, la ressource ne peut tourner que sur les nœuds listés (sinon elle s'arrête) ; non strict, elle préfère ces nœuds mais peut aller ailleurs.</p>"},
+  {g:"Questions avancées",q:"4. À quoi servent Max. Restart et Max. Relocate ?",a:"<p>C'est la <b>politique en cas d'échec de démarrage</b> :</p><ul><li><b>Max. Restart</b> (défaut 1) : nombre de tentatives de redémarrage <b>sur le même nœud</b>.</li><li><b>Max. Relocate</b> (défaut 1) : une fois les redémarrages épuisés, nombre de déplacements vers <b>un autre nœud</b>.</li></ul><p>Si tout échoue, la ressource passe en état <b>error</b> et attend une intervention. Le compteur de relocalisation repart à zéro après un démarrage réussi. C'est exactement ce qu'on observe au test de la page 27 : échec sur server2, puis relocalisation vers server1.</p>"},
+  {g:"Questions avancées",q:"5. Rôle d'un LRM",a:"<p>Le <b>Local Resource Manager</b> (<code>pve-ha-lrm</code>) tourne sur chaque nœud. Il :</p><ul><li>lit l'état demandé par le CRM pour <b>ses</b> ressources et exécute localement start, stop, migrate, relocate ;</li><li>remonte le résultat (succès, échec) au CRM ;</li><li>tient un <b>verrou</b> dans /etc/pve et <b>alimente le watchdog</b> tant qu'il a le quorum.</li></ul><p>S'il perd le quorum alors qu'il a des ressources actives, il cesse d'alimenter le watchdog : le nœud <b>redémarre au bout de 60 s</b> (self-fencing). Le CRM peut alors relancer ses ressources ailleurs sans risque de doublon. État <b>idle</b> = aucune ressource à gérer, <b>active</b> = verrou tenu, watchdog armé.</p>"},
+  {g:"Questions avancées",q:"6. Pourquoi, après la migration, le CT ne peut pas démarrer ?",a:"<p>La migration déplace la <b>configuration</b> du CT, mais le nœud cible doit fournir tout ce qu'elle référence. Dans le TP, server2 n'a pas l'<b>interface réseau (bridge)</b> que la carte <code>net0</code> du CT utilise (ex. un <code>vmbr1</code> non créé ou non activé, cf. l'interface activée en Autostart sur server3). Le démarrage échoue donc.</p><p>Autres causes possibles du même type : <b>disque absent</b> sur la cible (stockage local non répliqué, pool ZFS inexistant), stockage déclaré mais inactif, ressources insuffisantes.</p><p>La HA applique alors sa politique : Max. Restart sur server2, puis <b>relocalisation</b> vers un nœud qui convient (server1). Leçon : les nœuds d'un cluster doivent être <b>homogènes</b> (mêmes noms de bridges, mêmes stockages).</p>"}
+ ]},
+{id:"piege",label:"Pièges & détails",intro:"Les subtilités qu'on rate : mots qui se ressemblent, comportements cachés, endroits où se configurent les choses.",
+ items:[
+  ["Stop ≠ Shutdown","Shutdown demande un arrêt ACPI : l'invité s'éteint proprement. Stop coupe immédiatement, comme débrancher la prise : risque de corruption."],
+  ["Pause ≠ Hibernate","Pause (<code>qm suspend</code>) gèle les vCPU, l'état reste en RAM de l'hôte, reprise instantanée avec Resume. Hibernate écrit la RAM sur disque et arrête la VM."],
+  ["Mode Suspend de vzdump","Pour une VM : suspend puis lance le mode snapshot, donc coupure plus longue sans meilleure cohérence. Pour un CT : rsync dans un dossier temporaire, courte suspension, second rsync."],
+  ["Backup Snapshot d'un CT","Demande un stockage qui gère les snapshots. Sinon Proxmox retombe en mode suspend."],
+  ["Rollback et RAM","Snapshot avec « Include RAM » : retour en fonctionnement au même point. Sans RAM : seul le disque revient, la VM repart à froid."],
+  ["Resize d'un disque","On peut seulement agrandir. Il faut ensuite agrandir la partition et le système de fichiers dans l'invité."],
+  ["xterm.js sur une VM","Demande un port série (<code>serial0</code>) et un getty dans l'invité, sinon seul noVNC marche. Les CT et le shell de l'hôte fonctionnent directement."],
+  ["Utilisateurs @pam","Un utilisateur @pam doit aussi exister côté Linux. Un utilisateur @pve n'existe que dans Proxmox."],
+  ["Apply Configuration","Les modifications réseau sont écrites dans <code>/etc/network/interfaces.new</code> et appliquées au clic (ifupdown2, <code>ifreload -a</code>)."],
+  ["Dépôt enterprise sans clé","<code>apt update</code> renvoie une erreur 401. On le désactive et on active no-subscription (labo)."],
+  ["by-uuid","Les noms <code>/dev/sdX</code> peuvent changer. <code>/dev/disk/by-uuid/...</code> reste stable (stockage Directory)."],
+  ["iSCSI et content none","Le seul tag direct est images. Avec « none », les LUN servent de base à un LVM posé dessus."],
+  ["Contenus du stockage local","<code>local</code> (Directory, /var/lib/vz) : ISO, templates, backups. Les disques de VM et CT sont sur <code>local-lvm</code> (LVM-thin). D'où le <code>pvesm set local --content ...rootdir</code> pour restaurer un CT sur local."],
+  ["bwlimit","Limite le débit pendant création, migration ou restauration. Il n'existe pas de limite d'E/S disque permanente dédiée dans pct."],
+  ["Snippets et hookscript","Le tag <code>snippets</code> doit être activé sur le stockage qui contient le script (<code>local:snippets/script.pl</code>)."],
+  ["Bind mount et backup","Jamais sauvegardés : leur contenu est géré hors des stockages Proxmox."],
+  ["Restauration en copie","Une restauration vers un autre ID garde les MAC d'origine. Cocher Unique (<code>--unique</code>) pour en générer de nouvelles."],
+  ["PBS vs vzdump","PBS déduplique et sauvegarde de façon incrémentielle par blocs. Une archive vzdump est une copie complète à chaque fois."],
+  ["Protected","Une sauvegarde protégée échappe à la suppression automatique par la rétention."],
+  ["Pare-feu Datacenter","À l'activation, tout l'entrant est bloqué par défaut sauf l'interface web (8006) et SSH depuis le réseau local. Les règles sont évaluées de haut en bas : la première qui correspond gagne."],
+  ["IPSet dans une règle","Se référence par <code>+nom</code>. Un alias se référence directement par son nom."],
+  ["Interfaces fwbr et veth","Pare-feu activé sur la carte d'une VM : un bridge <code>fwbr101i0</code> s'insère entre <code>tap101i0</code> et <code>vmbr0</code>. Un CT utilise <code>veth201i0</code> au lieu de tap."],
+  ["bridge-stp off, fd 0","Ni spanning tree ni délai de forwarding : les ports transmettent tout de suite (attention aux boucles)."],
+  ["LACP et débit","La répartition se fait par flux : un transfert unique reste sur un lien. L'agrégat ne profite qu'à plusieurs flux."],
+  ["bond-xmit-hash-policy","Ne concerne que l'émission du bond (hash MAC + IP en layer2+3). Le switch choisit lui-même le lien pour le sens retour."],
+  ["ZFS : zvol et dataset","VM = zvols (bloc), CT = datasets (fichiers) : d'où File + Block."],
+  ["Snapshots NFS et CIFS","NFS n'a pas de snapshots natifs : Proxmox les fournit via qcow2 (lents sur réseau). CIFS n'en fournit pas au niveau du stockage."]
+ ],
+ tables:[
+  {title:"Arrêter, geler, suspendre une VM",head:["Action","Commande","Effet","Après un reboot de l'hôte"],rows:[
+   ["Shutdown","<code>qm shutdown 101</code>","Demande ACPI, arrêt propre de l'invité","VM arrêtée"],
+   ["Stop","<code>qm stop 101</code>","Coupure immédiate","VM arrêtée"],
+   ["Pause","<code>qm suspend 101</code>","vCPU gelés, RAM conservée dans l'hôte","État perdu"],
+   ["Hibernate","<code>qm suspend 101 --todisk 1</code>","RAM écrite sur disque, VM arrêtée","État conservé, reprise au démarrage"],
+   ["Resume","<code>qm resume 101</code>","Reprend une VM en pause","—"],
+   ["Reboot / Reset","<code>qm reboot</code> / <code>qm reset</code>","Redémarrage ACPI propre / redémarrage matériel brutal","—"]
+  ]},
+  {title:"Même mot, sens différent",head:["Terme","Où","Sens"],rows:[
+   ["Suspend","qm suspend","Gel de la VM (« Pause » dans l'interface)"],
+   ["Suspend","vzdump","Mode de sauvegarde avec courte pause, pas une hibernation"],
+   ["Snapshot","Onglet Snapshots","Point de retour sur le même stockage"],
+   ["Snapshot","vzdump","Mode de sauvegarde à chaud qui produit une archive indépendante"],
+   ["local","Stockage","Directory <code>/var/lib/vz</code> : fichiers (ISO, templates, backups)"],
+   ["local-lvm","Stockage","LVM-thin : disques de VM et de CT"]
+  ]},
+  {title:"Où se configure quoi",head:["Niveau","Contenu"],rows:[
+   ["Datacenter","Utilisateurs, groupes, permissions, realms, stockages (déclaration), jobs de backup, pare-feu, alias, IPSet, security groups"],
+   ["Nœud","Réseau, DNS, heure/NTP, dépôts APT, mises à jour, création de pools LVM / ZFS (Disks), pare-feu du nœud"],
+   ["VM / CT","Matériel, options, snapshots, sauvegardes, pare-feu de la VM"]
+  ]},
+  {title:"Fichiers : cluster ou local",head:["Fichier","Nature"],rows:[
+   ["<code>/etc/pve/user.cfg</code>, <code>storage.cfg</code>, <code>priv/shadow.cfg</code>","Système de fichiers de cluster (/etc/pve) : partagé entre nœuds"],
+   ["<code>/etc/pve/qemu-server/&lt;id&gt;.conf</code>, <code>/etc/pve/lxc/&lt;id&gt;.conf</code>","Configuration d'une VM / d'un CT"],
+   ["<code>/etc/network/interfaces</code>, <code>/etc/chrony/chrony.conf</code>, <code>/etc/apt/sources.list.d/</code>","Fichiers locaux au nœud"]
+  ]}
+ ]},
+{id:"cmd",label:"Commandes",intro:"Les commandes des TP et leur rôle. Entre chevrons : à remplacer.",
+ items:[],
+ tables:[
+  {title:"Hôte Proxmox (shell du nœud)",head:["Commande","Rôle"],rows:[
+   ["<code>ssh -L 8006:10.10.10.100:8006 root@192.168.17.18</code>","Tunnel vers l'interface du Proxmox imbriqué (https://localhost:8006). Même principe pour PBS avec 8007."],
+   ["<code>chronyc sources</code> / <code>chronyc tracking</code>","État de la synchro NTP. Le <code>*</code> marque la source retenue."],
+   ["<code>systemctl restart chrony</code>","Appliquer une modification de <code>/etc/chrony/chrony.conf</code>."],
+   ["<code>timedatectl status</code>","Affiche « System clock synchronized: yes » et « NTP service: active »."],
+   ["<code>pveam update</code>","Rafraîchir la liste des templates de conteneurs."],
+   ["<code>pct list</code> · <code>pct config &lt;ID&gt;</code> · <code>pct start &lt;ID&gt;</code>","Lister, afficher la config, démarrer un CT."],
+   ["<code>pct reboot &lt;ID&gt;</code> · <code>pct console &lt;ID&gt;</code>","Redémarrer un CT, ouvrir sa console."],
+   ["<code>vzdump &lt;ID&gt; --mode stop|suspend|snapshot --compress zstd --dumpdir &lt;dir&gt;</code>","Sauvegarde complète d'une VM/CT."],
+   ["<code>pct restore &lt;ID&gt; &lt;archive&gt; --storage &lt;st&gt;</code>","Restaurer un CT depuis une archive vzdump."],
+   ["<code>pvesm status</code> · <code>pvesm set local --content &lt;tags&gt;</code>","Lister les stockages, modifier les types de contenu autorisés."],
+   ["<code>lvs</code> · <code>zpool status</code> · <code>zfs list</code>","Occupation d'un pool LVM-thin (colonne Data%), état et contenu de ZFS."],
+   ["<code>ifreload -a</code>","Appliquer <code>/etc/network/interfaces</code> sans redémarrer (ifupdown2)."],
+   ["<code>ip a</code> · <code>bridge vlan show</code> · <code>cat /proc/net/bonding/bond0</code>","Adresses, VLAN des ports du bridge, état d'un bond."],
+   ["<code>iptables -t nat -L -n -v</code>","Vérifier la règle MASQUERADE."],
+   ["<code>pve-firewall status</code>","État du pare-feu Proxmox."]
+  ]},
+  {title:"Dans une VM ou un CT",head:["Commande","Rôle"],rows:[
+   ["<code>findmnt --mountpoint /mnt/data</code>","Vérifier qu'un mount point est monté."],
+   ["<code>fstrim -av</code>","Forcer le TRIM (avec Discard activé, libère l'espace sur l'hôte)."],
+   ["<code>apt install qemu-guest-agent</code>","Installer l'agent QEMU dans l'invité."],
+   ["<code>curl http://...</code> · <code>ping &lt;GW&gt;</code>","Tester la passerelle puis Internet puis le DNS."],
+   ["<code>ss -lnt</code>","Ports TCP en écoute."],
+   ["<code>python3 -m http.server 18080 --bind 0.0.0.0</code>","Service de test pour une règle de pare-feu."]
+  ]}
+ ]}
+];
+
+S.push(TPQ);
+/* Types : qcm (choix unique), fill (commande à saisir), cas (réponse à comparer) */
+var Q = [
+/* Bases */
+{t:"qcm",s:"base",q:"Tu installes Proxmox VE dans une VM Proxmox. Quel type de CPU choisir pour cette VM ?",o:["kvm64","host","qemu64","x86-64-v2"],a:1,e:"<code>host</code> expose les extensions de virtualisation du CPU physique (VT-x / AMD-V) à l'invité. Sans elles, le Proxmox imbriqué ne peut pas lancer de VM KVM."},
+{t:"qcm",s:"base",q:"Tu veux ouvrir dans ton navigateur l'interface (port 8006) du Proxmox imbriqué en 10.10.10.100, en passant par l'hôte 192.168.17.18. Quelle commande ?",o:["ssh -R 8006:10.10.10.100:8006 root@192.168.17.18","ssh -D 8006 root@192.168.17.18","ssh -L 10.10.10.100:8006 root@192.168.17.18","ssh -L 8006:10.10.10.100:8006 root@192.168.17.18"],a:3,e:"<code>-L</code> ouvre un port local (8006) et le transfère vers 10.10.10.100:8006 en passant par l'hôte. Ensuite : https://localhost:8006. <code>-R</code> fait l'inverse (port ouvert côté distant), <code>-D</code> crée un proxy SOCKS."},
+{t:"qcm",s:"base",q:"L'option QEMU Agent est cochée dans la VM, mais l'IP n'apparaît pas dans l'onglet Summary. Que manque-t-il ?",o:["Activer Discard sur le disque","Passer le contrôleur en SATA","Installer et démarrer qemu-guest-agent dans la VM invitée","Rien, il faut attendre 24 h"],a:2,e:"L'option côté Proxmox ouvre seulement le canal. Le service doit tourner dans l'invité (<code>apt install qemu-guest-agent</code>), et la VM doit avoir été redémarrée après activation de l'option."},
+{t:"qcm",s:"base",q:"Que fait l'option Discard sur un disque de VM ?",o:["Chiffre le disque","Propage les TRIM/UNMAP : l'espace supprimé dans la VM est libéré sur le stockage hôte","Supprime les anciens snapshots","Compresse les blocs à l'écriture"],a:1,e:"Utile surtout en thin provisioning. Dans l'invité, <code>fstrim -av</code> déclenche un TRIM manuel."},
+{t:"qcm",s:"base",q:"Quel dépôt est gratuit mais déconseillé en production (l'interface affiche un avertissement) ?",o:["pve-enterprise","pvetest","debian-security","pve-no-subscription"],a:3,e:"<code>pve-enterprise</code> : stable, abonnement payant. <code>pvetest</code> : paquets en développement. <code>pve-no-subscription</code> : gratuit, moins testé."},
+{t:"qcm",s:"base",q:"Dans la sortie de <code>chronyc sources</code>, que signifie le <code>*</code> devant un serveur ?",o:["Serveur injoignable","Serveur local de secours","Serveur ajouté manuellement","Source actuellement retenue pour la synchronisation"],a:3,e:"Le <code>*</code> désigne la source avec laquelle l'horloge est synchronisée."},
+{t:"fill",s:"base",q:"Commande qui applique une modification de <code>/etc/chrony/chrony.conf</code> (redémarrage du service).",ph:"systemctl ...",re:["^systemctl\\s+restart\\s+chrony(d)?$"],ans:"systemctl restart chrony",e:"Ensuite vérifier avec <code>chronyc sources</code> ou <code>chronyc tracking</code>."},
+{t:"fill",s:"base",q:"Commande qui affiche « System clock synchronized: yes » et « NTP service: active ».",ph:"...",re:["^timedatectl(\\s+status)?$"],ans:"timedatectl status",e:"<code>timedatectl</code> sans argument donne la même sortie."},
+{t:"qcm",s:"base",q:"Quel est le fichier de configuration de Chrony sur Proxmox ?",o:["/etc/ntp.conf","/etc/systemd/timesyncd.conf","/etc/chrony/chrony.conf","/etc/pve/chrony.cfg"],a:2,e:"On commente les lignes <code>pool</code> par défaut, on ajoute ses <code>server ... iburst</code>, puis on redémarre le service."},
+/* Sécurité */
+{t:"qcm",s:"secu",q:"Où sont stockés les hachages de mots de passe du realm « Proxmox VE Authentication Server » ?",o:["/etc/shadow","/etc/pve/priv/shadow.cfg","/etc/pve/user.cfg","/var/lib/pve/passwd"],a:1,e:"<code>/etc/shadow</code> sert au realm PAM (comptes Linux). <code>user.cfg</code> contient utilisateurs, groupes et permissions, pas les hachages."},
+{t:"qcm",s:"secu",q:"StudentAdmin, membre du groupe LesAdmins, se connecte : l'interface est vide. Que faut-il faire ?",o:["Redémarrer pveproxy","Ajouter une permission : chemin /, groupe LesAdmins, un rôle (ex. PVEAdmin)","Passer son realm en PAM","Ajouter le rôle uniquement dans Datacenter > Users"],a:1,e:"Une permission associe un chemin, un utilisateur ou groupe et un rôle. Sans permission, un compte valide ne voit rien. Propagate applique le droit aux objets enfants."},
+{t:"qcm",s:"secu",q:"Le code TOTP saisi est correct, mais il est refusé. Quelle cause est la plus probable ?",o:["Le QR code a expiré","Le port 8006 est bloqué","Les horloges du serveur et du téléphone sont désynchronisées","Le realm est PAM"],a:2,e:"Le code dépend de l'heure (fenêtre de 30 s). D'où l'importance de NTP sur le serveur."},
+{t:"qcm",s:"secu",q:"Quel prérequis impose WebAuthn ?",o:["Une YubiKey obligatoirement","Un realm LDAP","Un cluster","Un accès HTTPS valide avec un nom de domaine cohérent"],a:3,e:"WebAuthn demande un contexte sécurisé. Il fonctionne avec biométrie ou clé FIDO2, pas seulement une YubiKey."},
+{t:"qcm",s:"secu",q:"Quel rôle donner à un auditeur qui doit tout voir sans rien modifier ?",o:["PVEAdmin","PVEAuditor","PVEDatastoreAdmin","PVESDNAdmin"],a:1,e:"PVEAuditor n'a que des privilèges <code>*.Audit</code> (Sys.Audit, VM.Audit, Datastore.Audit...)."},
+/* Conteneurs */
+{t:"fill",s:"ct",q:"Commande qui rafraîchit la liste des templates de conteneurs.",ph:"pveam ...",re:["^pveam\\s+update$"],ans:"pveam update",e:"La liste est actualisée chaque jour automatiquement, la commande force la mise à jour."},
+{t:"qcm",s:"ct",q:"Un CT a 2048 Mo de RAM et un swap à 0. Que se passe-t-il quand la mémoire est saturée ?",o:["Le CT utilise le disque comme mémoire de secours","Le CT prend la RAM de l'hôte sans limite","Pas de swap : le noyau peut tuer des processus du CT (OOM killer)","Le CT est mis en pause"],a:2,e:"Avec swap 0, il n'y a aucune mémoire disque de secours. Le swap aide pour un pic mais est bien plus lent que la RAM."},
+{t:"qcm",s:"ct",q:"Dans la config d'un CT, quelle clé décrit un disque supplémentaire monté dans <code>/mnt/data</code> ?",o:["rootfs","net0","hookscript","mp0"],a:3,e:"<code>rootfs</code> est le disque système, <code>mp0</code>, <code>mp1</code>... les mount points, <code>net0</code> une carte réseau."},
+{t:"fill",s:"ct",q:"Dans le CT, commande qui vérifie que <code>/mnt/data</code> est bien un point de montage.",ph:"findmnt ...",re:["^findmnt\\b","/mnt/data"],ans:"findmnt --mountpoint /mnt/data",e:"Après <code>pct reboot</code>, le fichier de test est toujours là : les données du volume sont persistantes."},
+{t:"fill",s:"ct",q:"Depuis le nœud, commande qui redémarre le CT d'ID 201.",ph:"pct ...",re:["^pct\\s+reboot\\s+201$"],ans:"pct reboot 201",e:"<code>pct console 201</code> ouvre ensuite sa console."},
+{t:"qcm",s:"ct",q:"Tu veux pouvoir snapshoter et redimensionner les données ajoutées à un CT. Que choisir ?",o:["Un bind mount d'un dossier de l'hôte","Un mount point de type volume sur un stockage Proxmox","Un dossier créé à la main dans le CT","Impossible dans un CT"],a:1,e:"Un volume est géré par Proxmox (snapshots, resize). Un bind mount reste un simple dossier de l'hôte partagé avec le CT."},
+{t:"fill",s:"ct",q:"Quelle option de configuration associe un script (ex. <code>local:snippets/script.pl</code>) au cycle de vie d'un CT ?",ph:"...",re:["hookscript"],ans:"hookscript",e:"Le script est exécuté aux étapes du cycle de vie : avant/après démarrage, avant/après arrêt."},
+{t:"fill",s:"ct",q:"Sauvegarde le CT 201 en mode stop, compression zstd, dans <code>/var/lib/vz/dump</code>.",ph:"vzdump ...",re:["^vzdump\\s+201\\b","--mode\\s+stop","--compress\\s+zstd","--dumpdir\\s+/var/lib/vz/dump"],ans:"vzdump 201 --mode stop --compress zstd --dumpdir /var/lib/vz/dump",e:"L'archive est <code>vzdump-lxc-201-*.tar.zst</code>. Ensuite <code>scp</code> vers l'autre instance."},
+{t:"qcm",s:"ct",q:"Que fait <code>pvesm set local --content iso,vztmpl,backup,rootdir,images</code> ?",o:["Supprime le stockage local","Monte un partage NFS","Formate le disque","Autorise ces types de contenu sur le stockage « local »"],a:3,e:"Il modifie les content types de <code>local</code> dans <code>/etc/pve/storage.cfg</code>. Ici <code>rootdir</code> est nécessaire pour restaurer un CT sur <code>local</code>."},
+{t:"fill",s:"ct",q:"Sur l'instance de destination, restaure l'archive dans le CT 201, sur le stockage <code>local</code>.",ph:"pct ...",re:["^pct\\s+restore\\s+201\\s+\\S+","--storage\\s+local"],ans:"pct restore 201 /var/lib/vz/dump/vzdump-lxc-201-*.tar.zst --storage local",e:"Puis <code>pct config 201</code> pour contrôler et <code>pct start 201</code>."},
+/* Stockage */
+{t:"qcm",s:"stock",q:"Quel type de stockage ne prend en charge que le tag <code>images</code> ?",o:["NFS","CIFS/SMB","iSCSI","Directory"],a:2,e:"iSCSI fournit des LUN en bloc : pas d'ISO, de backups ni de snippets. NFS, CIFS et Directory (niveau fichier) acceptent les 6 tags."},
+{t:"qcm",s:"stock",q:"Tu dois stocker des ISO et des sauvegardes. Quel type convient ?",o:["LVM","LVM-thin","ZFS","NFS"],a:3,e:"LVM, LVM-thin et ZFS n'acceptent que <code>images</code> et <code>rootdir</code>. Il faut un stockage de niveau fichier : NFS, CIFS ou Directory."},
+{t:"qcm",s:"stock",q:"Tu as créé un stockage LVM séparé sur chacun de 4 disques. Qu'obtiens-tu ?",o:["Un RAID10 automatique","Un seul pool agrégé","4 stockages indépendants, sans redondance","Un cluster Ceph"],a:2,e:"LVM découpe l'espace en volumes logiques, mais ne fournit pas de redondance. La panne d'un disque fait perdre ce qu'il contient."},
+{t:"qcm",s:"stock",q:"Un pool LVM-thin sur-alloué atteint 100 % d'occupation. Conséquence ?",o:["Proxmox l'étend automatiquement","Les VM sont mises en pause proprement","Les snapshots sont supprimés","Erreurs d'E/S et corruption possible des systèmes de fichiers invités"],a:3,e:"Le thin permet de déclarer plus que l'espace réel. Il faut surveiller l'occupation (colonne Data% de <code>lvs</code>) et libérer ou étendre avant saturation."},
+{t:"fill",s:"stock",q:"Quel fichier centralise la configuration de tous les stockages Proxmox ?",ph:"/etc/...",re:["/etc/pve/storage\\.cfg"],ans:"/etc/pve/storage.cfg",e:"Il est distribué à tout le cluster, mais un stockage local reste physiquement distinct sur chaque nœud."},
+{t:"qcm",s:"stock",q:"Tu veux utiliser ZFS sur des disques derrière un contrôleur RAID matériel. Recommandation ?",o:["Garder le RAID matériel, ZFS fait du RAID5 par-dessus","Passer le contrôleur en mode HBA/IT pour exposer les disques bruts","Désactiver le cache ARC","Utiliser LVM obligatoirement"],a:1,e:"ZFS gère lui-même RAID, checksums et réparation : il doit voir les disques directement."},
+{t:"qcm",s:"stock",q:"Pool ZFS de 4 disques pour des VM, avec priorité aux IOPS. Quelle disposition ?",o:["RAID0","RAIDZ3","dRAID","RAID10 (deux miroirs)"],a:3,e:"RAID10 : bons IOPS, un disque peut tomber par miroir, environ 50 % de capacité utile. RAID0 n'a aucune redondance."},
+{t:"qcm",s:"stock",q:"Combien de disques un pool RAIDZ2 peut-il perdre sans perdre de données ?",o:["0","1","2","3"],a:2,e:"RAIDZ1 / Z2 / Z3 tolèrent respectivement 1, 2 et 3 disques en panne. RAIDZ2 est un bon compromis fiabilité / capacité."},
+{t:"qcm",s:"stock",q:"Pourquoi un stockage partagé (NFS, iSCSI, Ceph) accélère-t-il la migration à chaud ?",o:["Les disques sont compressés","Un VLAN dédié est créé","Les snapshots sont désactivés","Tous les nœuds accèdent déjà aux disques : on ne transfère pas leur contenu"],a:3,e:"Avec un stockage local, il faut recopier les disques vers le nœud cible."},
+{t:"qcm",s:"stock",q:"Un client NFS perd le contact avec le serveur. Comportement par défaut ?",o:["Abandon après 3 secondes","Les requêtes sont réessayées indéfiniment, ce qui peut bloquer le client","Passage automatique en lecture seule","Démontage immédiat"],a:1,e:"D'où l'importance de restreindre l'export aux hôtes de confiance et de surveiller le serveur NFS."},
+{t:"qcm",s:"stock",q:"Un vieux NAS ne parle que SMB1. Peut-on l'ajouter comme stockage CIFS ?",o:["Oui","Oui, en lecture seule","Non, Proxmox ne prend pas en charge SMB1","Oui, avec ZFS"],a:2,e:"SMB3 apporte aussi le chiffrement des échanges."},
+{t:"qcm",s:"stock",q:"Sur un stockage LVM-thin, quel format ont les disques de VM ?",o:["qcow2","vmdk","vhdx","raw (volumes blocs)"],a:3,e:"Le thin provisioning est fait au niveau du pool LVM, pas par le format d'image. qcow2 le fait au niveau du fichier d'image (Directory, NFS)."},
+/* Sauvegardes */
+{t:"qcm",s:"backup",q:"Le disque qui héberge une VM et ses snapshots tombe en panne. Qu'est-ce qui permet de restaurer ?",o:["Les snapshots","Le rollback","Une sauvegarde vzdump stockée sur un autre stockage ou un PBS","Rien"],a:2,e:"Un snapshot dépend du disque d'origine et reste sur le même stockage. Une sauvegarde est une archive indépendante, restaurable ailleurs."},
+{t:"qcm",s:"backup",q:"Quel mode de sauvegarde ne coupe pas le service ?",o:["Stop","Suspend","Snapshot","Aucun"],a:2,e:"Snapshot sauvegarde à chaud : aucune interruption, mais cohérence moins garantie (écritures en cours). L'agent QEMU aide à figer le système de fichiers."},
+{t:"qcm",s:"backup",q:"Tu sauvegardes une base de données, l'arrêt du service est acceptable et la cohérence est prioritaire. Quel mode ?",o:["Stop","Suspend","Snapshot","Aucun"],a:0,e:"Stop donne la cohérence maximale, au prix d'un service indisponible pendant la sauvegarde. Suspend est un compromis : coupure plus courte."},
+{t:"fill",s:"backup",q:"Écris l'horaire d'un job de sauvegarde « tous les dimanches à 1h » dans le champ Schedule de Proxmox.",ph:"jour hh:mm",re:["^sun\\s+0?1:00$"],ans:"sun 01:00",e:"Les jours s'écrivent mon, tue, wed, thu, fri, sat, sun."},
+{t:"qcm",s:"backup",q:"Quels sont les ports web de PVE et de PBS ?",o:["PVE 8007 / PBS 8006","PVE 8006 / PBS 8007","PVE 443 / PBS 8443","PVE 8006 / PBS 8006"],a:1,e:"D'où <code>ssh -L 8006:...</code> pour le PVE imbriqué et <code>ssh -L 8007:...</code> pour le serveur de sauvegarde."},
+{t:"fill",s:"backup",q:"Le PBS est en 10.10.10.201. Commande pour ouvrir son interface (8007) en local, en passant par l'hôte 192.168.17.18.",ph:"ssh ...",re:["^ssh\\s+-L\\s+8007:10\\.10\\.10\\.201:8007\\s+root@192\\.168\\.17\\.18$"],ans:"ssh -L 8007:10.10.10.201:8007 root@192.168.17.18",e:"Interface ensuite sur https://localhost:8007."},
+{t:"qcm",s:"backup",q:"Pour ajouter un PBS comme stockage dans PVE, que faut-il fournir ?",o:["Seulement son IP","Une clé SSH","Adresse, datastore, utilisateur + mot de passe, et le fingerprint du certificat PBS","Un fichier OVA"],a:2,e:"Le fingerprint (récupéré sur le tableau de bord PBS) permet d'authentifier le serveur sans autorité de certification. Le PBS apparaît ensuite comme stockage de type backup."},
+{t:"qcm",s:"backup",q:"Où VZDump écrit-il ses archives sur le stockage <code>local</code> ?",o:["/var/lib/vz/images","/var/lib/vz/dump","/etc/pve/backup","/mnt/pve/local"],a:1,e:"Par exemple <code>vzdump-lxc-201-2026_09_29-10_50_28.tar.zst</code> (<code>vma.zst</code> pour une VM)."},
+{t:"qcm",s:"backup",q:"Tu restaures une sauvegarde sur le même VMID que la VM existante. Que se passe-t-il ?",o:["Erreur systématique","La VM existante est écrasée puis recréée depuis l'archive","Un snapshot est créé","Les deux sont fusionnées"],a:1,e:"Pour garder l'original, on restaure sous un autre ID (et on coche Unique pour les MAC)."},
+{t:"qcm",s:"backup",q:"Pourquoi renseigner le fingerprint du PBS dans le PVE ?",o:["Pour la licence","Pour authentifier le certificat auto-signé du PBS et éviter un MITM","Pour chiffrer les sauvegardes","Pour le 2FA"],a:1,e:"Sans autorité de certification, le PVE compare l'empreinte SHA-256 pour être sûr de parler au bon serveur."},
+{t:"qcm",s:"backup",q:"Pourquoi un snapshot consomme-t-il de plus en plus d'espace et ralentit-il la VM avec le temps ?",o:["Il est compressé à chaque écriture","Il garde les anciens blocs : chaque modification s'ajoute, et la chaîne s'allonge","Il copie la RAM toutes les minutes","Il n'a aucun impact"],a:1,e:"Un snapshot n'est pas fait pour durer : on le supprime une fois la mise à jour ou le test validé."},
+/* Réseau */
+{t:"qcm",s:"reseau",q:"Quel est le défaut de cette configuration ?",c:"auto eno1\niface eno1 inet static\n    address 192.168.17.18/24\n\nauto vmbr0\niface vmbr0 inet static\n    address 192.168.17.18/24\n    gateway 192.168.17.254\n    bridge-ports eno1",o:["vmbr0 n'a pas de bridge-stp","auto est interdit sur eno1","eno1 porte une IP alors qu'il est port du bridge : il doit être en inet manual","gateway doit être sur eno1"],a:2,e:"La carte physique devient un port du bridge et ne porte plus d'IP. L'IP et la passerelle sont sur <code>vmbr0</code>."},
+{t:"fill",s:"reseau",q:"Écris la règle iptables de masquerading pour le réseau privé 10.10.10.0/24 sortant par vmbr0.",ph:"iptables ...",re:["^iptables","-t\\s+nat","-A\\s+POSTROUTING","-s\\s+10\\.10\\.10\\.0/24","-o\\s+vmbr0","-j\\s+MASQUERADE$"],ans:"iptables -t nat -A POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE",e:"Placée en <code>post-up</code> de vmbr1, avec le <code>post-down</code> qui la supprime (<code>-D</code>)."},
+{t:"fill",s:"reseau",q:"Quelle commande active le routage IPv4 sur le PVE (écrit dans /proc ou via sysctl) ?",ph:"echo 1 > ...",re:["(echo\\s+1\\s*>\\s*/proc/sys/net/ipv4/ip_forward|sysctl\\s+(-w\\s+)?net\\.ipv4\\.ip_forward\\s*=\\s*1)"],ans:"echo 1 > /proc/sys/net/ipv4/ip_forward",e:"Sans cela, le noyau ne transmet pas les paquets d'une interface à l'autre, donc pas de NAT."},
+{t:"qcm",s:"reseau",q:"Pourquoi <code>bridge-ports none</code> sur vmbr1 dans le montage routé ?",o:["Pour désactiver le bridge","Pour activer les VLAN","Parce qu'OVS l'impose","Réseau privé interne sans carte physique : le PVE sert de passerelle et fait le NAT"],a:3,e:"vmbr1 porte l'IP 10.10.10.1, passerelle des VM. Le trafic sort par vmbr0 après MASQUERADE."},
+{t:"qcm",s:"reseau",q:"Pourquoi MASQUERADE plutôt que SNAT ?",o:["Il chiffre le trafic","Il reprend automatiquement l'IP de l'interface de sortie, utile si elle change","Il filtre par port","Il se passe de ip_forward"],a:1,e:"SNAT demande de fixer l'adresse source dans la règle. MASQUERADE la lit sur l'interface de sortie."},
+{t:"qcm",s:"reseau",q:"Les règles iptables de NAT sont-elles liées à une interface ?",o:["Oui, à vmbr1 qui les crée","Non, elles sont globales (Netfilter) : <code>-s</code> et <code>-o</code> restreignent leur portée","Oui, par bridge-ports","Seulement avec OVS"],a:1,e:"Le post-up de vmbr1 ne fait que les installer au moment de l'activation de l'interface."},
+{t:"qcm",s:"reseau",q:"Comment lire <code>enp3s0f1</code> ?",o:["Ethernet onboard, index 3","Wi-Fi sur port USB 3","Ethernet dérivé de l'adresse MAC","Ethernet, chemin PCI : bus 3, slot 0, fonction 1"],a:3,e:"<code>en</code> Ethernet, <code>p3</code> bus PCI 3, <code>s0</code> slot 0, <code>f1</code> fonction 1. <code>eno1</code> est onboard, <code>enxABBA0000ACDC</code> est dérivé de la MAC, <code>wlp0s20u2</code> est du Wi-Fi PCI 0/20 puis port USB 2."},
+{t:"qcm",s:"reseau",q:"Que représente <code>tap101i0</code> ?",o:["Une carte physique n°101","Un bridge pour la VM 101","Un alias IP","Le port virtuel côté hôte de la carte net0 de la VM 101 : une MAC, pas d'IP"],a:3,e:"Format <code>tap&lt;vmid&gt;i&lt;n&gt;</code>. Il relie la carte de la VM au bridge. L'IP est configurée dans la VM."},
+{t:"fill",s:"reseau",q:"Le bridge VLAN-aware s'appelle vmbr1. Quel nom d'interface créer pour que le PVE ait une IP dans le VLAN 20 ?",ph:"vmbr...",re:["^vmbr1\\.20$"],ans:"vmbr1.20",e:"Dans l'interface web, renommer une interface vlan en <code>vmbr1.20</code> règle automatiquement tag 20 et raw device vmbr1. Elle n'est utile que si le PVE lui-même a besoin d'une IP dans ce VLAN."},
+{t:"qcm",s:"reseau",q:"Comment mettre une VM dans le VLAN 20 sans qu'elle tague ses trames (bridge VLAN-aware) ?",o:["Créer vmbr0.20 dans la VM","Renseigner VLAN Tag = 20 sur la carte réseau de la VM","Passer le switch en mode access sans bridge","Activer OVS"],a:1,e:"Le bridge associe les trames non taguées de la VM au VLAN 20 et ajoute le tag 802.1Q en sortant par le trunk."},
+{t:"qcm",s:"reseau",q:"Une VM routeur virtuel doit recevoir les VLAN 10, 20 et 30. Que configurer sur sa carte réseau ?",o:["VLAN Tag = 10","Trois bridges vmbr0.10, .20 et .30","Ne pas fixer de tag unique et autoriser les VLAN voulus en trunk","Un bond"],a:2,e:"Le port du switch relié au PVE doit aussi être en trunk et autoriser ces VLAN."},
+{t:"qcm",s:"reseau",q:"Quels modes de bond fonctionnent sans configuration particulière du switch ?",o:["balance-rr, balance-xor, 802.3ad","active-backup, balance-tlb, balance-alb","broadcast uniquement","802.3ad et balance-alb"],a:1,e:"balance-rr, balance-xor et 802.3ad (LACP) demandent un switch configuré (LAG). active-backup, TLB et ALB se gèrent côté Linux."},
+{t:"qcm",s:"reseau",q:"Comment balance-alb répartit-il le trafic reçu ?",o:["Par LACP","Par hash IP","En modifiant les réponses ARP : chaque voisin apprend la MAC d'une carte différente","Par VLAN tagging"],a:2,e:"ALB = TLB (émission selon la charge) + équilibrage de réception IPv4 via ARP."},
+{t:"fill",s:"reseau",q:"Quelle valeur de <code>bond-mode</code> correspond à LACP ?",ph:"bond-mode ...",re:["^(bond-mode\\s+)?802\\.3ad$"],ans:"802.3ad",e:"Le switch doit configurer un LAG/LACP sur les ports concernés. <code>bond-miimon 100</code> surveille l'état des liens, <code>bond-xmit-hash-policy layer2+3</code> choisit le hash de répartition."},
+{t:"qcm",s:"reseau",q:"Où place-t-on l'adresse IP quand on utilise un bond ?",o:["Sur chaque esclave","Sur bond0 (ou sur le bridge posé dessus), pas sur les esclaves","Sur le switch","Nulle part"],a:1,e:"Les esclaves restent en <code>inet manual</code>."},
+{t:"qcm",s:"reseau",q:"Les VM doivent utiliser un bond. Que faut-il ajouter ?",o:["Rien, bond0 suffit","Un VLAN","OVS obligatoirement","Un Linux Bridge avec <code>bridge-ports bond0</code>"],a:3,e:"Un bond ne relie que des périphériques réseau entre eux. Le bridge fait le lien avec les machines."},
+{t:"qcm",s:"reseau",q:"Quel type OVS n'a pas d'équivalent Linux direct ?",o:["OVS Bridge","OVS Bond","OVS IntPort","Aucun"],a:2,e:"IntPort est un port interne auquel on attribue une IP ou un tag VLAN."},
+/* Pare-feu */
+{t:"qcm",s:"fw",q:"Une règle FORWARD est ignorée. Quelle est la cause ?",o:["Il faut redémarrer le nœud","FORWARD exige le pare-feu nftables (proxmox-firewall) : l'ancien pve-firewall l'ignore","Elle doit être en zone VM","Le rôle est insuffisant"],a:1,e:"Les directions sont IN, OUT et FORWARD (trafic qui transite)."},
+{t:"qcm",s:"fw",q:"Une règle de pare-feu est créée sur une VM mais n'a aucun effet. Que vérifier ?",o:["Que le pare-feu est activé au niveau Datacenter, sur la VM, et que Firewall est coché sur sa carte réseau","Rien, seule la règle compte","Redémarrer l'hôte","Mettre la VM en OVS"],a:0,e:"Trois niveaux à activer. Vérifier aussi qu'aucune règle précédente (première correspondance gagnante) ne bloque la connexion."},
+{t:"qcm",s:"fw",q:"À quoi correspond la macro SSH ?",o:["UDP/22","TCP/22","TCP/2222","ICMP"],a:1,e:"Une macro regroupe protocole(s) et port(s). Le champ protocole donne un contrôle plus précis."},
+{t:"qcm",s:"fw",q:"Quelle définition est correcte ?",o:["Alias = ensemble de règles ; IPSet = nom d'une IP","Alias = nom pour une IP/CIDR ; IPSet = ensemble d'IP ; security group = ensemble de règles réutilisable","Les trois sont identiques","Security group = ensemble d'IP"],a:1,e:"Alias et IPSet se trouvent dans Datacenter > Firewall. Les security groups s'insèrent ensuite dans les pare-feux."},
+{t:"fill",s:"fw",q:"Dans la VM, commande qui lance un petit serveur web de test sur le port 18080, sur toutes les interfaces.",ph:"python3 ...",re:["python3?\\s+-m\\s+http\\.server\\s+18080","--bind\\s+0\\.0\\.0\\.0"],ans:"python3 -m http.server 18080 --bind 0.0.0.0",e:"Arrêt avec Ctrl+C."},
+{t:"fill",s:"fw",q:"Dans la VM, commande qui liste les ports TCP en écoute (sans résolution de noms).",ph:"ss ...",re:["^ss\\s+-(?=[a-z]*l)(?=[a-z]*t)(?=[a-z]*n)[a-z]+"],ans:"ss -lnt",e:"On doit y voir 0.0.0.0:18080 avant de tester la règle."},
+{t:"fill",s:"fw",q:"Depuis le poste autorisé, teste le service sur 192.168.20.10:18080 avec un délai maximum de 3 secondes.",ph:"curl ...",re:["^curl\\b","--connect-timeout\\s+3","192\\.168\\.20\\.10:18080"],ans:"curl --connect-timeout 3 http://192.168.20.10:18080/",e:"Avec la règle active : la page d'index s'affiche. Règle désactivée ou autre IP source : la connexion expire."},
+/* Cluster & HA */
+{t:"qcm",s:"cluster",q:"Un cluster de 3 nœuds : combien de votes faut-il pour avoir le quorum ?",o:["1","2","3","4"],a:1,e:"Quorum = ⌊N/2⌋ + 1 = 2. On peut donc perdre un nœud sur trois."},
+{t:"qcm",s:"cluster",q:"Que devient /etc/pve sur un nœud qui a perdu le quorum ?",o:["Il est effacé","Il passe en lecture seule","Il reste modifiable localement","Il est resynchronisé depuis la sauvegarde"],a:1,e:"Empêche le split-brain : aucune modification ni démarrage de VM tant que la majorité n'est pas retrouvée."},
+{t:"qcm",s:"cluster",q:"Quel protocole de corosync assure l'ordre total des messages avec un jeton circulant sur un anneau ?",o:["Raft","Paxos","Totem","VRRP"],a:2,e:"Totem (Single Ring Ordering and Membership) : seul le détenteur du jeton diffuse, d'où un ordre identique sur tous les nœuds."},
+{t:"qcm",s:"cluster",q:"Quel service corosync compte les votes et décide si une partition est quorate ?",o:["cpg","votequorum","knet","pmxcfs"],a:1,e:"knet est le transport, cpg la communication de groupe utilisée par pmxcfs."},
+{t:"qcm",s:"cluster",q:"Ports et transport du réseau corosync dans PVE récent ?",o:["TCP 8006","UDP 5405-5412 en unicast (knet)","TCP 22","UDP 123 multicast"],a:1,e:"Kronosnet ne fait que de l'UDP unicast, chiffré, avec jusqu'à 8 liens redondants."},
+{t:"qcm",s:"cluster",q:"Pourquoi token + consensus doit rester bien en dessous de 60 s avec la HA ?",o:["Pour la latence de l'interface web","Pour que le quorum soit reformé avant l'expiration du watchdog (60 s) qui ferait redémarrer un nœud sain","Pour les sauvegardes","Pour NTP"],a:1,e:"Recommandation : moins de 45 s avec HA, moins de 30 s sinon."},
+{t:"qcm",s:"cluster",q:"Que contient le bloc « Join Information » ?",o:["Le mot de passe root","IP du nœud, nom du cluster, config totem et fingerprint du certificat","La clé SSH privée","La liste des VM"],a:1,e:"Le mot de passe root du nœud existant se saisit à part."},
+{t:"qcm",s:"cluster",q:"Pourquoi faut-il recharger la page après avoir joint un nœud au cluster ?",o:["Le nœud a redémarré","Son certificat HTTPS est remplacé par un certificat signé par la CA du cluster et sa session n'est plus valide","Le DNS a changé","Le port passe à 8007"],a:1,e:"/etc/pve du nœud est remplacé par celui du cluster : nouvelle clé d'authentification."},
+{t:"qcm",s:"cluster",q:"Quel algorithme utilise la migration à chaud de QEMU ?",o:["Snapshot complet puis copie","Pré-copie itérative de la RAM puis courte pause finale (stop-and-copy)","Copie disque uniquement","Redémarrage sur la cible"],a:1,e:"Les pages modifiées pendant la copie sont renvoyées à chaque passe, jusqu'à ce que le reste tienne dans migrate_downtime."},
+{t:"qcm",s:"cluster",q:"Pourquoi ne peut-on pas migrer un CT LXC en Online ?",o:["Les CT n'ont pas de RAM","Il faudrait recréer tous ses processus sur un autre noyau (CRIU), non supporté par Proxmox : seul le Restart Mode existe","Il faut ZFS","Il faut 3 nœuds"],a:1,e:"Un CT partage le noyau de l'hôte : rien d'équivalent à l'état d'un processus QEMU à transférer."},
+{t:"qcm",s:"cluster",q:"« Cannot migrate VM with local CD/DVD » : que faire ?",o:["Ajouter du stockage local","Retirer le média : CD/DVD Drive → Do not use any media","Passer en offline","Désactiver la HA"],a:1,e:"L'ISO est sur un stockage local que le nœud cible ne voit pas."},
+{t:"qcm",s:"cluster",q:"« MAX 1 vcpus allowed per VM on this node » pendant une migration : cause ?",o:["Licence","La VM a plus de vCPU que le nœud cible n'a de cœurs","Le CPU type est host","Le quorum est perdu"],a:1,e:"La cible doit pouvoir lancer la VM avec la même config. Donner plus de cœurs au nœud ou réduire la VM."},
+{t:"qcm",s:"cluster",q:"« missing replicate feature on volume local:… » : pourquoi ?",o:["Le CT est allumé","Le volume n'est pas sur ZFS : la réplication repose sur zfs send/receive","Il manque un job de backup","Le nœud cible est hors ligne"],a:1,e:"Move Storage du volume vers un stockage ZFS, ou Skip replication sur ce disque."},
+{t:"qcm",s:"cluster",q:"Le stockage zfs-vol apparaît sur pve03 avec un « ? » et Active: No. Pourquoi ?",o:["Il faut redémarrer pve03","Le stockage est déclaré pour pve03 dans storage.cfg, mais le pool ZFS n'existe pas physiquement sur ce nœud","Le quorum est perdu","Il faut NFS"],a:1,e:"Il faut créer le pool zfs-vol sur un disque de pve03 (zpool create)."},
+{t:"qcm",s:"cluster",q:"La réplication crée-t-elle une VM/CT sur le nœud cible ?",o:["Oui, une copie éteinte","Non, seulement des copies des disques (snapshots ZFS)","Oui, une copie allumée","Seulement avec HA"],a:1,e:"La config reste unique dans le cluster ; les disques répliqués accélèrent migration et reprise HA."},
+{t:"qcm",s:"cluster",q:"En PVE 9, par quoi sont remplacés les HA Groups ?",o:["Les Pools","Les Node Affinity Rules","Les Realms","Les Zones SDN"],a:1,e:"HA → Affinity Rules : nœuds, priorités, strict. Il existe aussi des Resource Affinity Rules."},
+{t:"qcm",s:"cluster",q:"Rôle du LRM ?",o:["Élire le master","Exécuter localement les actions HA sur les ressources du nœud et alimenter le watchdog","Répliquer /etc/pve","Calculer le quorum"],a:1,e:"Le CRM (un seul master) décide, le LRM de chaque nœud exécute."},
+{t:"qcm",s:"cluster",q:"Max. Restart = 1, Max. Relocate = 1 : le CT n'arrive pas à démarrer. Ordre des actions HA ?",o:["Relocalise immédiatement","Un redémarrage sur le même nœud, puis une relocalisation vers un autre nœud, sinon état error","Supprime le CT","Restaure le dernier backup"],a:1,e:"C'est ce qu'on observe au test de la page 27 : échec sur server2 puis relocalisation sur server1."},
+{t:"qcm",s:"cluster",q:"Que fait un nœud qui perd le quorum alors qu'il porte des ressources HA ?",o:["Rien","Il se redémarre lui-même après expiration du watchdog (60 s) : self-fencing","Il migre ses VM","Il passe en lecture seule seulement"],a:1,e:"Garantit qu'une ressource ne tourne jamais deux fois avant d'être relancée ailleurs."},
+{t:"qcm",s:"cluster",q:"Pour la relocalisation automatique par la HA, quel stockage faut-il ?",o:["Local suffit","Partagé (NFS, iSCSI, Ceph) ou ZFS répliqué","Uniquement Directory","Aucun"],a:1,e:"Un nœud en panne ne peut plus envoyer ses disques : ils doivent déjà être accessibles ou copiés sur la cible."},
+{t:"fill",s:"cluster",q:"Commande qui affiche l'état du quorum et des membres du cluster.",ph:"pvecm ...",re:["^pvecm\\s+status$"],ans:"pvecm status",e:"<code>pvecm nodes</code> liste les nœuds, <code>corosync-cfgtool -s</code> l'état des liens."},
+{t:"fill",s:"cluster",q:"Crée un pool ZFS nommé zfs-vol sur /dev/sdb, avec ashift=12.",ph:"zpool ...",re:["^zpool\\s+create","-o\\s+ashift=12","zfs-vol","/dev/sdb$"],ans:"zpool create -o ashift=12 zfs-vol /dev/sdb",e:"À faire sur chaque nœud, avec le même nom de pool."},
+{t:"fill",s:"cluster",q:"Rends le stockage zfs-vol disponible sur VM-PVE, pve02 et pve03 (CLI).",ph:"pvesm ...",re:["^pvesm\\s+set\\s+zfs-vol","--nodes\\s+VM-PVE,pve02,pve03$"],ans:"pvesm set zfs-vol --nodes VM-PVE,pve02,pve03",e:"Modifie storage.cfg ; le pool doit exister sur chaque nœud listé."},
+/* Cas pratiques */
+{t:"qcm",s:"cas",q:"Dans une VM, <code>ping 8.8.8.8</code> répond mais <code>curl https://debian.org</code> échoue sur la résolution du nom. Cause ?",o:["Passerelle absente","MTU trop grand","Pare-feu OUT sur la VM","DNS non configuré (dns-nameservers, /etc/resolv.conf)"],a:3,e:"Le routage fonctionne puisque l'IP publique répond. Vérifier <code>dns-nameservers</code> dans <code>/etc/network/interfaces</code> et le contenu de <code>/etc/resolv.conf</code>."},
+{t:"cas",s:"cas",q:"Le job de sauvegarde du dimanche à 01:00 n'a pas produit d'archive. Dresse la liste des vérifications.",a:"<ol><li>Le job est-il activé et la VM/CT bien sélectionné(e) ? (Datacenter > Backup)</li><li>L'heure du nœud est-elle juste ? <code>timedatectl</code>, <code>chronyc sources</code></li><li>Le stockage cible est-il accessible et non plein ? (<code>pvesm status</code>, PBS joignable, fingerprint inchangé)</li><li>Le journal de la tâche (Tasks) et le mail de notification donnent l'erreur.</li><li>Le stockage cible accepte-t-il le type de contenu <code>backup</code> ?</li></ol>"},
+{t:"cas",s:"cas",q:"Un pool LVM-thin est occupé à 95 % avec des VM sur-allouées. Quelles actions ?",a:"<ol><li>Mesurer : <code>lvs</code> (Data% et Meta%).</li><li>Récupérer de l'espace : <code>fstrim -av</code> dans les VM (Discard activé), supprimer snapshots et VM inutiles.</li><li>Étendre le pool (ajout de disque) ou migrer des disques vers un autre stockage.</li><li>Surveiller : un pool plein cause des erreurs d'E/S et de la corruption.</li></ol>"},
+{t:"cas",s:"cas",q:"Migre le CT 201 vers une autre instance Proxmox sans stockage partagé. Donne les commandes.",a:"<pre>vzdump 201 --mode stop --compress zstd --dumpdir /var/lib/vz/dump\nscp /var/lib/vz/dump/vzdump-lxc-201-*.tar.zst root@&lt;IP_DEST&gt;:/var/lib/vz/dump/\n\n# destination\npvesm set local --content iso,vztmpl,backup,rootdir,images\npct restore 201 /var/lib/vz/dump/vzdump-lxc-201-*.tar.zst --storage local\npct config 201\npct start 201</pre><p>Le <code>pvesm set</code> n'est nécessaire que si <code>local</code> n'accepte pas encore <code>rootdir</code>.</p>"},
+{t:"cas",s:"cas",q:"Deux PVE ont 5 cartes chacun. Réseau de stockage 192.168.1.0/24 sur un bond de 4 cartes, réseau 10.10.10.0/24 en bridge classique sur eno1. Écris la config du PVE1.",a:"<pre>auto eno1\niface eno1 inet manual\n\nauto vmbr0\niface vmbr0 inet static\n    address 10.10.10.11/24\n    bridge-ports eno1\n    bridge-stp off\n    bridge-fd 0\n\niface eno2 inet manual\niface eno3 inet manual\niface eno4 inet manual\niface eno5 inet manual\n\nauto bond0\niface bond0 inet static\n    address 192.168.1.11/24\n    bond-slaves eno2 eno3 eno4 eno5\n    bond-mode 802.3ad\n    bond-miimon 100\n    bond-xmit-hash-policy layer2+3</pre><p>Sur PVE2, adresses .12. Le switch de stockage doit avoir un LAG/LACP de 4 ports par PVE.</p>"},
+{t:"cas",s:"cas",q:"Décris le chemin d'un paquet d'une VM du VLAN 20 vers Internet, avec un bridge VLAN-aware et le management du PVE dans le VLAN 10.",a:"<ol><li><code>eth0</code> de la VM (IP 192.168.20.10/24), trames non taguées.</li><li><code>tap101i0</code> : port TAP sur le bridge, avec VLAN Tag = 20 sur la carte de la VM.</li><li><code>vmbr0</code> (VLAN-aware, sans routage inter-VLAN) ajoute le tag 802.1Q 20.</li><li><code>eno1</code> : lien physique en trunk (VLAN 10, 20...), sans IP.</li><li>Switch physique (trunk) puis routeur : interface VLAN 20 en 192.168.20.1/24.</li><li>Routage et NAT sur l'interface WAN vers Internet.</li></ol><p>Le PVE porte son IP de gestion sur <code>vmbr0.10</code>.</p>"},
+/* Pièges et détails cachés */
+{t:"qcm",s:"piege",q:"Quelle action « gèle » une VM en gardant son état en RAM sur l'hôte, avec reprise instantanée ?",o:["Shutdown","Pause (qm suspend)","Hibernate","Stop"],a:1,e:"Pause gèle les vCPU. La RAM reste dans la mémoire de l'hôte : si l'hôte redémarre, l'état est perdu. Resume (<code>qm resume</code>) reprend la VM."},
+{t:"qcm",s:"piege",q:"Quelle est la différence entre Pause et Hibernate ?",o:["Aucune, ce sont deux noms pour la même action","Pause garde l'état en RAM de l'hôte (perdu si l'hôte redémarre). Hibernate l'écrit sur disque et arrête la VM","Hibernate garde l'état en RAM, Pause l'écrit sur disque","Pause arrête proprement la VM"],a:1,e:"Hibernate = <code>qm suspend --todisk 1</code> : l'état survit à un redémarrage de l'hôte et la VM le retrouve au prochain démarrage."},
+{t:"qcm",s:"piege",q:"Quelle action coupe une VM comme si on débranchait la prise ?",o:["Shutdown","Reboot","Stop","Hibernate"],a:2,e:"Shutdown envoie une demande ACPI et laisse l'invité s'éteindre proprement. Stop est immédiat : risque de corruption."},
+{t:"fill",s:"piege",q:"Commande CLI qui met en pause la VM 101.",ph:"qm ...",re:["^qm\\s+suspend\\s+101\\b"],ans:"qm suspend 101",e:"Avec <code>--todisk 1</code>, c'est une hibernation. Pour reprendre une pause : <code>qm resume 101</code>."},
+{t:"fill",s:"piege",q:"Commande CLI qui reprend la VM 101 mise en pause.",ph:"qm ...",re:["^qm\\s+resume\\s+101$"],ans:"qm resume 101",e:"Une VM hibernée, elle, reprend avec un simple démarrage."},
+{t:"qcm",s:"piege",q:"Dans vzdump, que fait le mode Suspend pour une VM QEMU ?",o:["Écrit la RAM sur disque puis sauvegarde","Suspend la VM puis lance le mode snapshot : coupure plus longue sans vraie amélioration de cohérence","Copie la VM avec rsync","Est identique au mode Stop"],a:1,e:"C'est un mode de compatibilité. Pour un CT, il copie par rsync dans un dossier temporaire, suspend brièvement, puis fait un second rsync : d'où l'espace temporaire nécessaire."},
+{t:"qcm",s:"piege",q:"Sauvegarde d'un CT en mode Snapshot sur un stockage qui ne gère pas les snapshots (ex. Directory) : que se passe-t-il ?",o:["Elle est impossible","Proxmox retombe en mode suspend","Elle réussit avec cohérence totale","Le CT est supprimé"],a:1,e:"Le mode Snapshot d'un CT s'appuie sur les snapshots du stockage."},
+{t:"qcm",s:"piege",q:"Tu fais un rollback vers un snapshot pris sans « Include RAM ». Dans quel état est la VM ensuite ?",o:["En fonctionnement, exactement comme à ce moment","Arrêtée : seul le disque est revenu, elle redémarre à froid","Supprimée","En pause"],a:1,e:"Avec « Include RAM », la VM reprend en cours d'exécution au même point. Sans, seul l'état disque est restauré."},
+{t:"qcm",s:"piege",q:"Tu agrandis le disque d'une VM avec Hardware > Resize disk. Cela suffit-il pour utiliser l'espace ?",o:["Oui, l'invité voit tout de suite l'espace","Non : il faut ensuite agrandir la partition et le système de fichiers dans l'invité","Il faut redémarrer l'hôte","Seulement avec ZFS"],a:1,e:"Resize ne fait qu'agrandir le disque virtuel (jamais le réduire). Dans l'invité : agrandir la partition puis le système de fichiers."},
+{t:"qcm",s:"piege",q:"Une VM s'ouvre seulement en noVNC, jamais en xterm.js. Pourquoi ?",o:["xterm.js est réservé au realm PAM","Il faut un port série (serial0) dans la VM et un getty sur ce port","Le navigateur est trop ancien","Il faut activer le pare-feu"],a:1,e:"Les CT et le shell de l'hôte fonctionnent directement en xterm.js."},
+{t:"qcm",s:"piege",q:"Tu crées jean@pam dans l'interface web. Quelle condition pour qu'il puisse se connecter ?",o:["Aucune, le compte Linux est créé automatiquement","Il doit aussi exister comme utilisateur Linux sur l'hôte","Il utilise le mot de passe root","Il doit avoir le rôle PVEAdmin"],a:1,e:"Les utilisateurs @pve n'existent que dans Proxmox. Les @pam s'appuient sur les comptes Linux."},
+{t:"qcm",s:"piege",q:"Tu modifies le réseau dans l'interface mais rien ne change. Pourquoi ?",o:["Il faut redémarrer l'hôte obligatoirement","Les changements restent en attente (/etc/network/interfaces.new) jusqu'à « Apply Configuration »","Le bridge est VLAN aware","Le NAT est actif"],a:1,e:"L'application utilise ifupdown2 (<code>ifreload -a</code>), sans redémarrage."},
+{t:"qcm",s:"piege",q:"<code>apt update</code> affiche une erreur 401 pour pve-enterprise. Que faire en labo ?",o:["Désactiver ce dépôt et activer pve-no-subscription","Corriger le DNS","Redémarrer chrony","Désactiver les dépôts Debian"],a:0,e:"Le dépôt enterprise exige un abonnement valide."},
+{t:"qcm",s:"piege",q:"Pourquoi le stockage Directory est-il référencé par <code>/dev/disk/by-uuid/...</code> plutôt que <code>/dev/sdb1</code> ?",o:["C'est plus court","Les noms sdX peuvent changer (redémarrage, ajout de disque), l'UUID reste stable","L'UUID chiffre le disque","ext4 l'impose"],a:1,e:"C'est ce qu'on a vu dans le TP stockage (chemin by-uuid)."},
+{t:"qcm",s:"piege",q:"Lors de l'ajout d'un stockage iSCSI, à quoi sert un contenu « none » ?",o:["Il désactive le stockage","À utiliser les LUN comme base d'un LVM posé dessus","Il active rootdir","Il active les ISO"],a:1,e:"Le seul tag direct pour iSCSI est <code>images</code>. Avec « none », les LUN servent de couche sous LVM."},
+{t:"qcm",s:"piege",q:"Que contient par défaut le stockage <code>local</code> ?",o:["images et rootdir","Surtout des fichiers (iso, vztmpl, backup), pas de rootdir ni d'images","Tous les contenus","Seulement des ISO"],a:1,e:"Les disques de VM et de CT sont sur <code>local-lvm</code> (LVM-thin). D'où l'ajout de <code>rootdir</code> à <code>local</code> pour restaurer un CT dessus."},
+{t:"qcm",s:"piege",q:"Quelle option de pct limite le débit disque permanent d'un CT ?",o:["bwlimit","Aucune : bwlimit ne concerne que création, migration et restauration","iolimit","swap"],a:1,e:"C'est une remarque de la documentation relevée dans le TP conteneurs."},
+{t:"qcm",s:"piege",q:"Que faut-il pour qu'un hookscript <code>local:snippets/script.pl</code> soit utilisable ?",o:["Le tag snippets activé sur le stockage, et le script exécutable","Un realm LDAP","Un bind mount","Un cluster"],a:0,e:"Un snippet est un fichier rangé dans un stockage qui autorise ce contenu."},
+{t:"qcm",s:"piege",q:"Un dossier est monté dans un CT par bind mount. Est-il inclus dans les sauvegardes vzdump ?",o:["Oui, toujours","Non, jamais : son contenu est géré hors des stockages Proxmox","Seulement en mode stop","Seulement avec zstd"],a:1,e:"Seuls les volumes gérés par Proxmox sont sauvegardés (option backup du mount point)."},
+{t:"qcm",s:"piege",q:"Tu restaures une sauvegarde sous un nouvel ID pour faire une copie, alors que l'original tourne. Risque et réglage ?",o:["Conflit d'ID, utiliser --force","Adresses MAC dupliquées : cocher Unique (--unique)","Aucun risque","Disque plein"],a:1,e:"Sans cette option, la copie garde les MAC de la config d'origine."},
+{t:"qcm",s:"piege",q:"Par rapport à des archives vzdump, que change un PBS ?",o:["Copie complète à chaque fois","Déduplication et sauvegardes incrémentielles par blocs","Chiffrement obligatoire","Il remplace Proxmox VE"],a:1,e:"Seuls les blocs nouveaux ou modifiés sont stockés."},
+{t:"qcm",s:"piege",q:"Une sauvegarde est marquée « Protected ». Quel effet ?",o:["Elle est chiffrée","Elle échappe à la suppression automatique par la rétention","Elle est compressée en zstd","Elle est copiée sur un PBS"],a:1,e:"Utile pour garder un point de restauration précis malgré les règles de rétention."},
+{t:"qcm",s:"piege",q:"Tu actives le pare-feu au niveau Datacenter. Que se passe-t-il par défaut ?",o:["Rien","Tout l'entrant est bloqué sauf l'interface web (8006) et SSH depuis le réseau local","Les VM perdent leur IP","Les règles FORWARD s'appliquent à tout"],a:1,e:"Il faut ensuite activer le pare-feu sur chaque VM et cocher Firewall sur sa carte réseau."},
+{t:"qcm",s:"piege",q:"Dans quel ordre les règles d'un pare-feu Proxmox sont-elles évaluées ?",o:["Au hasard","De haut en bas, la première qui correspond s'applique","La plus spécifique d'abord","De bas en haut"],a:1,e:"D'où le risque qu'une règle placée plus haut bloque la connexion que tu veux autoriser."},
+{t:"qcm",s:"piege",q:"Comment référencer un IPSet nommé « admins » comme source d'une règle ?",o:["admins","+admins","@admins","ipset:admins"],a:1,e:"Un alias se référence directement par son nom."},
+{t:"qcm",s:"piege",q:"Un bridge <code>fwbr101i0</code> apparaît dans <code>ip a</code>. Pourquoi ?",o:["Un bond est actif","Le pare-feu est activé sur la carte de la VM : le trafic passe par un bridge de filtrage entre tap101i0 et vmbr0","Le VLAN est activé","Le NAT est en place"],a:1,e:"Chaîne : VM → tap101i0 → fwbr101i0 → vmbr0."},
+{t:"qcm",s:"piege",q:"Quel est le nom de l'interface côté hôte de la carte net0 du CT 201 ?",o:["tap201i0","veth201i0","vmbr201","eno201"],a:1,e:"Les VM utilisent <code>tap&lt;vmid&gt;i&lt;n&gt;</code>, les CT <code>veth&lt;ctid&gt;i&lt;n&gt;</code>."},
+{t:"qcm",s:"piege",q:"Un bond LACP de 4 × 1 Gb/s : quel débit pour un seul transfert TCP ?",o:["4 Gb/s","Environ 1 Gb/s : la répartition se fait par flux, un flux reste sur un lien","2 Gb/s","250 Mb/s"],a:1,e:"L'agrégat ne profite qu'à plusieurs flux simultanés."},
+{t:"qcm",s:"piege",q:"Sur quoi agit <code>bond-xmit-hash-policy layer2+3</code> ?",o:["La réception côté switch","La répartition des trames émises par le bond (hash MAC + IP)","Le tag VLAN","La surveillance des liens"],a:1,e:"<code>bond-miimon 100</code> surveille l'état des liens ; le switch choisit lui-même le lien pour le sens retour."},
+{t:"qcm",s:"piege",q:"Que font <code>bridge-stp off</code> et <code>bridge-fd 0</code> ?",o:["Désactivent le bridge","Désactivent le spanning tree et le délai de forwarding : les ports transmettent tout de suite","Activent les VLAN","Désactivent le NAT"],a:1,e:"Attention : sans STP, une boucle physique n'est pas détectée."},
+{t:"qcm",s:"piege",q:"Une VM sur vmbr1 (<code>bridge-ports none</code>) n'a aucune règle NAT. Peut-elle joindre Internet ?",o:["Oui","Non : il faut ip_forward et MASQUERADE sur le PVE, qui sert de passerelle","Oui via DHCP","Oui si le bridge est VLAN aware"],a:1,e:"Sans port physique, le réseau est interne. Le PVE doit router vers vmbr0."},
+{t:"qcm",s:"piege",q:"NTP, DNS et dépôts APT : où les configure-t-on ?",o:["Au niveau Datacenter","Au niveau du nœud : ils sont propres à chaque serveur","Au niveau de la VM","Dans les realms"],a:1,e:"Utilisateurs, permissions, stockages, jobs de backup, alias et IPSet sont au niveau Datacenter."},
+{t:"qcm",s:"piege",q:"Lequel de ces fichiers est dans le système de fichiers de cluster (/etc/pve) ?",o:["/etc/network/interfaces","/etc/pve/storage.cfg","/etc/chrony/chrony.conf","/etc/apt/sources.list"],a:1,e:"Les trois autres sont des fichiers locaux au nœud."},
+{t:"qcm",s:"piege",q:"Où crée-t-on physiquement un pool ZFS ou un volume LVM sur des disques bruts ?",o:["Datacenter > Backup","Nœud > Disks","Nœud > Network","Datacenter > Permissions"],a:1,e:"Datacenter > Storage déclare ensuite le stockage et ses types de contenu."},
+{t:"qcm",s:"piege",q:"Sur ZFS, que sont les disques de VM et les données de CT ?",o:["zvols (bloc) pour les VM, datasets (fichiers) pour les CT","datasets pour les VM, zvols pour les CT","Des fichiers qcow2 dans les deux cas","Des volumes LVM"],a:0,e:"C'est pourquoi ZFS est à la fois File et Block level."},
+{t:"qcm",s:"piege",q:"Combien de recovery keys 2FA sont générées, et comment s'utilisent-elles ?",o:["3, réutilisables","10, à usage unique","5, valables 24 h","Illimitées"],a:1,e:"Si tout est épuisé ou perdu, il faut une intervention d'administrateur en ligne de commande."},
+{t:"qcm",s:"piege",q:"À quoi sert l'agent QEMU lors d'une sauvegarde en mode Snapshot ?",o:["Éteindre la VM","Figer brièvement le système de fichiers de l'invité pour une copie plus cohérente","Chiffrer le disque","Migrer la VM"],a:1,e:"Sans agent, la sauvegarde à chaud est seulement « crash-consistent »."},
+{t:"fill",s:"piege",q:"Équivalent de <code>pct restore</code> pour restaurer une archive de VM (commande seule).",ph:"q...",re:["^qmrestore\\b"],ans:"qmrestore <archive> <vmid>",e:"Pour un CT : <code>pct restore</code>."},
+{t:"fill",s:"piege",q:"Commande qui affiche l'état d'un bond (mode, esclaves, LACP) en lisant un fichier de /proc.",ph:"cat ...",re:["/proc/net/bonding/bond0"],ans:"cat /proc/net/bonding/bond0",e:"Utile pour vérifier qu'un 802.3ad est bien négocié avec le switch."},
+{t:"fill",s:"piege",q:"Commande qui affiche les VLAN autorisés sur chaque port d'un bridge.",ph:"bridge ...",re:["^bridge\\s+vlan\\s+show"],ans:"bridge vlan show",e:"On y voit les tags de chaque tap et le trunk de la carte physique."},
+{t:"fill",s:"piege",q:"Commande qui applique la configuration réseau sans redémarrer (ifupdown2).",ph:"ifreload ...",re:["^ifreload\\s+-a$"],ans:"ifreload -a",e:"C'est ce que fait « Apply Configuration » dans l'interface."},
+{t:"cas",s:"piege",q:"Une VM est en Pause, puis l'hôte redémarre. Que devient-elle ? Et si elle avait été en Hibernate ?",a:"<ul><li><strong>Pause</strong> : l'état était en RAM de l'hôte, il est perdu. La VM est arrêtée et redémarre à froid.</li><li><strong>Hibernate</strong> : l'état de la RAM a été écrit sur disque. Au prochain démarrage, la VM reprend là où elle s'était arrêtée.</li></ul><p>Dans les deux cas, <code>qm resume</code> n'a de sens que pour une VM encore en pause.</p>"},
+{t:"cas",s:"piege",q:"Compare le Snapshot (onglet Snapshots), le mode Snapshot de vzdump et le mode Suspend de vzdump.",a:"<ul><li><strong>Onglet Snapshots</strong> : point de retour sur le même stockage, dépend du disque d'origine. Option Include RAM.</li><li><strong>vzdump mode Snapshot</strong> : sauvegarde à chaud, archive indépendante, aucune coupure, cohérence moindre (meilleure avec l'agent QEMU).</li><li><strong>vzdump mode Suspend</strong> : VM : suspend puis snapshot (coupure plus longue, pas plus cohérent). CT : rsync temporaire, courte suspension, second rsync.</li></ul>"}
+];
+
+Q = Q.concat(NEWQ);
+/* Options rééquilibrées : longueurs proches, sans parenthèses */
+var NEWOPTS = {"2":["Activer l'option Discard sur le disque de la VM","Passer le contrôleur du disque de SCSI à SATA","Installer et démarrer qemu-guest-agent dans l'invité","Attendre la prochaine synchro automatique de l'IP"],"3":["Chiffre le contenu du disque avec une clé locale","Libère sur l'hôte l'espace effacé dans la VM","Supprime les anciens snapshots du disque virtuel","Compresse les blocs au moment de leur écriture"],"5":["Le serveur est injoignable depuis le nœud","Un serveur local utilisé en secours seulement","Un serveur ajouté à la main dans la config","La source retenue pour la synchronisation"],"9":["/var/lib/pve/shadow.db","/etc/pve/priv/shadow.cfg","/etc/pve/priv/user.cfg","/etc/pve/auth/passwd.cfg"],"10":["Redémarrer le service pveproxy sur le nœud","Ajouter une permission : chemin /, groupe, rôle","Basculer le compte de StudentAdmin en realm PAM","Ajouter le rôle dans Datacenter > Users seul"],"11":["Le QR code utilisé à l'activation a expiré","Le port 8006 est filtré par le pare-feu local","Les horloges du serveur et du téléphone divergent","Le compte appartient au realm PAM de l'hôte"],"12":["Une clé YubiKey branchée sur le poste client","Un annuaire LDAP déclaré comme realm Proxmox","Un cluster d'au moins trois nœuds Proxmox","Un HTTPS valide avec un nom de domaine cohérent"],"15":["Le CT se sert du disque comme mémoire de secours","Le CT puise dans la RAM de l'hôte sans limite","Le noyau peut tuer des processus du CT, OOM killer","Le CT est mis en pause jusqu'à libération"],"19":["Un bind mount d'un dossier présent sur l'hôte","Un mount point de type volume sur un stockage PVE","Un dossier créé à la main à l'intérieur du CT","Rien : un CT ne permet pas ces deux opérations"],"22":["Supprime le stockage local et toutes ses données","Monte un partage NFS sous le nom de stockage local","Reformate le disque qui porte le stockage local","Autorise ces types de contenu sur le stockage local"],"26":["Un RAID10 construit automatiquement par Proxmox","Un seul pool agrégé qui réunit les quatre disques","Quatre stockages indépendants, sans redondance","Un petit cluster Ceph réparti sur les disques"],"27":["Proxmox étend le pool automatiquement sur le VG","Les VM concernées sont mises en pause proprement","Les snapshots les plus anciens sont supprimés","Erreurs d'E/S et corruption possible des invités"],"29":["Garder le RAID matériel et poser un RAIDZ dessus","Passer le contrôleur en mode HBA pour voir les disques","Désactiver le cache ARC pour éviter les conflits","Remplacer ZFS par LVM, seul compatible avec le RAID"],"30":["RAID0 sur les quatre disques pour la vitesse","RAIDZ3 avec trois disques de parité","dRAID avec un disque de secours distribué","RAID10, soit deux miroirs agrégés"],"32":["Les disques sont compressés avant le transfert","Un VLAN dédié est créé pour chaque migration","Les snapshots sont désactivés pendant l'opération","Tous les nœuds voient déjà les disques de la VM"],"33":["La requête est abandonnée après trois secondes","Les requêtes sont réessayées sans fin, client bloqué","Le partage passe automatiquement en lecture seule","Le partage est démonté aussitôt par le client"],"34":["Oui, Proxmox négocie SMB1 automatiquement","Oui, mais seulement en lecture seule","Non, Proxmox ne prend pas en charge SMB1","Oui, à condition de passer par un pool ZFS"],"35":["Des fichiers qcow2","Des fichiers vmdk","Des fichiers vhdx","Des volumes raw"],"36":["Les snapshots enregistrés dans l'onglet Snapshots","Un rollback vers le dernier snapshot de la VM","Une sauvegarde vzdump rangée sur un autre stockage","Rien, toutes les données de la VM sont perdues"],"42":["Seulement l'adresse IP du serveur PBS","Une clé SSH copiée sur le serveur PBS","Adresse, datastore, compte et fingerprint","Un fichier OVA exporté depuis le PBS"],"44":["Une erreur s'affiche, la restauration est refusée","La VM existante est écrasée puis recréée","Un snapshot de la VM existante est créé","Les deux versions sont fusionnées disque par disque"],"45":["Pour activer la licence de Proxmox Backup Server","Pour authentifier le certificat auto-signé du PBS","Pour chiffrer les sauvegardes envoyées au PBS","Pour activer le 2FA sur le compte du PBS"],"46":["Il est recompressé à chaque nouvelle écriture","Il garde les anciens blocs, la chaîne s'allonge","Il recopie la RAM de la VM toutes les minutes","Il n'a en réalité aucun impact sur la VM"],"47":["vmbr0 n'a pas de ligne bridge-stp off","Le mot-clé auto est interdit sur eno1","eno1 a une IP mais doit être en inet manual","La ligne gateway doit être déplacée sur eno1"],"50":["Pour désactiver complètement ce bridge","Pour activer le support des VLAN sur vmbr1","Parce qu'Open vSwitch impose cette syntaxe","Réseau privé sans carte : le PVE fait le NAT"],"51":["Il chiffre le trafic qui sort vers Internet","Il prend seul l'IP de l'interface de sortie","Il filtre le trafic sortant par numéro de port","Il fonctionne même sans activer ip_forward"],"52":["Oui, elles appartiennent à vmbr1 qui les crée","Non, elles sont globales dans Netfilter","Oui, elles suivent la liste bridge-ports","Oui, mais uniquement avec Open vSwitch"],"53":["Ethernet intégré à la carte mère, index 3","Wi-Fi branché sur le port USB numéro 3","Ethernet nommé d'après son adresse MAC","Ethernet PCI : bus 3, slot 0, fonction 1"],"54":["La carte physique numéro 101 de l'hôte","Un bridge créé spécialement pour la VM 101","Un alias d'adresse IP sur l'interface vmbr0","Le port côté hôte de la carte net0 de la VM 101"],"56":["Créer une interface vmbr0.20 dans la VM","Mettre VLAN Tag = 20 sur la carte de la VM","Passer le port du switch en access, sans bridge","Activer Open vSwitch à la place du bridge"],"57":["Mettre VLAN Tag = 10 sur sa carte réseau","Créer trois bridges vmbr0.10, .20 et .30","Pas de tag fixe, VLAN autorisés en trunk","Monter un bond sur ses trois cartes réseau"],"58":["balance-rr, balance-xor et 802.3ad","active-backup, balance-tlb, balance-alb","broadcast et balance-rr uniquement","802.3ad, balance-alb et balance-tlb"],"59":["Par négociation LACP avec le switch","Par un hash calculé sur les adresses IP","En modifiant les réponses ARP envoyées","Par un tag VLAN différent sur chaque lien"],"61":["Sur chacune des cartes esclaves du bond","Sur bond0, ou sur le bridge posé dessus","Sur le port du switch relié au bond","Nulle part, un bond ne prend pas d'IP"],"62":["Rien, bond0 suffit pour brancher les VM","Un VLAN dédié créé par-dessus bond0","Open vSwitch, obligatoire avec un bond","Un bridge Linux avec bridge-ports bond0"],"64":["Il faut redémarrer le nœud pour l'appliquer","FORWARD exige le pare-feu nftables","La règle doit être placée en zone VM","Le rôle de l'utilisateur est insuffisant"],"65":["Pare-feu actif au Datacenter, sur la VM et sa carte","Rien d'autre, seule la règle elle-même compte","Redémarrer l'hôte pour charger les nouvelles règles","Passer la carte de la VM sur un bridge OVS"],"67":["Alias = ensemble de règles, IPSet = une IP","Alias = nom d'IP, IPSet = liste, SG = règles","Alias, IPSet et security group sont identiques","Security group = liste d'adresses IP nommée"],"72":["Il est effacé par les autres nœuds","Il passe en lecture seule","Il reste modifiable en local","Il est restauré depuis un backup"],"75":["TCP 8006, via l'interface web","UDP 5405-5412 en unicast, knet","TCP 22, via un tunnel SSH","UDP 123 en multicast, via NTP"],"76":["Pour garder une interface web réactive","Pour reformer le quorum avant le watchdog","Pour ne pas retarder les sauvegardes","Pour rester synchronisé avec NTP"],"77":["Le mot de passe root du nœud existant","IP, nom du cluster, totem, fingerprint","La clé SSH privée du nœud existant","La liste des VM et CT du cluster"],"78":["Le nœud a redémarré pendant la jonction","Son certificat et sa session ont changé","Le DNS du nœud a été modifié","L'interface web est passée sur le port 8007"],"79":["Un snapshot complet, puis une copie du disque","Copie itérative de la RAM, puis courte pause","Une copie des disques uniquement, sans la RAM","Un arrêt, puis un redémarrage sur la cible"],"80":["Un conteneur ne possède pas de RAM propre","Il faudrait recréer ses processus, non géré","Il faut obligatoirement un stockage ZFS","Il faut un cluster d'au moins trois nœuds"],"81":["Ajouter de l'espace sur le stockage local","Retirer le média : Do not use any media","Passer obligatoirement en migration offline","Désactiver la HA sur cette VM avant tout"],"82":["Une licence manque sur le nœud cible","La VM a plus de vCPU que la cible de cœurs","Le type de CPU de la VM est réglé sur host","Le cluster a perdu son quorum"],"83":["Le CT est allumé pendant la création du job","Le volume n'est pas sur un stockage ZFS","Il manque un job de sauvegarde pour ce CT","Le nœud cible est hors ligne"],"84":["pve03 doit être redémarré pour le détecter","Déclaré pour pve03, mais pool absent sur pve03","Le cluster a perdu son quorum sur pve03","Ce stockage doit être converti en type NFS"],"85":["Oui, une copie éteinte de la VM","Non, seulement des copies des disques","Oui, une copie allumée en parallèle","Seulement si la HA est activée"],"86":["Les Resource Pools","Les Node Affinity Rules","Les Realms d'authentification","Les Zones du SDN"],"87":["Élire le master parmi les nœuds","Exécuter les actions HA de son nœud","Répliquer /etc/pve sur le cluster","Calculer le quorum du cluster"],"88":["Il relocalise tout de suite vers un autre nœud","Un redémarrage sur place, puis une relocalisation","Il supprime le CT et le recrée depuis le template","Il restaure la dernière sauvegarde du CT"],"89":["Rien, il attend le retour du quorum","Il se redémarre seul, self-fencing","Il migre toutes ses VM ailleurs","Il passe seulement en lecture seule"],"90":["Un stockage local suffit à la HA","Partagé, ou ZFS répliqué sur la cible","Uniquement un stockage de type Directory","Aucun stockage particulier n'est requis"],"94":["La passerelle par défaut est absente","Le MTU de la carte est trop grand","Un pare-feu OUT bloque la VM","Le DNS n'est pas configuré"],"100":["Shutdown propre","Pause, qm suspend","Hibernate disque","Stop immédiat"],"101":["Aucune, c'est la même action sous deux noms","Pause garde l'état en RAM, Hibernate sur disque","Hibernate garde l'état en RAM, Pause sur disque","Pause arrête proprement le système de la VM"],"105":["Il écrit la RAM sur disque, puis sauvegarde","Il suspend la VM, puis enchaîne le mode snapshot","Il copie la VM avec rsync en deux passes","Il se comporte exactement comme le mode Stop"],"106":["La sauvegarde est tout simplement impossible","Proxmox retombe en mode suspend","Elle réussit avec une cohérence totale","Le CT est supprimé par sécurité"],"107":["En marche, exactement comme à ce moment-là","Arrêtée : seul le disque est revenu en arrière","Supprimée, il faut la restaurer d'un backup","En pause, prête à reprendre instantanément"],"108":["Oui, l'invité voit l'espace tout de suite","Non, il faut agrandir partition et FS dedans","Non, il faut d'abord redémarrer l'hôte","Seulement si le disque est sur ZFS"],"109":["xterm.js est réservé aux comptes du realm PAM","Il faut un port série serial0 avec un getty","Le navigateur utilisé est trop ancien","Le pare-feu de la VM doit être activé"],"110":["Aucune, le compte Linux est créé tout seul","Il doit aussi exister comme compte Linux","Il se connecte avec le mot de passe root","Il doit d'abord avoir le rôle PVEAdmin"],"111":["Un redémarrage de l'hôte est obligatoire","Ils attendent un clic sur Apply Configuration","Le bridge est passé en mode VLAN aware","Le NAT empêche la prise en compte"],"112":["Désactiver ce dépôt, activer no-subscription","Corriger le DNS configuré sur le nœud","Redémarrer chrony pour corriger l'heure","Désactiver tous les dépôts Debian du nœud"],"113":["Le chemin est plus court à écrire","Les noms sdX peuvent changer, pas l'UUID","L'UUID chiffre le contenu du disque","Le format ext4 impose cette syntaxe"],"114":["Il désactive le stockage iSCSI","Il sert à poser un LVM sur les LUN","Il active le contenu rootdir","Il active le contenu des ISO"],"115":["Les contenus images et rootdir","Surtout iso, vztmpl et backup","Absolument tous les contenus","Uniquement des images ISO"],"116":["L'option bwlimit du conteneur","Aucune, bwlimit n'est pas permanent","L'option iolimit dans la config du CT","L'option swap dans la config du CT"],"117":["Le tag snippets et un script exécutable","Un realm LDAP déclaré sur le cluster","Un bind mount du dossier du script","Un cluster d'au moins deux nœuds"],"118":["Oui, il est toujours sauvegardé","Non, il est hors des stockages Proxmox","Seulement avec le mode de sauvegarde stop","Seulement avec la compression zstd"],"119":["Conflit d'ID, à forcer avec --force","MAC dupliquées, cocher Unique","Aucun risque particulier ici","Un disque plein sur le stockage"],"120":["Une copie complète à chaque passage","Déduplication et incrémental par blocs","Un chiffrement rendu obligatoire","Il remplace complètement Proxmox VE"],"121":["Elle est chiffrée sur le stockage","Elle échappe à la rétention auto","Elle est recompressée en zstd","Elle est copiée sur un PBS"],"122":["Rien ne change tant qu'il n'y a pas de règle","L'entrant est bloqué, sauf 8006 et SSH local","Les VM perdent leur adresse IP","Les règles FORWARD s'appliquent à tout"],"123":["Dans un ordre aléatoire","De haut en bas, première qui correspond","La règle la plus spécifique d'abord","De bas en haut, dernière qui correspond"],"125":["Un bond est actif sur la carte de la VM","Le pare-feu est activé sur la carte de la VM","Le support des VLAN est activé sur vmbr0","Une règle NAT est en place sur l'hôte"],"127":["4 Gb/s, les quatre liens s'additionnent","Environ 1 Gb/s, un flux reste sur un lien","2 Gb/s, la moitié des liens est utilisée","250 Mb/s, le débit est divisé par quatre"],"128":["La réception des trames côté switch","La répartition des trames émises","Le tag VLAN ajouté aux trames","La surveillance de l'état des liens"],"129":["Ils désactivent complètement le bridge vmbr0","Ils coupent le STP et le délai de forwarding","Ils activent le support des VLAN sur le bridge","Ils désactivent le NAT appliqué sur le bridge"],"130":["Oui, le bridge suffit pour sortir","Non, il faut ip_forward et MASQUERADE","Oui, grâce au DHCP de l'hôte","Oui, si le bridge est VLAN aware"],"131":["Au niveau du Datacenter","Au niveau de chaque nœud","Au niveau de chaque VM","Dans la config des realms"],"134":["zvols pour les VM, datasets pour les CT","datasets pour les VM, zvols pour les CT","Des fichiers qcow2 dans les deux cas","Des volumes LVM dans les deux cas"],"135":["3 codes, réutilisables","10 codes, à usage unique","5 codes, valables 24 h","Des codes illimités"],"136":["Éteindre la VM pendant la copie","Figer le système de fichiers invité","Chiffrer le disque de la VM","Migrer la VM vers un autre nœud"],"143":["Environ 15 %","Environ 50 %","Environ 80 %","Environ 95 %"],"144":["Isolateur","Paravirtualisation","Émulation","Hyperviseur hébergé"],"145":["Les instructions VT-x","Namespaces et cgroups","VMFS et la vMotion","Le RAID et le LVM"],"146":["Émulation pure","Isolateur","Paravirtualisation","Hyperviseur avec VT-x"],"147":["de type 1, bare-metal","de type 2, hébergé","de type émulateur pur","de type isolateur seul"],"148":["Chiffrer la mémoire de chaque VM","Donner aux VM un accès direct au CPU","Accélérer les cartes réseau virtuelles","Remplacer le BIOS par un UEFI virtuel"],"150":["Un système de fichiers partagé entre VM","Un format d'archive pour les sauvegardes","Un pare-feu intégré à l'hyperviseur","Un protocole de migration à chaud"],"151":["3/4 utile, 1 disque peut tomber","1/2 utile, 2 disques peuvent tomber","100 % utile, aucun disque","1/4 utile, 3 disques peuvent tomber"],"154":["Une simple partition d'un disque","Un ensemble de volumes physiques","Un système de fichiers formaté","Un disque virtuel attaché à une VM"],"155":["Un processus comme un autre","Un périphérique matériel","Un compte utilisateur","Un module du noyau"],"156":["La répartition de charge","La haute disponibilité","Le snapshot","Le mirroring"],"157":["Énergie totale / énergie des équipements IT","Nombre de serveurs installés par baie","Débit réseau moyen disponible par serveur","Taux de disponibilité annuel du site"],"158":["Les données qu'on accepte de perdre","Le temps pour rétablir le service","Le prix d'une sauvegarde complète","Le nombre de copies conservées"],"161":["bloc, via iSCSI ou FC","fichier, via NFS ou SMB","objet, via une API S3","base de données, via SQL"],"162":["Un groupe de DC isolés dans une région","Un pays où le fournisseur est présent","Un seul serveur physique dédié","Un réseau de diffusion de contenu"],"163":["Le client","AWS, tout seul","L'Uptime Institute","Personne"],"164":["La couleur du logo","Les contraintes légales","La latence réseau","Le coût des services"],"166":["l'investissement initial","les coûts de fonctionnement","le paiement à l'usage","les licences annuelles"],"167":["un cloud mono-client dédié","un cloud forcément chez soi","un cloud gratuit et ouvert","un cloud sans virtualisation"],"168":["La redondance des datacenters","La puissance des serveurs","Les fournisseurs de cloud","Les normes de sécurité"],"169":["Au CDN, pour une faible latence","À héberger les bases de données","À la facturation des clients","Aux sauvegardes des régions"],"171":["Incrémentale","Complète","Différentielle","Miroir"],"172":["Amazon EFS","Amazon EBS","Amazon EC2","Amazon RDS"],"174":["Supprime la VM 100 et ses disques","Arrête la VM 100 proprement","Sauvegarde la VM 100 sur local","Met la VM 100 en pause"],"176":["Il passe la sortie à la commande suivante","Il lance les deux commandes en parallèle","Il redirige la sortie vers un fichier","Il met en commentaire la fin de la ligne"],"177":["Elle n'a pas de port série avec un getty","Le navigateur utilisé est trop ancien","Le pare-feu de la VM bloque xterm.js","L'agent QEMU n'est pas installé"],"178":["systemctl restart pveproxy","qm destroy 100 --purge","pveam update && reboot","zpool create tank sdb"],"179":["La console physique ou IPMI","Une session SSH classique","Le shell du WebGUI","Un appel à l'API REST"],"180":["Le script doit être dans un stockage adapté","Pour que le script soit chiffré au repos","Pour que le script soit sauvegardé","Ce n'est en réalité pas nécessaire"],"181":["Linux, avec le noyau de l'hôte","Windows, avec ses propres pilotes","N'importe quel système d'exploitation","Des systèmes 32 bits uniquement"],"182":["Il effondre les performances","Il consomme trop de CPU","Il nécessite une licence","Il bloque les sauvegardes"],"184":["Pour poser un LVM sur les LUN","Pour désactiver le stockage","Pour y accepter les ISO","Pour chiffrer les LUN"],"186":["Unix et Linux","Windows uniquement","Les mainframes","Les smartphones"]};
+Object.keys(NEWOPTS).forEach(function(k){ Q[k].o = NEWOPTS[k]; });
+/* Répartit les bonnes réponses sur toutes les positions (rotation fixe par question) */
+Q.forEach(function(q,i){
+  if (q.t!=="qcm") return;
+  var n = q.o.length, r = (i*3+1) % n, src = q.o.slice();
+  q.o = src.map(function(_,k){ return src[(k - r + n) % n]; });
+  q.a = (q.a + r) % n;
+});
+var TL = {qcm:"QCM",fill:"Commande",cas:"Cas pratique"};
+var SL = {}; S.forEach(function(s){SL[s.id]=s.label;}); SL.cas="Cas pratiques";
+var tabs = document.getElementById("tabs"), view = document.getElementById("view");
+var current = (location.hash==="#quiz"?"quiz":"cours1"), fS = "all", fT = "all", todo = false, res = {}, ui = {};
+try { res = JSON.parse(localStorage.getItem("proxmox-quiz-v6") || "{}"); } catch(e) {}
+function save(){ try { localStorage.setItem("proxmox-quiz-v6", JSON.stringify(res)); } catch(e) {} }
+
+/* Flashcards : toutes les notions des fiches + cartes « question » complémentaires */
+var EXTRA = [
+ ["Bases","Ports web de Proxmox VE et de Proxmox Backup Server ?","PVE : <b>8006</b> · PBS : <b>8007</b>"],
+ ["Bases","Que fait <code>ssh -L 8006:10.10.10.100:8006 root@192.168.17.18</code> ?","Ouvre localhost:8006 et le relaie vers 10.10.10.100:8006 en passant par l'hôte 192.168.17.18 (rebond)."],
+ ["Bases","Comment vérifier la synchro NTP ?","<code>chronyc sources</code> (le * marque la source retenue), <code>chronyc tracking</code>, <code>timedatectl status</code>"],
+ ["Accès & sécurité","Les 3 éléments d'une permission ?","Chemin (/, /vms/ID…) + utilisateur ou groupe + rôle. Propagate l'étend aux objets enfants."],
+ ["Accès & sécurité","Pourquoi TOTP dépend de NTP ?","Le code est calculé à partir du secret et de l'heure (fenêtre de 30 s). Avec des horloges décalées, le code est refusé."],
+ ["Sauvegardes","Pourquoi un snapshot n'est pas une sauvegarde ?","Il reste sur le même stockage et dépend du disque d'origine : si le stockage tombe, tout est perdu."],
+ ["Sauvegardes","Mode Snapshot de vzdump = snapshot de l'onglet Snapshots ?","Non : il produit une archive complète et indépendante, à chaud. L'onglet Snapshots crée un point de retour sur le même stockage."],
+ ["Sauvegardes","Étapes pour relier un PBS au PVE ?","Datastore créé sur le PBS → fingerprint récupéré → Datacenter → Storage → Add → Proxmox Backup Server."],
+ ["Réseau","Où met-on l'IP dans un montage bridgé ?","Sur <code>vmbr0</code>. La carte physique est port du bridge, en <code>inet manual</code>."],
+ ["Réseau","Les 2 lignes pour le NAT d'un réseau privé ?","<code>echo 1 > /proc/sys/net/ipv4/ip_forward</code><br><code>iptables -t nat -A POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE</code>"],
+ ["Pare-feu","Les 3 niveaux à activer pour qu'une règle de VM marche ?","Datacenter, la VM elle-même, et la case Firewall sur sa carte réseau."]
+];
+var CARDS = [];
+S.forEach(function(s){ if (s.id==="cmd") return; s.items.forEach(function(it){ CARDS.push([s.label, it[0], it[1]]); }); });
+S.forEach(function(s){ if (s.id!=="cmd") return; s.tables.forEach(function(t){ t.rows.forEach(function(r){ CARDS.push(["Commandes", "Que fait : "+r[0]+" ?", r[1]]); }); }); });
+S.forEach(function(s){ (s.qa||[]).forEach(function(x){ CARDS.push([s.label, x.q, x.a]); }); });
+CARDS = CARDS.concat(EXTRA);
+var fcF = "all", fcDeck = CARDS.slice(), fcI = 0, fcFlip = false;
+function fcBuild(){ fcDeck = CARDS.filter(function(c){ return fcF==="all" || c[0]===fcF; }); fcI = 0; fcFlip = false; }
+function renderFlash(){
+  var cats = []; CARDS.forEach(function(c){ if (cats.indexOf(c[0])<0) cats.push(c[0]); });
+  var c = fcDeck[fcI] || ["","",""];
+  var h = '<p class="intro">Une notion par carte. Clic ou Espace pour retourner, flèches ← → pour naviguer.</p>';
+  h += '<div class="filters">'+['all'].concat(cats).map(function(k){ return '<button data-fc="'+esc(k)+'" aria-pressed="'+(fcF===k)+'">'+(k==="all"?"Toutes ("+CARDS.length+")":k)+'</button>'; }).join("")+'</div>';
+  h += '<div class="fcw"><div class="fcm"><span>Carte '+(fcI+1)+' / '+fcDeck.length+'</span></div>';
+  h += '<div class="fc'+(fcFlip?' flip':'')+'" id="fc" data-act="fcflip"><div class="fci">';
+  h += '<div class="fcf"><span class="tag type">'+c[0]+'</span><div class="ft">'+c[1]+'</div></div>';
+  h += '<div class="fcf back"><span class="tag type">Réponse</span><div class="ft">'+c[2]+'</div></div>';
+  h += '</div></div><div class="fcr"><button class="btn" data-act="fcprev">← Précédente</button><button class="btn main" data-act="fcflip">Retourner</button><button class="btn" data-act="fcnext">Suivante →</button><button class="btn" data-act="fcshuf">Mélanger</button></div></div>';
+  return h;
+}
+function fcGo(d){ fcI = (fcI + d + fcDeck.length) % fcDeck.length; fcFlip = false; render(); }
+function fcToggle(){ fcFlip = !fcFlip; var el = document.getElementById("fc"); if (el) el.classList.toggle("flip", fcFlip); }
+document.addEventListener("keydown", function(e){
+  if (current!=="flash" || (e.target.tagName==="INPUT")) return;
+  if (e.key===" ") { e.preventDefault(); fcToggle(); }
+  else if (e.key==="ArrowRight") fcGo(1);
+  else if (e.key==="ArrowLeft") fcGo(-1);
+});
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function norm(s){ return s.trim().replace(/^[#$]\s*/,"").replace(/\s+/g," "); }
+function testFill(q,v){ var n = norm(v); return q.re.every(function(r){ return new RegExp(r,"i").test(n); }); }
+
+function renderTabs(){
+  var h = S.map(function(s){ return '<button role="tab" data-id="'+s.id+'" aria-selected="'+(current===s.id)+'">'+s.label+'</button>'; }).join("");
+  h += '<button role="tab" data-id="flash" aria-selected="'+(current==="flash")+'">Flashcards</button>';
+  h += '<button role="tab" data-id="quiz" aria-selected="'+(current==="quiz")+'">Quiz technique ('+Q.length+')</button>';
+  tabs.innerHTML = h;
+}
+function table(t){
+  return '<h2>'+t.title+'</h2><div class="tablewrap"><table><thead><tr>'+t.head.map(function(c){return '<th>'+c+'</th>';}).join("")+'</tr></thead><tbody>'+
+    t.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';
+}
+function renderSection(s){
+  var h = '<p class="intro">'+s.intro+'</p>';
+  if (s.items.length) h += '<div class="grid">'+s.items.map(function(i){ return '<div class="card"><h3>'+i[0]+'</h3><p>'+i[1]+'</p></div>'; }).join("")+'</div>';
+  (s.tables||[]).forEach(function(t){ h += table(t); });
+  if (s.note) h += '<p class="intro" style="margin-top:12px">'+s.note+'</p>';
+  (s.code||[]).forEach(function(c){ h += '<h2>'+c.title+'</h2><pre>'+esc(c.text)+'</pre>'; });
+  if (s.qa) {
+    var g = null;
+    s.qa.forEach(function(x){
+      if (x.g!==g) { g = x.g; h += '<h2>Questions du TP : '+g+'</h2>'; }
+      h += '<details class="qa"><summary>'+x.q+'</summary><div class="qa-a">'+x.a+'</div></details>';
+    });
+  }
+  return h;
+}
+
+function card(q,i){
+  var u = ui[i] || {}, r = res[i];
+  var pill = r===1 ? '<span class="pill ok">Réussi</span>' : r===0 ? '<span class="pill ko">À revoir</span>' : '';
+  var h = '<article class="q"><div class="qh"><span class="tag">'+SL[q.s]+'</span><span class="tag type">'+TL[q.t]+'</span>'+pill+'</div><p class="qt">'+q.q+'</p>';
+  if (q.c) h += '<pre>'+esc(q.c)+'</pre>';
+  if (q.t==="qcm") {
+    var locked = u.sel !== undefined;
+    h += '<div class="opts">'+q.o.map(function(o,j){
+      var cls = locked ? (j===q.a ? " right" : (j===u.sel ? " wrong" : "")) : "";
+      return '<button class="opt'+cls+'" data-act="pick" data-q="'+i+'" data-o="'+j+'"'+(locked?' disabled':'')+'>'+o+'</button>';
+    }).join("")+'</div>';
+    if (locked) {
+      var ok = u.sel===q.a;
+      h += '<div class="fb '+(ok?'good':'bad')+'"><strong>'+(ok?'Correct.':'Pas tout à fait.')+'</strong> '+q.e+' <button class="link" data-act="retry" data-q="'+i+'">Réessayer</button></div>';
+    }
+  } else if (q.t==="fill") {
+    h += '<div class="fillrow"><input type="text" id="f'+i+'" data-q="'+i+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(q.ph)+'" value="'+esc(u.val||"")+'">'+
+      '<button class="btn main" data-act="check" data-q="'+i+'">Vérifier</button><button class="btn" data-act="show" data-q="'+i+'">Voir la réponse</button></div>';
+    if (u.checked && u.ok) h += '<div class="fb good"><strong>Correct.</strong> '+q.e+'<pre>'+esc(q.ans)+'</pre></div>';
+    else if (u.checked && !u.show) h += '<div class="fb bad"><strong>Pas encore.</strong> Vérifie les options et l\'ordre. Tu peux réessayer ou voir la réponse.</div>';
+    if (u.show && !(u.checked && u.ok)) h += '<div class="fb neutral"><pre>'+esc(q.ans)+'</pre><p>'+q.e+'</p><button class="link" data-act="retry" data-q="'+i+'">Réessayer</button></div>';
+  } else {
+    if (!u.show) h += '<div class="actions"><button class="btn main" data-act="show" data-q="'+i+'">Voir la réponse</button></div>';
+    else h += '<div class="fb neutral">'+q.a+'</div><div class="actions"><button class="btn main" data-act="know" data-q="'+i+'">Je savais</button><button class="btn" data-act="miss" data-q="'+i+'">À revoir</button><button class="link" data-act="retry" data-q="'+i+'">Masquer</button></div>';
+  }
+  return h+'</article>';
+}
+
+function renderQuiz(){
+  var ok = Q.filter(function(q,i){return res[i]===1;}).length;
+  var list = [];
+  Q.forEach(function(q,i){
+    if (fS!=="all" && q.s!==fS) return;
+    if (fT!=="all" && q.t!==fT) return;
+    if (todo && res[i]===1) return;
+    list.push(card(q,i));
+  });
+  var h = '<p class="intro">Réponds, la correction s\'affiche tout de suite. Les résultats sont gardés dans ce navigateur.</p>';
+  h += '<div class="score"><span id="sc">'+ok+' / '+Q.length+' réussies</span><div class="bar"><i id="scb" style="width:'+Math.round(ok/Q.length*100)+'%"></i></div><button class="reset" data-act="reset">Tout remettre à zéro</button></div>';
+  h += '<div class="filters" aria-label="Thème">'+['all'].concat(S.filter(function(s){return Q.some(function(q){return q.s===s.id;});}).map(function(s){return s.id;})).concat(["cas"]).map(function(id){
+    return '<button data-fs="'+id+'" aria-pressed="'+(fS===id)+'">'+(id==="all"?"Tous les thèmes":SL[id])+'</button>'; }).join("")+'</div>';
+  h += '<div class="filters" aria-label="Type">'+[["all","Tous types"],["qcm","QCM"],["fill","Commandes"],["cas","Cas pratiques"]].map(function(p){
+    return '<button data-ft="'+p[0]+'" aria-pressed="'+(fT===p[0])+'">'+p[1]+'</button>'; }).join("")+
+    '<button data-todo="1" aria-pressed="'+todo+'">À revoir / non faites</button></div>';
+  h += '<div class="qs">'+(list.length ? list.join("") : '<p class="intro">Aucune question dans ce filtre.</p>')+'</div>';
+  return h;
+}
+function render(){
+  renderTabs();
+  if (current==="quiz") view.innerHTML = renderQuiz();
+  else if (current==="flash") view.innerHTML = renderFlash();
+  else view.innerHTML = renderSection(S.filter(function(s){return s.id===current;})[0]);
+}
+function setRes(i,v){ res[i]=v; save(); }
+
+tabs.addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  current = b.dataset.id; render(); window.scrollTo(0,0);
+});
+view.addEventListener("click", function(e){
+  var fe = e.target.closest("[data-act^='fc'],[data-fc]");
+  if (fe) {
+    if (fe.dataset.fc) { fcF = fe.dataset.fc; fcBuild(); render(); return; }
+    var fa = fe.dataset.act;
+    if (fa==="fcflip") fcToggle();
+    else if (fa==="fcnext") fcGo(1);
+    else if (fa==="fcprev") fcGo(-1);
+    else if (fa==="fcshuf") { fcDeck.sort(function(){ return Math.random()-.5; }); fcI = 0; fcFlip = false; render(); }
+    return;
+  }
+  var b = e.target.closest("button"); if(!b) return;
+  if (b.dataset.fs) { fS = b.dataset.fs; render(); return; }
+  if (b.dataset.ft) { fT = b.dataset.ft; render(); return; }
+  if (b.dataset.todo) { todo = !todo; render(); return; }
+  var act = b.dataset.act; if (!act) return;
+  if (act==="reset") { res = {}; ui = {}; save(); render(); return; }
+  var i = +b.dataset.q, q = Q[i]; ui[i] = ui[i] || {};
+  if (act==="pick") { ui[i].sel = +b.dataset.o; setRes(i, ui[i].sel===q.a ? 1 : 0); }
+  else if (act==="check") {
+    var inp = document.getElementById("f"+i); ui[i].val = inp ? inp.value : (ui[i].val||"");
+    ui[i].checked = true; ui[i].ok = testFill(q, ui[i].val); setRes(i, ui[i].ok ? 1 : 0);
+  }
+  else if (act==="show") { ui[i].show = true; if (res[i]===undefined && q.t==="fill") setRes(i,0); }
+  else if (act==="know") { setRes(i,1); }
+  else if (act==="miss") { setRes(i,0); }
+  else if (act==="retry") { ui[i] = {}; delete res[i]; save(); }
+  render();
+});
+view.addEventListener("input", function(e){
+  var t = e.target; if (t.dataset && t.dataset.q !== undefined && t.tagName==="INPUT") { var i=+t.dataset.q; ui[i]=ui[i]||{}; ui[i].val=t.value; }
+});
+view.addEventListener("keydown", function(e){
+  if (e.key==="Enter" && e.target.tagName==="INPUT" && e.target.dataset.q!==undefined) {
+    var b = view.querySelector('button[data-act="check"][data-q="'+e.target.dataset.q+'"]'); if (b) b.click();
+  }
+});
+render();
+</script>
+
+</body></html>

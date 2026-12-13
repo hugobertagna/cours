@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions cloud</title>
+<meta name="claude:search" content="Page d'accueil de révisions qui réunit deux cours : Cloud et virtualisation (Proxmox, datacenter) et sécurité AWS (VPC, IAM, KMS, Terraform). On choisit un cours pour lire les fiches ou lancer directement son QCM corrigé. Sorte de portail de révision d'examen avec quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eaf6ef);--mut:light-dark(#4b5160,#a6c2b4);--em:#00a862;--mist:light-dark(#eafaf2,#0d2419);--line:light-dark(#0b0b10,#2c4a3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(24px,3.4vw,32px)}
+header{padding:clamp(28px,5vw,56px) max(5vw,16px) 24px;max-width:1240px;margin:0 auto}
+header p{color:var(--mut);max-width:60ch;margin:12px 0 0}
+.band{background:var(--em);padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+article{background:var(--bg);color:var(--ink);border:3px solid var(--line);border-radius:8px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px}
+article p{margin:0;color:var(--mut)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px}
+.stats b{display:block;font:700 30px/1 "Space Grotesk",sans-serif}
+.stats span{font-size:13px;color:var(--mut)}
+ul{margin:0;padding-left:20px}li{margin:2px 0}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.act a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.act a.go{background:var(--ink);color:var(--bg)}
+.act a:hover{background:var(--mist)}.act a.go:hover{background:var(--em);border-color:var(--em);color:#06120b}
+a:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+footer{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px);font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+ <h1>Choisis ton cours, puis fais le QCM</h1>
+ <p>Deux fiches de révision complètes, chacune avec son quiz corrigé tout de suite. Tes scores restent enregistrés dans ce navigateur.</p>
+</header>
+<section class="band">
+ <div class="grid" id="courses"></div>
+</section>
+<footer>Sur chaque page de cours, le bouton « Tous les cours » ramène ici.</footer>
+<script>
+{
+const C=[
+ {t:'Cloud & virtualisation',d:'Cours 1 et 2, TP Proxmox 2 à 11 : virtualisation, datacenter, stockage, sauvegardes, réseau, pare-feu, cluster et HA.',
+  n:[['13','thèmes'],['187','questions'],['3','types de questions']],
+  l:['Fiches par thème et réponses aux questions de TP','Flashcards','Quiz filtrable : QCM, commandes à taper, cas pratiques'],
+  read:'cloud-virtualisation.html',quiz:'cloud-virtualisation.html#quiz'},
+ {t:'AWS Cloud Sécu',d:'Cloud Foundations, IaC, AWS Academy modules 3 et 5, labs VPC, IAM 3.1, KMS 5.1 et TP Terraform.',
+  n:[['7','chapitres'],['99','questions'],['20','par examen blanc']],
+  l:['Schéma du VPC du lab et fiches par chapitre','Attaque par clés fuitées et défenses','QCM chronologique avec score par chapitre'],
+  read:'aws-cloud-secu.html',quiz:'aws-cloud-secu.html#qcm'}
+];
+document.getElementById('courses').innerHTML=C.map(c=>'<article><h2>'+c.t+'</h2><p>'+c.d+'</p><div class="stats">'+
+ c.n.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div><ul>'+c.l.map(x=>'<li>'+x+'</li>').join('')+
+ '</ul><div class="act"><a class="go" href="'+c.quiz+'">Faire le QCM</a><a href="'+c.read+'">Lire le cours</a></div></article>').join('');
+}
+</script>
+</body>
+</html>
