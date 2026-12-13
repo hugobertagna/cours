@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS Cloud Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE: fiche de révision claire et précise, pour l'examen AWS Academy Cloud Foundations.
+   IDEA: même boîte à compartiments que la fiche AWS Cloud Sécu, en bleu nuit et orange.
+   PICTURE: une région AWS avec ses AZ et une edge location.
+   LAYOUT: bandeau titre + schéma, liens des modules, 10 modules, puis le QCM. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070d1a);--ink:light-dark(#0b0f19,#e8eefc);--mut:light-dark(#4b5263,#a8b3cc);
+--em:light-dark(#ff9900,#ff9900);--emk:light-dark(#b45f00,#ffb347);--pk:light-dark(#e3ecff,#14213d);--pki:light-dark(#10213f,#dbe6ff);
+--line:light-dark(#0b0f19,#2a3a5c);--soft:light-dark(#f3f6fc,#0e1830);--bad:light-dark(#c2183b,#ff7f98);--good:light-dark(#0a7a4b,#3fd49a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}h3{font-size:19px;margin:22px 0 8px;line-height:1.2}
+p{margin:8px 0}a{color:inherit}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+header.band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding:0;border-bottom:3px solid var(--line)}
+.ttl{padding:clamp(28px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.ttl p{color:var(--mut);max-width:34em}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:6px}
+.stats b{display:block;font-size:28px;line-height:1}
+.stats span{font-size:13px;color:var(--mut)}
+.hero{background:#232f3e;padding:clamp(16px,3vw,36px);display:flex;align-items:center}
+.hero svg{width:100%;height:auto;display:block}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;background:var(--ink);color:var(--bg);text-decoration:none;border:0;border-radius:4px;cursor:pointer;font:700 16px "Schibsted Grotesk",sans-serif}
+.go.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.go:focus-visible,.opt:focus-visible,.chip:focus-visible,select:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:4px;min-height:40px;display:flex;align-items:center}
+nav.scroll a:hover{background:var(--soft)}
+nav.scroll a.q{background:var(--pk);color:var(--pki)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section.mod{border-bottom:1px solid var(--line)}
+.mh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:10px}
+.tag{font-size:13px;font-weight:700;color:var(--emk)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px}
+.key{background:var(--pk);color:var(--pki);padding:14px 18px;border-radius:4px;margin:16px 0}
+.key b:first-child{display:block;margin-bottom:4px}
+.key ul{margin:4px 0 0;padding-left:20px}
+ul,ol{padding-left:20px;margin:6px 0}li{margin:3px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800;border-bottom:2px solid var(--line)}
+.scroll{overflow-x:auto}
+#qcm{background:var(--pk);color:var(--pki)}
+#qcm .tag{color:var(--pki)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.chip{min-height:40px;padding:0 14px;border:2px solid var(--pki);background:transparent;color:var(--pki);border-radius:20px;font:700 14px "Schibsted Grotesk",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pki);color:var(--pk)}
+select{min-height:44px;font:16px "Schibsted Grotesk",sans-serif;padding:0 10px;border:2px solid var(--pki);background:var(--bg);color:var(--ink);border-radius:4px}
+.card{background:var(--bg);color:var(--ink);border:3px solid var(--line);border-radius:6px;padding:clamp(18px,3vw,32px);margin-top:16px;max-width:860px}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--em);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut);margin-bottom:8px;flex-wrap:wrap}
+.qt{font-size:20px;font-weight:700;line-height:1.3;margin:4px 0 16px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:48px;padding:10px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;font:16px/1.35 "Schibsted Grotesk",sans-serif;cursor:pointer;display:flex;gap:12px;align-items:flex-start}
+.opt:hover:not(:disabled){background:var(--soft)}
+.opt .l{font-weight:800;flex:none;width:1.2em}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--bg))}
+.opt.ko{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt:disabled{cursor:default}
+.exp{margin-top:14px;padding:12px 14px;border-left:4px solid var(--em);background:var(--soft);border-radius:0 4px 4px 0}
+.exp.bad{border-color:var(--bad)}
+.nx{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.score{font-size:clamp(44px,8vw,72px);font-weight:800;line-height:1}
+.rows{display:grid;gap:6px;margin:14px 0}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.row .t{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.row .t i{display:block;height:100%;background:var(--em)}
+.row span:last-child{text-align:right;white-space:nowrap}
+.rv{border-top:1px solid var(--line);padding:12px 0}
+.rv p{margin:4px 0}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mut)}
+@media(max-width:760px){header.band{grid-template-columns:minmax(0,1fr)}.hero{order:2}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,1fr) 4em}.row .t{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:50;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#0b0b10;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)">← Tous les cours</a>
+<header class="band">
+ <div class="ttl">
+  <span class="tag">AWS Academy · Cloud Foundations</span>
+  <h1>AWS Cloud Foundations : toute la révision</h1>
+  <p>Les 10 modules du cours, du concept de cloud à l'Auto Scaling : les notions qui tombent, les chiffres à connaître, puis un QCM dans l'esprit des knowledge checks AWS.</p>
+  <div class="stats"><div><b>10</b><span>modules</span></div><div><b id="nq">0</b><span>questions de QCM</span></div><div><b id="best">–</b><span>meilleur score</span></div></div>
+  <div><a class="go" href="#qcm">Lancer le QCM</a></div>
+ </div>
+ <div class="hero" aria-label="Schéma de l'infrastructure globale AWS">
+  <svg viewBox="0 0 640 380" role="img" aria-labelledby="svgt"><title id="svgt">Une région AWS contenant trois zones de disponibilité, reliée à une edge location</title>
+   <g font-family="Schibsted Grotesk,sans-serif">
+   <rect x="20" y="20" width="430" height="340" rx="10" fill="none" stroke="#ff9900" stroke-width="3"/>
+   <text x="40" y="52" fill="#ff9900" font-weight="800" font-size="18">Région : eu-west-3 Paris</text>
+   <text x="40" y="72" fill="#c9d3e6" font-size="12">zone géographique · au moins 2 AZ, souvent 3</text>
+   <g font-size="13" fill="#fff">
+    <rect x="40" y="92" width="120" height="250" rx="8" fill="#2e3d55" stroke="#8aa0c8"/>
+    <text x="100" y="116" text-anchor="middle" font-weight="800">AZ a</text>
+    <rect x="58" y="134" width="84" height="40" rx="4" fill="#3b4d6b"/><text x="100" y="159" text-anchor="middle" font-size="11">datacenter</text>
+    <rect x="58" y="186" width="84" height="40" rx="4" fill="#3b4d6b"/><text x="100" y="211" text-anchor="middle" font-size="11">datacenter</text>
+    <rect x="58" y="270" width="84" height="40" rx="4" fill="#ff9900"/><text x="100" y="295" text-anchor="middle" font-size="12" fill="#0b0f19" font-weight="800">EC2</text>
+    <rect x="175" y="92" width="120" height="250" rx="8" fill="#2e3d55" stroke="#8aa0c8"/>
+    <text x="235" y="116" text-anchor="middle" font-weight="800">AZ b</text>
+    <rect x="193" y="134" width="84" height="40" rx="4" fill="#3b4d6b"/><text x="235" y="159" text-anchor="middle" font-size="11">datacenter</text>
+    <rect x="193" y="270" width="84" height="40" rx="4" fill="#ff9900"/><text x="235" y="295" text-anchor="middle" font-size="12" fill="#0b0f19" font-weight="800">EC2</text>
+    <rect x="310" y="92" width="120" height="250" rx="8" fill="#2e3d55" stroke="#8aa0c8"/>
+    <text x="370" y="116" text-anchor="middle" font-weight="800">AZ c</text>
+    <rect x="328" y="134" width="84" height="40" rx="4" fill="#3b4d6b"/><text x="370" y="159" text-anchor="middle" font-size="11">datacenter</text>
+    <rect x="328" y="270" width="84" height="40" rx="4" fill="#3b4d6b"/><text x="370" y="295" text-anchor="middle" font-size="11">RDS standby</text>
+   </g>
+   <line x1="160" y1="240" x2="175" y2="240" stroke="#ff9900" stroke-width="3"/><line x1="295" y1="240" x2="310" y2="240" stroke="#ff9900" stroke-width="3"/>
+   <text x="235" y="250" text-anchor="middle" fill="#c9d3e6" font-size="11">liens privés, faible latence</text>
+   <circle cx="550" cy="120" r="56" fill="none" stroke="#c9d3e6" stroke-width="2" stroke-dasharray="5 4"/>
+   <text x="550" y="114" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">Edge location</text>
+   <text x="550" y="132" text-anchor="middle" fill="#c9d3e6" font-size="11">CloudFront · Route 53</text>
+   <line x1="450" y1="150" x2="496" y2="132" stroke="#c9d3e6" stroke-width="2"/>
+   <rect x="490" y="230" width="120" height="70" rx="8" fill="#ff9900"/>
+   <text x="550" y="260" text-anchor="middle" fill="#0b0f19" font-weight="800" font-size="14">Utilisateurs</text>
+   <text x="550" y="280" text-anchor="middle" fill="#0b0f19" font-size="11">contenu en cache</text>
+   <line x1="550" y1="176" x2="550" y2="230" stroke="#c9d3e6" stroke-width="2"/>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Modules">
+ <a href="#m1">1. Concepts</a><a href="#m2">2. Économie</a><a href="#m3">3. Infra globale</a><a href="#m4">4. Sécurité</a><a href="#m5">5. Réseau</a><a href="#m6">6. Calcul</a><a href="#m7">7. Stockage</a><a href="#m8">8. Bases</a><a href="#m9">9. Architecture</a><a href="#m10">10. Scaling</a><a class="q" href="#qcm">QCM</a>
+</nav>
+
+<main>
+<section class="mod band" id="m1"><div class="wrap">
+ <div class="mh"><h2>1. Concepts du cloud</h2><span class="tag">Module 1 · Cloud Concepts Overview</span></div>
+ <div class="grid">
+  <div>
+   <h3>Définition</h3>
+   <p>Le cloud computing, c'est la <b>fourniture à la demande</b> de ressources informatiques <b>via Internet</b>, avec un <b>paiement à l'usage</b>. On traite l'infrastructure comme du logiciel : on la crée, la modifie et la supprime en quelques minutes.</p>
+   <h3>Modèles de service</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Modèle</th><th>Ce que tu gères</th><th>Exemple AWS</th></tr></thead><tbody>
+    <tr><td><b>IaaS</b></td><td>OS, applis, données ; AWS fournit le matériel virtualisé</td><td>Amazon EC2</td></tr>
+    <tr><td><b>PaaS</b></td><td>Ton code et tes données ; la plateforme est gérée</td><td>Elastic Beanstalk</td></tr>
+    <tr><td><b>SaaS</b></td><td>Rien, tu utilises l'appli finie</td><td>Amazon WorkMail, Gmail</td></tr>
+   </tbody></table></div>
+   <h3>Modèles de déploiement</h3>
+   <ul><li><b>Cloud</b> : tout tourne dans le cloud.</li><li><b>Hybride</b> : on relie ressources cloud et infra existante.</li><li><b>On-premises</b> ou cloud privé : virtualisation dans tes propres datacenters.</li></ul>
+   <h3>Accéder à AWS</h3>
+   <ul><li><b>Console</b> de gestion, interface web.</li><li><b>AWS CLI</b>, en ligne de commande.</li><li><b>SDK</b>, dans le code d'une application.</li></ul>
+  </div>
+  <div>
+   <div class="key"><b>Les 6 avantages du cloud, à savoir par cœur</b><ol><li>Remplacer les <b>dépenses d'investissement</b> par des dépenses variables.</li><li>Profiter d'<b>économies d'échelle</b> massives.</li><li>Arrêter de <b>deviner la capacité</b>.</li><li>Gagner en <b>vitesse et en agilité</b>.</li><li>Arrêter de payer pour faire tourner des <b>datacenters</b>.</li><li>Devenir <b>mondial en quelques minutes</b>.</li></ol></div>
+   <h3>AWS Cloud Adoption Framework</h3>
+   <p>Le CAF guide une organisation dans sa migration. Il compte <b>6 perspectives</b> :</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>Capacités</th><th>Perspectives</th><th>Pour qui</th></tr></thead><tbody>
+    <tr><td>Métier</td><td><b>Business</b>, <b>People</b>, <b>Governance</b></td><td>Direction, RH, finance, gestion des risques</td></tr>
+    <tr><td>Techniques</td><td><b>Platform</b>, <b>Security</b>, <b>Operations</b></td><td>Architectes, RSSI, équipes d'exploitation</td></tr>
+   </tbody></table></div>
+   <p>Une migration demande une stratégie réfléchie et l'adhésion de toute l'organisation, pas seulement de l'IT.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="mod band" id="m2"><div class="wrap">
+ <div class="mh"><h2>2. Économie et facturation</h2><span class="tag">Module 2 · Cloud Economics and Billing</span></div>
+ <div class="grid">
+  <div>
+   <h3>Ce qui coûte</h3>
+   <ul><li>Les 3 grands postes : <b>calcul</b>, <b>stockage</b>, <b>transfert de données sortant</b>.</li>
+   <li>Gratuit en général : le transfert <b>entrant</b>, et le transfert entre services dans la <b>même région</b>.</li>
+   <li>Le transfert sortant est facturé par paliers, et agrégé sur le compte.</li></ul>
+   <h3>Principes de tarification</h3>
+   <ul><li>Payer ce qu'on utilise, sans engagement long.</li><li>Payer moins en <b>réservant</b>.</li><li>Payer moins par unité quand on consomme <b>plus</b>, par paliers de volume.</li><li>Payer encore moins à mesure qu'AWS grandit.</li></ul>
+   <h3>Services sans frais propres</h3>
+   <p>IAM, VPC, Organizations et la facturation consolidée sont gratuits. Elastic Beanstalk, CloudFormation et Auto Scaling aussi, mais on paie les ressources qu'ils créent.</p>
+   <h3>TCO et estimation</h3>
+   <ul><li><b>TCO</b> : coût total de possession, pour comparer on-premise et cloud : serveurs, stockage, réseau, main-d'œuvre IT, locaux, énergie.</li>
+   <li><b>AWS Pricing Calculator</b> : estime une facture mensuelle avant de déployer.</li></ul>
+  </div>
+  <div>
+   <h3>AWS Organizations</h3>
+   <ul><li>Gère plusieurs comptes de façon centralisée, en hiérarchie : racine, <b>unités d'organisation</b>, comptes.</li>
+   <li><b>Facturation consolidée</b> : une seule facture, et les volumes sont cumulés pour atteindre les paliers de remise.</li>
+   <li><b>SCP</b> : fixent le maximum autorisé dans les comptes membres. Une SCP n'accorde jamais de droit à elle seule.</li></ul>
+   <h3>Outils de suivi des coûts</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Outil</th><th>À quoi il sert</th></tr></thead><tbody>
+    <tr><td><b>Billing dashboard</b></td><td>Vue d'ensemble de la facture du mois.</td></tr>
+    <tr><td><b>AWS Budgets</b></td><td>Fixer un budget et recevoir une <b>alerte</b> quand on approche ou dépasse.</td></tr>
+    <tr><td><b>Cost Explorer</b></td><td>Visualiser et analyser les dépenses passées, et voir une prévision.</td></tr>
+    <tr><td><b>Cost and Usage Report</b></td><td>Le rapport le <b>plus détaillé</b>, ligne par ligne, livré dans S3.</td></tr>
+   </tbody></table></div>
+   <h3>Plans de support</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Plan</th><th>Ce qu'il apporte</th></tr></thead><tbody>
+    <tr><td><b>Basic</b></td><td>Gratuit : documentation, forums, support facturation et compte ; pas de cas techniques.</td></tr>
+    <tr><td><b>Developer</b></td><td>Cas techniques par e-mail aux heures ouvrées, pour tester et expérimenter.</td></tr>
+    <tr><td><b>Business</b></td><td>Support 24/7, toutes les vérifications Trusted Advisor, réponse en moins d'1 h si la production est arrêtée.</td></tr>
+    <tr><td><b>Enterprise</b></td><td>Un <b>TAM</b> (Technical Account Manager) dédié, réponse en moins de 15 min pour un système critique. Il existe aussi un palier Enterprise On-Ramp.</td></tr>
+   </tbody></table></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="mod band" id="m3"><div class="wrap">
+ <div class="mh"><h2>3. Infrastructure globale</h2><span class="tag">Module 3 · AWS Global Infrastructure Overview</span></div>
+ <div class="grid">
+  <div>
+   <div class="scroll"><table class="stack"><thead><tr><th>Élément</th><th>Définition</th></tr></thead><tbody>
+    <tr><td><b>Région</b></td><td>Zone géographique avec plusieurs AZ isolées. Les données n'en sortent pas sans action de ta part.</td></tr>
+    <tr><td><b>Availability Zone</b></td><td>Un ou plusieurs datacenters, avec alimentation, réseau et connectivité redondants, physiquement séparés des autres AZ.</td></tr>
+    <tr><td><b>Datacenter</b></td><td>Le bâtiment où sont les serveurs ; son emplacement n'est pas public.</td></tr>
+    <tr><td><b>Edge location</b></td><td>Point de présence proche des utilisateurs, pour CloudFront et Route 53.</td></tr>
+    <tr><td><b>Regional edge cache</b></td><td>Cache intermédiaire entre l'origine et les edge locations, pour le contenu moins demandé.</td></tr>
+   </tbody></table></div>
+   <h3>Choisir une région</h3>
+   <ol><li><b>Gouvernance des données</b> et exigences légales.</li><li><b>Proximité</b> des clients, donc latence.</li><li><b>Services disponibles</b> dans la région.</li><li><b>Coût</b>, qui varie d'une région à l'autre.</li></ol>
+  </div>
+  <div>
+   <h3>Propriétés de l'infrastructure</h3>
+   <ul><li><b>Élasticité et scalabilité</b> : s'adapter à la demande.</li><li><b>Tolérance aux pannes</b> : continuer malgré la panne d'un composant.</li><li><b>Haute disponibilité</b> : peu ou pas de coupure, sans intervention humaine.</li></ul>
+   <h3>Grandes catégories de services</h3>
+   <p>Calcul, stockage, bases de données, réseau et diffusion de contenu, sécurité et identité, gestion des coûts, gestion et gouvernance.</p>
+   <div class="key"><b>Piège classique</b>Pour la haute disponibilité, on répartit les ressources sur <b>plusieurs AZ</b> d'une même région. Plusieurs régions servent plutôt à la reprise après sinistre et à la latence mondiale.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="mod band" id="m4"><div class="wrap">
+ <div class="mh"><h2>4. Sécurité dans le cloud</h2><span class="tag">Module 4 · AWS Cloud Security</span></div>
+ <div class="grid">
+  <div>
+   <h3>Responsabilité partagée</h3>
+   <ul><li><b>AWS</b> : sécurité <b>du</b> cloud. Bâtiments, matériel, réseau mondial, hyperviseur.</li>
+   <li><b>Client</b> : sécurité <b>dans</b> le cloud. OS invité et correctifs, applis, données, security groups, IAM, chiffrement.</li>
+   <li>La part du client diminue quand on monte : beaucoup avec EC2, moins avec RDS, presque rien à gérer côté OS avec S3 ou Lambda.</li></ul>
+   <h3>IAM</h3>
+   <ul><li><b>User</b> : une personne ou une appli qui s'authentifie. <b>Group</b> : des users qui partagent les mêmes droits. <b>Role</b> : des droits <b>temporaires</b> à endosser. <b>Policy</b> : document <b>JSON</b> de permissions.</li>
+   <li>IAM est un service <b>global</b> et gratuit.</li>
+   <li>Accès console : mot de passe. Accès programmatique : <b>access key ID + secret access key</b>.</li>
+   <li>Un <b>deny explicite</b> l'emporte toujours ; sans allow, c'est refusé par défaut.</li>
+   <li>Politique <b>identity-based</b> sur une identité, <b>resource-based</b> sur une ressource, comme une bucket policy.</li></ul>
+  </div>
+  <div>
+   <div class="key"><b>Sécuriser un nouveau compte</b><ol><li>Ne plus utiliser le <b>root user</b> au quotidien et supprimer ses clés d'accès.</li><li>Activer le <b>MFA</b>, d'abord sur le root.</li><li>Créer des users individuels avec le <b>moindre privilège</b>, droits donnés par des groupes.</li><li>Imposer une politique de mots de passe forte.</li><li>Déléguer avec des <b>rôles</b> plutôt que partager des identifiants.</li><li>Activer <b>CloudTrail</b> et des alertes de facturation.</li></ol></div>
+   <h3>Autres services de sécurité</h3>
+   <ul><li><b>Organizations</b> et SCP, <b>KMS</b> pour les clés, <b>Cognito</b> pour les utilisateurs d'une appli.</li>
+   <li><b>AWS Shield</b> contre les DDoS : Standard gratuit, Advanced payant.</li>
+   <li>Données : chiffrement au repos (AES-256 via KMS) et en transit (<b>TLS</b>), bucket policies, Block Public Access, <b>ACM</b> pour les certificats.</li></ul>
+   <h3>Conformité</h3>
+   <ul><li><b>AWS Artifact</b> : télécharger les rapports de conformité d'AWS, comme SOC ou ISO.</li><li><b>AWS Config</b> : évaluer et auditer la configuration des ressources.</li><li>Programmes de conformité : certifications, lois et réglementations couvertes par AWS.</li></ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="mod band" id="m5"><div class="wrap">
+ <div class="mh"><h2>5. Réseau et diffusion de contenu</h2><span class="tag">Module 5 · Networking and Content Delivery</span></div>
+ <div class="grid">
+  <div>
+   <h3>Bases réseau</h3>
+   <ul><li>Notation <b>CIDR</b> : <code>10.0.0.0/16</code> = 65 536 adresses, <code>/24</code> = 256, <code>/28</code> = 16 ; <code>/16</code> et <code>/28</code> sont les tailles max et min d'un VPC.</li>
+   <li>AWS réserve <b>5 adresses</b> dans chaque subnet.</li></ul>
+   <h3>Amazon VPC</h3>
+   <ul><li>Section du cloud <b>logiquement isolée</b>. Un VPC appartient à <b>une région</b> ; un <b>subnet</b> à <b>une AZ</b>.</li>
+   <li>Chaque subnet est associé à une <b>table de routage</b>, qui contient une route <b>locale</b> impossible à supprimer.</li></ul>
+   <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Rôle</th></tr></thead><tbody>
+    <tr><td><b>Internet gateway</b></td><td>Relie le VPC à Internet.</td></tr>
+    <tr><td><b>NAT gateway</b></td><td>Laisse un subnet privé sortir sur Internet sans être joignable.</td></tr>
+    <tr><td><b>VPC endpoint</b></td><td>Accès privé à des services AWS comme S3, sans passer par Internet.</td></tr>
+    <tr><td><b>VPC peering</b></td><td>Relie deux VPC ; <b>non transitif</b>.</td></tr>
+    <tr><td><b>Transit Gateway</b></td><td>Hub central qui relie de nombreux VPC et réseaux.</td></tr>
+    <tr><td><b>Site-to-Site VPN</b></td><td>Tunnel chiffré vers ton réseau, à travers Internet.</td></tr>
+    <tr><td><b>Direct Connect</b></td><td>Liaison <b>privée dédiée</b> entre ton datacenter et AWS.</td></tr>
+   </tbody></table></div>
+  </div>
+  <div>
+   <h3>Sécurité du VPC</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th></th><th>Security group</th><th>Network ACL</th></tr></thead><tbody>
+    <tr><td>Niveau</td><td>Instance</td><td>Subnet</td></tr>
+    <tr><td>Règles</td><td>Allow seulement</td><td>Allow et deny</td></tr>
+    <tr><td>État</td><td>Stateful</td><td>Stateless</td></tr>
+    <tr><td>Par défaut</td><td>Entrant refusé, sortant autorisé</td><td>NACL par défaut : tout autorisé</td></tr>
+   </tbody></table></div>
+   <h3>Amazon Route 53</h3>
+   <ul><li>Service <b>DNS</b> hautement disponible : enregistrement de domaines, résolution, <b>health checks</b>.</li>
+   <li>Politiques de routage : simple, pondéré, latence, géolocalisation, géoproximité, <b>basculement</b>, multivaleur.</li></ul>
+   <h3>Amazon CloudFront</h3>
+   <ul><li><b>CDN</b> : met en cache le contenu dans les edge locations pour réduire la latence.</li>
+   <li>Origines possibles : S3, EC2, load balancer, serveur externe. Durée de cache réglée par le <b>TTL</b>.</li>
+   <li>Facturé au transfert sortant et aux requêtes.</li></ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="mod band" id="m6"><div class="wrap">
+ <div class="mh"><h2>6. Calcul</h2><span class="tag">Module 6 · Compute</span></div>
+ <div class="grid">
+  <div>
+   <h3>Amazon EC2 : lancer une instance</h3>
+   <ol><li><b>AMI</b> : le modèle de départ, OS et logiciels.</li><li><b>Type d'instance</b> : CPU, mémoire, stockage, réseau.</li><li><b>Réseau</b> : VPC et subnet.</li><li><b>Rôle IAM</b> : pour que les applis appellent d'autres services.</li><li><b>User data</b> : script exécuté au premier démarrage.</li><li><b>Stockage</b> : volumes EBS ou instance store.</li><li><b>Tags</b>.</li><li><b>Security group</b>.</li><li><b>Paire de clés</b> pour se connecter.</li></ol>
+   <h3>Familles de types d'instance</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Famille</th><th>Usage</th><th>Exemples</th></tr></thead><tbody>
+    <tr><td>Usage général</td><td>Équilibré</td><td>t3, m5</td></tr>
+    <tr><td>Optimisée calcul</td><td>Gros besoins CPU</td><td>c5</td></tr>
+    <tr><td>Optimisée mémoire</td><td>Bases en mémoire</td><td>r5, x1</td></tr>
+    <tr><td>Calcul accéléré</td><td>GPU, machine learning</td><td>p3, g4</td></tr>
+    <tr><td>Optimisée stockage</td><td>Fortes E/S locales</td><td>i3, d2</td></tr>
+   </tbody></table></div>
+   <p>Lecture d'un nom : <code>t3.large</code> = famille t, génération 3, taille large.</p>
+   <h3>Cycle de vie</h3>
+   <p>pending → running → stopping → stopped → terminated. Seule une instance <b>adossée à EBS</b> peut être arrêtée puis relancée ; l'<b>instance store</b> est effacé à l'arrêt. Une IP publique change à chaque redémarrage, une <b>Elastic IP</b> reste.</p>
+  </div>
+  <div>
+   <h3>Options d'achat</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Quand l'utiliser</th></tr></thead><tbody>
+    <tr><td><b>On-Demand</b></td><td>Charges imprévisibles, tests ; facturé à la seconde sous Linux.</td></tr>
+    <tr><td><b>Reserved Instances</b></td><td>Charge stable, engagement 1 ou 3 ans, jusqu'à ~72 % de remise.</td></tr>
+    <tr><td><b>Savings Plans</b></td><td>Engagement sur un montant horaire, plus souple que les RI.</td></tr>
+    <tr><td><b>Spot</b></td><td>Jusqu'à ~90 % moins cher, mais interrompu avec un <b>préavis de 2 minutes</b>.</td></tr>
+    <tr><td><b>Dedicated Hosts</b></td><td>Serveur physique dédié, pour des <b>licences</b> liées au matériel.</td></tr>
+    <tr><td><b>Dedicated Instances</b></td><td>Matériel non partagé avec d'autres clients.</td></tr>
+   </tbody></table></div>
+   <p>Les 4 piliers d'optimisation des coûts : <b>bonne taille</b>, <b>élasticité</b>, <b>bon modèle de prix</b>, <b>bon stockage</b>.</p>
+   <h3>Conteneurs</h3>
+   <ul><li><b>Docker</b> empaquette une appli et ses dépendances dans un conteneur.</li><li><b>ECS</b> orchestre des conteneurs Docker ; <b>EKS</b> fait tourner Kubernetes ; <b>ECR</b> stocke les images ; <b>Fargate</b> exécute les conteneurs sans gérer de serveurs.</li></ul>
+   <h3>Serverless et PaaS</h3>
+   <ul><li><b>AWS Lambda</b> : code lancé par un <b>événement</b> (S3, DynamoDB, SNS, API Gateway…), facturé aux requêtes et à la durée. Maximum <b>15 minutes</b> et <b>10 240 Mo</b> de mémoire.</li>
+   <li><b>Elastic Beanstalk</b> : tu donnes le code, il gère capacité, load balancing, scaling et monitoring. Pas de frais en plus des ressources.</li>
+   <li>Aussi : <b>Lightsail</b> pour des VPS simples, <b>Outposts</b> pour AWS dans ton datacenter, <b>Batch</b> pour des traitements par lots.</li></ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="mod band" id="m7"><div class="wrap">
+ <div class="mh"><h2>7. Stockage</h2><span class="tag">Module 7 · Storage</span></div>
+ <div class="grid">
+  <div>
+   <h3>Amazon EBS : stockage bloc</h3>
+   <ul><li>Volume <b>persistant</b> attaché à une instance EC2, dans la <b>même AZ</b>, répliqué dans cette AZ.</li>
+   <li><b>Snapshots</b> incrémentaux stockés dans S3, utilisables pour recréer ou copier un volume.</li>
+   <li>Types SSD : <b>gp2/gp3</b> usage général, <b>io1/io2</b> IOPS provisionnées. Types HDD : <b>st1</b> débit, <b>sc1</b> froid.</li>
+   <li>Chiffrement possible, et volumes élastiques qu'on agrandit à chaud. Facturé au Go provisionné par mois.</li></ul>
+   <h3>Amazon EFS : fichiers partagés</h3>
+   <ul><li>Système de fichiers <b>NFS</b> pour Linux, monté par <b>plusieurs instances</b> à la fois, dans plusieurs AZ.</li>
+   <li>Grandit et rétrécit tout seul ; on paie ce qu'on stocke.</li></ul>
+   <h3>Amazon S3 Glacier : archivage</h3>
+   <ul><li>Très peu cher, pour des données rarement lues. Termes : <b>archive</b>, <b>vault</b>, <b>vault access policy</b>.</li>
+   <li>Récupération : expédiée en quelques minutes, standard en quelques heures, bulk en 5 à 12 h.</li>
+   <li>Chiffré par défaut ; on y arrive souvent par une <b>règle de cycle de vie</b> S3.</li></ul>
+  </div>
+  <div>
+   <h3>Amazon S3 : stockage objet</h3>
+   <ul><li>Objets rangés dans des <b>buckets</b> au nom <b>unique au monde</b>, créés dans une région.</li>
+   <li>Objet jusqu'à <b>5 To</b> ; durabilité de <b>11 neuf</b>, 99,999999999 %.</li>
+   <li>Privé par défaut ; accès par URL, API, console. Versioning, réplication entre régions, hébergement de site statique.</li></ul>
+   <div class="scroll"><table class="stack"><thead><tr><th>Classe</th><th>Pour quoi</th></tr></thead><tbody>
+    <tr><td><b>Standard</b></td><td>Données lues souvent.</td></tr>
+    <tr><td><b>Intelligent-Tiering</b></td><td>Accès inconnu ou variable : S3 déplace tout seul.</td></tr>
+    <tr><td><b>Standard-IA</b></td><td>Lu rarement mais vite quand il faut.</td></tr>
+    <tr><td><b>One Zone-IA</b></td><td>Comme Standard-IA, mais une seule AZ : moins cher, moins résilient.</td></tr>
+    <tr><td><b>Glacier</b> et <b>Deep Archive</b></td><td>Archives ; Deep Archive est le moins cher, lecture en heures.</td></tr>
+   </tbody></table></div>
+   <h3>Ce qui est facturé dans S3</h3>
+   <p>Go stockés, requêtes PUT, COPY, POST, LIST et GET, transfert sortant. Gratuit : transfert entrant, et vers EC2 ou CloudFront dans la même région.</p>
+   <div class="key"><b>Choisir en une phrase</b>Un disque pour une instance : <b>EBS</b>. Un dossier partagé entre instances : <b>EFS</b>. Des fichiers accessibles par URL : <b>S3</b>. Des archives : <b>Glacier</b>.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="mod band" id="m8"><div class="wrap">
+ <div class="mh"><h2>8. Bases de données</h2><span class="tag">Module 8 · Databases</span></div>
+ <div class="grid">
+  <div>
+   <h3>Managé ou non</h3>
+   <p>Sur EC2, tu gères tout : OS, installation, correctifs, sauvegardes. Avec un service <b>managé</b>, AWS s'en charge ; toi tu gères l'optimisation de tes requêtes et tes données.</p>
+   <h3>Amazon RDS</h3>
+   <ul><li>Base <b>relationnelle</b> managée : MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, Aurora.</li>
+   <li><b>Multi-AZ</b> : une standby <b>synchrone</b> dans une autre AZ, bascule automatique.</li>
+   <li><b>Read replicas</b> : copies <b>asynchrones</b> pour répartir les lectures, possibles dans une autre région.</li>
+   <li>Sauvegardes automatiques, instance dans un subnet privé du VPC.</li>
+   <li>Facturé à l'heure selon l'instance, le stockage, les requêtes, le type de déploiement et le transfert.</li></ul>
+   <h3>Amazon Aurora</h3>
+   <ul><li>Relationnel compatible <b>MySQL et PostgreSQL</b>, jusqu'à 5 fois plus rapide que MySQL standard.</li>
+   <li><b>6 copies</b> des données sur <b>3 AZ</b>, stockage qui grandit automatiquement.</li></ul>
+  </div>
+  <div>
+   <h3>Amazon DynamoDB</h3>
+   <ul><li>Base <b>NoSQL</b> clé-valeur et document, entièrement managée, sans serveur.</li>
+   <li>Latence de quelques millisecondes à toute échelle.</li>
+   <li>Vocabulaire : <b>tables</b>, <b>items</b>, <b>attributs</b> ; clé de <b>partition</b>, et clé de <b>tri</b> en option.</li>
+   <li>Tables globales répliquées entre régions.</li></ul>
+   <h3>Amazon Redshift</h3>
+   <ul><li><b>Entrepôt de données</b> pour l'analyse, en SQL, jusqu'au pétaoctet.</li>
+   <li>Stockage en colonnes, un nœud leader et des nœuds de calcul.</li></ul>
+   <div class="scroll"><table class="stack"><thead><tr><th>Besoin</th><th>Service</th></tr></thead><tbody>
+    <tr><td>Appli classique avec SQL et transactions</td><td>RDS ou Aurora</td></tr>
+    <tr><td>Très gros trafic clé-valeur, schéma souple</td><td>DynamoDB</td></tr>
+    <tr><td>Analyse et rapports sur de gros volumes</td><td>Redshift</td></tr>
+   </tbody></table></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="mod band" id="m9"><div class="wrap">
+ <div class="mh"><h2>9. Architecture cloud</h2><span class="tag">Module 9 · Cloud Architecture</span></div>
+ <div class="grid">
+  <div>
+   <h3>AWS Well-Architected Framework : 6 piliers</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Pilier</th><th>Idée centrale</th></tr></thead><tbody>
+    <tr><td><b>Operational excellence</b></td><td>Faire tourner et surveiller pour livrer de la valeur ; l'infra en code, de petits changements réversibles.</td></tr>
+    <tr><td><b>Security</b></td><td>Protéger et surveiller : traçabilité, sécurité à toutes les couches, moindre privilège.</td></tr>
+    <tr><td><b>Reliability</b></td><td>Se rétablir après une panne, monter en charge, tester la reprise.</td></tr>
+    <tr><td><b>Performance efficiency</b></td><td>Utiliser les ressources avec efficacité, rester à jour, passer au serverless.</td></tr>
+    <tr><td><b>Cost optimization</b></td><td>Éviter les dépenses inutiles, mesurer, payer à l'usage.</td></tr>
+    <tr><td><b>Sustainability</b></td><td>Réduire l'impact environnemental de la charge.</td></tr>
+   </tbody></table></div>
+  </div>
+  <div>
+   <h3>Fiabilité et disponibilité</h3>
+   <ul><li><b>Fiabilité</b> : mesurée par le <b>MTBF</b>, temps moyen entre pannes = MTTF + MTTR.</li>
+   <li><b>Disponibilité</b> = temps de fonctionnement normal / temps total.</li>
+   <li>99,9 % ≈ 8,8 h d'arrêt par an ; 99,99 % ≈ 53 min ; 99,999 % ≈ 5 min.</li>
+   <li>3 facteurs : <b>tolérance aux pannes</b>, <b>scalabilité</b>, <b>capacité de reprise</b>. Plus de disponibilité coûte plus cher.</li></ul>
+   <h3>AWS Trusted Advisor</h3>
+   <p>Outil en ligne qui analyse ton compte et donne des recommandations en <b>5 catégories</b> : optimisation des coûts, performance, sécurité, tolérance aux pannes, limites de service. Statut vert, orange ou rouge. Toutes les vérifications demandent un support Business ou Enterprise.</p>
+   <div class="key"><b>Principes de conception à retenir</b>Ne plus deviner la capacité, tester à l'échelle de la production, automatiser, faire évoluer l'architecture, décider à partir des données, s'entraîner aux pannes.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="mod band" id="m10"><div class="wrap">
+ <div class="mh"><h2>10. Auto Scaling et monitoring</h2><span class="tag">Module 10 · Auto Scaling and Monitoring</span></div>
+ <div class="grid">
+  <div>
+   <h3>Elastic Load Balancing</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Couche</th><th>Quand le choisir</th></tr></thead><tbody>
+    <tr><td><b>Application LB</b></td><td>7, HTTP/HTTPS</td><td>Routage selon le chemin ou l'hôte, microservices, conteneurs.</td></tr>
+    <tr><td><b>Network LB</b></td><td>4, TCP/UDP/TLS</td><td>Des millions de requêtes par seconde, latence ultra-faible, IP fixe.</td></tr>
+    <tr><td><b>Classic LB</b></td><td>4 et 7</td><td>Ancienne génération, applis historiques sur EC2-Classic.</td></tr>
+   </tbody></table></div>
+   <ul><li>Répartit le trafic sur des cibles (instances, conteneurs, IP, Lambda) dans <b>plusieurs AZ</b>.</li>
+   <li>Les <b>health checks</b> retirent les cibles en mauvais état. Journaux d'accès, métriques CloudWatch, CloudTrail pour l'audit.</li></ul>
+   <h3>Amazon CloudWatch</h3>
+   <ul><li>Collecte <b>métriques</b> standard et personnalisées, <b>logs</b>, tableaux de bord.</li>
+   <li><b>Alarmes</b> : états OK, ALARM, INSUFFICIENT_DATA. Actions : notification <b>SNS</b>, action Auto Scaling ou EC2.</li>
+   <li><b>Événements</b> : des règles qui réagissent aux changements de l'environnement.</li>
+   <li>EC2 : monitoring de base toutes les <b>5 minutes</b>, détaillé toutes les <b>minutes</b>.</li></ul>
+  </div>
+  <div>
+   <h3>Amazon EC2 Auto Scaling</h3>
+   <ul><li>Un <b>Auto Scaling group</b> a une capacité <b>minimale</b>, <b>souhaitée</b> et <b>maximale</b>.</li>
+   <li>Il lance les instances d'après un <b>launch template</b>, ou une launch configuration plus ancienne.</li>
+   <li>Il remplace automatiquement une instance en mauvais état.</li></ul>
+   <div class="scroll"><table class="stack"><thead><tr><th>Mise à l'échelle</th><th>Principe</th></tr></thead><tbody>
+    <tr><td>Manuelle</td><td>On change la capacité souhaitée.</td></tr>
+    <tr><td>Planifiée</td><td>À une date et une heure connues, par exemple chaque lundi matin.</td></tr>
+    <tr><td>Dynamique</td><td>Selon une métrique : <b>target tracking</b>, par paliers ou simple.</td></tr>
+    <tr><td>Prédictive</td><td>Anticipe la charge à partir de l'historique.</td></tr>
+   </tbody></table></div>
+   <p><b>AWS Auto Scaling</b> est un service à part qui ajuste aussi d'autres ressources : tâches ECS, tables DynamoDB, réplicas Aurora, flottes Spot.</p>
+   <div class="key"><b>Le trio du module</b>ELB répartit, CloudWatch mesure et alerte, Auto Scaling ajoute ou retire des instances. Ensemble, ils donnent une appli élastique et hautement disponible.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="qcm"><div class="wrap">
+ <div class="mh"><h2>QCM d'entraînement</h2><span class="tag">Dans l'esprit des knowledge checks AWS · options mélangées · explication après chaque réponse</span></div>
+ <div class="ctl" id="chips" role="group" aria-label="Modules"></div>
+ <div class="ctl">
+  <label for="cnt">Nombre de questions</label>
+  <select id="cnt"><option value="10">10</option><option value="20" selected>20 (examen)</option><option value="40">40</option><option value="999">Toutes</option></select>
+  <button class="go" id="start" type="button">Commencer</button>
+ </div>
+ <div id="zone"></div>
+</div></section>
+</main>
+<footer>Fiche construite à partir des 10 student guides d'AWS Academy Cloud Foundations. Les questions sont rédigées pour l'entraînement, dans le style des knowledge checks officiels.</footer>
+
+<script>
+{
+const CH={m1:'1. Concepts',m2:'2. Économie',m3:'3. Infra globale',m4:'4. Sécurité',m5:'5. Réseau',m6:'6. Calcul',m7:'7. Stockage',m8:'8. Bases',m9:'9. Architecture',m10:'10. Scaling'};
+// o[0] est la bonne réponse ; les options sont mélangées à l'affichage.
+const Q=[
+{c:'m1',q:'Quelle définition correspond au cloud computing ?',o:['Des ressources IT à la demande, payées à l\'usage','Des serveurs achetés puis hébergés chez soi','Un logiciel installé sur chaque poste client','Un réseau privé loué pour une durée fixe'],e:'Fourniture à la demande via Internet, avec paiement à l\'usage.'},
+{c:'m1',q:'Un client déploie son code sans gérer serveurs ni OS. Quel modèle de service ?',o:['PaaS','IaaS','SaaS','On-premises'],e:'Exemple AWS : Elastic Beanstalk.'},
+{c:'m1',q:'Une entreprise garde son datacenter et y relie des ressources AWS. Quel modèle de déploiement ?',o:['Hybride','Cloud','Privé','Public seul'],e:'Le modèle hybride relie infra existante et cloud.'},
+{c:'m1',q:'Quel avantage du cloud décrit le passage d\'un achat de serveurs à un paiement mensuel ?',o:['Dépenses variables au lieu d\'investir','Profiter d\'économies d\'échelle massives','Devenir mondial en quelques minutes','Gagner en vitesse et en agilité'],e:'Trade capital expense for variable expense.'},
+{c:'m1',q:'Pourquoi le cloud permet-il des prix plus bas grâce à des centaines de milliers de clients ?',o:['Par les économies d\'échelle','Par la fin des datacenters','Par la capacité devinée','Par le paiement à l\'avance'],e:'L\'usage agrégé de tous les clients fait baisser le coût unitaire.'},
+{c:'m1',q:'Quel avantage évite d\'acheter trop ou trop peu de serveurs ?',o:['Arrêter de deviner la capacité','Profiter des économies d\'échelle','Devenir mondial en quelques minutes','Arrêter de payer des datacenters'],e:'On ajuste la capacité à la demande réelle.'},
+{c:'m1',q:'Combien de perspectives compte l\'AWS Cloud Adoption Framework ?',o:['Six','Quatre','Cinq','Huit'],e:'Business, People, Governance, Platform, Security, Operations.'},
+{c:'m1',q:'Quelles perspectives du CAF portent sur les capacités techniques ?',o:['Platform, Security, Operations','Business, People, Governance','Business, Security, Platform','People, Operations, Governance'],e:'Les trois autres portent sur les capacités métier.'},
+{c:'m1',q:'Quelle perspective du CAF concerne la formation et l\'organisation des équipes ?',o:['People','Platform','Operations','Governance'],e:'Elle aide RH et managers à préparer les compétences.'},
+{c:'m1',q:'Lequel n\'est PAS un moyen d\'interagir avec AWS ?',o:['Un accès physique au datacenter','La console de gestion web','L\'interface en ligne de commande','Les kits de développement SDK'],e:'On passe par la console, la CLI ou les SDK, tous via l\'API.'},
+{c:'m1',q:'Amazon EC2 relève de quel modèle de service ?',o:['IaaS','PaaS','SaaS','FaaS'],e:'Tu gères l\'OS et tout ce qui est au-dessus.'},
+{c:'m2',q:'Quels sont les trois principaux postes de coût sur AWS ?',o:['Calcul, stockage, transfert sortant','Calcul, stockage, transfert entrant','Stockage, IAM, transfert entrant','Calcul, VPC, comptes IAM'],e:'Le transfert entrant est en général gratuit.'},
+{c:'m2',q:'Lequel de ces éléments est en général gratuit ?',o:['Le transfert de données entrant','Le transfert vers Internet','Le stockage S3 Standard','Les heures d\'instance EC2'],e:'Comme le transfert entre services d\'une même région.'},
+{c:'m2',q:'Lequel de ces services n\'a pas de coût propre ?',o:['AWS IAM','Amazon EC2','Amazon RDS','Amazon S3'],e:'VPC, Organizations et la facturation consolidée sont aussi gratuits.'},
+{c:'m2',q:'Elastic Beanstalk est gratuit. Que paie-t-on alors ?',o:['Les ressources qu\'il crée','Un forfait mensuel fixe','Chaque déploiement de code','Rien du tout, jamais'],e:'Instances EC2, load balancer, stockage…'},
+{c:'m2',q:'Quel outil estime une facture mensuelle avant de déployer ?',o:['AWS Pricing Calculator','AWS Cost Explorer','AWS Budgets','AWS Artifact'],e:'Cost Explorer analyse ce qui a déjà été dépensé.'},
+{c:'m2',q:'À quoi sert l\'analyse TCO ?',o:['Comparer on-premise et cloud','Chiffrer les données au repos','Mesurer la latence réseau','Suivre les appels d\'API'],e:'Coût total de possession : matériel, locaux, énergie, main-d\'œuvre…'},
+{c:'m2',q:'Quel outil envoie une alerte quand les dépenses approchent d\'un seuil ?',o:['AWS Budgets','AWS Cost Explorer','Cost and Usage Report','AWS Pricing Calculator'],e:'On fixe un budget, et des notifications partent avant le dépassement.'},
+{c:'m2',q:'Quel rapport donne le détail le plus fin des coûts et de l\'usage ?',o:['Cost and Usage Report','Le tableau de bord Billing','AWS Budgets','AWS Trusted Advisor'],e:'Il est livré dans un bucket S3, ligne par ligne.'},
+{c:'m2',q:'Quel avantage apporte la facturation consolidée d\'Organizations ?',o:['Cumuler les volumes pour les remises','Chiffrer toutes les factures','Supprimer les frais de transfert','Accorder des droits aux comptes'],e:'Une seule facture, et des paliers atteints plus vite.'},
+{c:'m2',q:'Que fait une SCP d\'AWS Organizations ?',o:['Elle plafonne les droits des comptes','Elle accorde des droits aux users','Elle chiffre les comptes membres','Elle crée des utilisateurs IAM'],e:'Une SCP n\'accorde jamais rien seule : il faut aussi une politique IAM.'},
+{c:'m2',q:'Quel plan de support donne un Technical Account Manager dédié ?',o:['Enterprise','Business','Developer','Basic'],e:'Avec une réponse en moins de 15 minutes pour un système critique.'},
+{c:'m2',q:'Quel plan de support est le moins cher avec support technique 24/7 ?',o:['Business','Developer','Basic','Enterprise'],e:'Il donne aussi toutes les vérifications Trusted Advisor.'},
+{c:'m2',q:'Que comprend le plan de support Basic ?',o:['Docs, forums et support facturation','Un TAM et un support 24/7','Des cas techniques par e-mail','Toutes les vérifications Trusted Advisor'],e:'Pas de cas techniques ouverts avec Basic.'},
+{c:'m2',q:'Quel principe de prix décrit les remises par paliers de volume ?',o:['Payer moins en utilisant plus','Payer moins en réservant','Payer seulement ce qu\'on utilise','Payer moins quand AWS grandit'],e:'Par exemple sur le stockage S3 ou le transfert sortant.'},
+{c:'m3',q:'Qu\'est-ce qu\'une Availability Zone ?',o:['Un ou plusieurs datacenters isolés','Une zone géographique entière','Un point de présence du CDN','Un cache régional de contenu'],e:'Alimentation, réseau et connectivité redondants, séparés des autres AZ.'},
+{c:'m3',q:'Qu\'est-ce qu\'une région AWS ?',o:['Une zone géographique avec plusieurs AZ','Un datacenter unique, isolé des autres','Un pays où AWS vend tous ses services','Un ensemble d\'edge locations proches'],e:'Les données restent dans la région sauf si tu les déplaces.'},
+{c:'m3',q:'Quel critère pousse le plus souvent à choisir une région précise ?',o:['La loi sur les données et la latence','La couleur du logo de la région','Le nombre de comptes IAM','La taille maximale des objets S3'],e:'Aussi : services disponibles et coût.'},
+{c:'m3',q:'À quoi servent les edge locations ?',o:['Cacher le contenu près des clients','Héberger les bases de données RDS','Stocker les snapshots des volumes','Exécuter les fonctions AWS Lambda'],e:'Elles servent CloudFront et Route 53.'},
+{c:'m3',q:'Comment rendre une appli hautement disponible dans une région ?',o:['La répartir sur plusieurs AZ','La mettre sur une seule grosse instance','La placer dans une edge location','La dupliquer dans un même datacenter'],e:'Si une AZ tombe, les autres continuent.'},
+{c:'m3',q:'Les prix d\'un même service sont-ils identiques dans toutes les régions ?',o:['Non, ils varient selon la région','Oui, identiques partout dans le monde','Oui, sauf pour le stockage S3','Non, seulement les prix d\'IAM'],e:'Le coût est un des critères de choix d\'une région.'},
+{c:'m3',q:'Quelle propriété désigne la capacité à continuer malgré la panne d\'un composant ?',o:['La tolérance aux pannes','L\'élasticité du système','La scalabilité verticale','La latence du réseau'],e:'La haute disponibilité vise en plus une coupure minimale sans intervention.'},
+{c:'m3',q:'Où se situe un regional edge cache ?',o:['Entre l\'origine et les edge locations','Dans chaque instance EC2 du compte','Dans le VPC privé du client','Dans la console de gestion AWS'],e:'Il garde le contenu moins demandé plus longtemps.'},
+{c:'m4',q:'Dans le modèle de responsabilité partagée, qui applique les correctifs de l\'OS d\'une instance EC2 ?',o:['Le client','AWS','Les deux à parts égales','Le fournisseur d\'accès'],e:'AWS gère le matériel et l\'hyperviseur, pas l\'OS invité.'},
+{c:'m4',q:'Qui est responsable de la sécurité physique des datacenters ?',o:['AWS','Le client','Le client et AWS','Un auditeur externe'],e:'C\'est la sécurité DU cloud.'},
+{c:'m4',q:'Qui configure les security groups ?',o:['Le client','AWS','AWS, avec le client','Le support AWS'],e:'C\'est la sécurité DANS le cloud.'},
+{c:'m4',q:'Dans quel format écrit-on une politique IAM ?',o:['JSON','YAML','XML','CSV'],e:'Avec Effect, Action, Resource et parfois Condition.'},
+{c:'m4',q:'Quelle entité IAM donne des droits temporaires qu\'on endosse ?',o:['Un rôle','Un groupe','Un utilisateur','Une politique'],e:'Les identifiants sont fournis par STS.'},
+{c:'m4',q:'Une politique autorise une action, une autre la refuse explicitement. Résultat ?',o:['Refusé','Autorisé','Selon l\'ordre','Demande au root'],e:'Un deny explicite l\'emporte toujours.'},
+{c:'m4',q:'Quelle est la meilleure pratique pour le root user ?',o:['Le protéger par MFA et ne plus l\'utiliser','L\'utiliser pour les tâches quotidiennes','Partager son mot de passe à l\'équipe','Lui créer des clés d\'accès pour la CLI'],e:'On supprime aussi ses clés d\'accès.'},
+{c:'m4',q:'Comment donner les mêmes droits à dix développeurs ?',o:['Les mettre dans un groupe IAM','Leur donner le compte root','Créer dix politiques inline','Partager un seul utilisateur'],e:'La politique est attachée au groupe.'},
+{c:'m4',q:'Quels identifiants pour un accès programmatique ?',o:['Access key ID et secret key','Login et mot de passe console','Une paire de clés SSH dédiée','Un code MFA à six chiffres'],e:'Utilisés par la CLI, les SDK et l\'API.'},
+{c:'m4',q:'Quel service journalise les appels d\'API du compte ?',o:['AWS CloudTrail','Amazon CloudWatch','AWS Config','AWS Artifact'],e:'Activé dès la création d\'un compte, à garder actif.'},
+{c:'m4',q:'Où télécharger les rapports de conformité d\'AWS, comme SOC ou ISO ?',o:['AWS Artifact','AWS Config','AWS Shield','Amazon Inspector'],e:'Artifact donne accès aux rapports et accords.'},
+{c:'m4',q:'Quel service évalue et audite la configuration des ressources ?',o:['AWS Config','AWS Artifact','AWS Shield','Amazon Cognito'],e:'Il garde l\'historique et vérifie des règles de conformité.'},
+{c:'m4',q:'Quel service protège contre les attaques DDoS ?',o:['AWS Shield','AWS KMS','Amazon Cognito','AWS Artifact'],e:'Shield Standard est inclus sans frais.'},
+{c:'m4',q:'IAM est-il un service régional ?',o:['Non, il est global','Oui, une région à la fois','Oui, par zone de disponibilité','Non, il est par VPC'],e:'Users, groupes et rôles valent pour tout le compte.'},
+{c:'m4',q:'Quel service gère les clés de chiffrement des données ?',o:['AWS KMS','AWS IAM','Amazon Macie','AWS Shield'],e:'Intégré à S3, EBS, RDS…'},
+{c:'m5',q:'Combien d\'adresses IP contient un bloc /16 ?',o:['65 536','256','16','4 096'],e:'/24 = 256, /28 = 16.'},
+{c:'m5',q:'Combien d\'adresses AWS réserve-t-il dans chaque subnet ?',o:['5','2','3','10'],e:'Réseau, routeur, DNS, usage futur et broadcast.'},
+{c:'m5',q:'Un VPC s\'étend sur…',o:['une région, toutes ses AZ','une seule zone de disponibilité','toutes les régions du compte','une seule edge location'],e:'Un subnet, lui, appartient à une seule AZ.'},
+{c:'m5',q:'Que contient toujours une table de routage de VPC ?',o:['Une route locale impossible à supprimer','Une route vers l\'Internet Gateway','Une route vers la NAT Gateway','Une route vers un autre VPC'],e:'Elle permet aux subnets du VPC de communiquer.'},
+{c:'m5',q:'Quel composant laisse un subnet privé sortir sur Internet sans être joignable ?',o:['NAT gateway','Internet gateway','VPC peering','Elastic IP'],e:'La NAT gateway est placée dans un subnet public.'},
+{c:'m5',q:'Le VPC A est relié à B, et B à C, par peering. A peut-il joindre C ?',o:['Non, le peering n\'est pas transitif','Oui, le peering est transitif','Oui, si les CIDR se chevauchent','Oui, via la route locale de B'],e:'Il faut un peering A-C, ou un Transit Gateway.'},
+{c:'m5',q:'Quelle liaison est privée et dédiée entre un datacenter et AWS ?',o:['AWS Direct Connect','AWS Site-to-Site VPN','Une Internet gateway','Un VPC endpoint'],e:'Le VPN passe par Internet, chiffré.'},
+{c:'m5',q:'Comment joindre S3 depuis un subnet privé sans passer par Internet ?',o:['Avec un VPC endpoint','Avec une Internet gateway','Avec une Elastic IP','Avec Route 53'],e:'Gateway endpoint pour S3 et DynamoDB.'},
+{c:'m5',q:'Quel pare-feu agit au niveau du subnet et est stateless ?',o:['La network ACL','Le security group','AWS Shield','AWS WAF'],e:'Le security group agit sur l\'instance et est stateful.'},
+{c:'m5',q:'Que permet un security group ?',o:['Des règles allow seulement','Des règles deny seulement','Des allow et des deny','Des règles par numéro'],e:'Tout ce qui n\'est pas autorisé est refusé.'},
+{c:'m5',q:'Que fait par défaut la network ACL par défaut d\'un VPC ?',o:['Elle autorise tout','Elle refuse tout','Elle autorise l\'entrant','Elle autorise le HTTP'],e:'Une NACL personnalisée, elle, refuse tout au départ.'},
+{c:'m5',q:'Quel service est le DNS d\'AWS ?',o:['Amazon Route 53','Amazon CloudFront','AWS Direct Connect','Elastic Load Balancing'],e:'Il enregistre des domaines et fait des health checks.'},
+{c:'m5',q:'Quelle politique Route 53 envoie le trafic vers un site de secours si le principal tombe ?',o:['Basculement','Pondérée','Simple','Géolocalisation'],e:'Elle s\'appuie sur les health checks.'},
+{c:'m5',q:'Quelle politique Route 53 envoie l\'utilisateur vers la région qui répond le plus vite ?',o:['Latence','Simple','Pondérée','Multivaleur'],e:'La géolocalisation, elle, se base sur la position de l\'utilisateur.'},
+{c:'m5',q:'Quel service est le CDN d\'AWS ?',o:['Amazon CloudFront','Amazon Route 53','AWS Direct Connect','Amazon VPC'],e:'Il met le contenu en cache dans les edge locations.'},
+{c:'m5',q:'Que règle le TTL dans CloudFront ?',o:['La durée de cache d\'un objet','La taille maximale d\'un objet','Le nombre d\'edge locations','La région de l\'origine'],e:'Après expiration, l\'edge redemande l\'objet à l\'origine.'},
+{c:'m6',q:'Sur quoi s\'appuie-t-on pour lancer une instance EC2 ?',o:['Une AMI','Un snapshot S3','Un template Lambda','Un bucket Glacier'],e:'L\'AMI contient l\'OS et les logiciels de départ.'},
+{c:'m6',q:'Que fait le user data d\'une instance ?',o:['Il lance un script au démarrage','Il stocke les données de l\'appli','Il chiffre le volume racine','Il fixe l\'adresse IP publique'],e:'Par défaut, au premier démarrage seulement.'},
+{c:'m6',q:'Quelles instances peut-on arrêter puis redémarrer ?',o:['Celles adossées à EBS','Celles à instance store','Les instances Spot seules','Toutes, sans exception'],e:'L\'instance store est effacé quand l\'instance s\'arrête.'},
+{c:'m6',q:'Que désigne le « 3 » dans t3.large ?',o:['La génération','La taille','La famille','La région'],e:'t = famille, large = taille.'},
+{c:'m6',q:'Quelle famille pour une base de données en mémoire ?',o:['Optimisée mémoire','Optimisée calcul','Calcul accéléré','Usage général'],e:'Familles r ou x.'},
+{c:'m6',q:'Quelle option d\'achat pour une charge stable sur trois ans ?',o:['Reserved Instances','On-Demand','Spot Instances','Dedicated Hosts'],e:'Jusqu\'à environ 72 % de remise.'},
+{c:'m6',q:'Quelle option est la moins chère mais peut être interrompue ?',o:['Spot Instances','Reserved Instances','On-Demand','Savings Plans'],e:'Préavis de 2 minutes avant l\'interruption.'},
+{c:'m6',q:'Quel préavis AWS donne-t-il avant d\'interrompre une instance Spot ?',o:['2 minutes','30 secondes','15 minutes','1 heure'],e:'Les applis doivent tolérer l\'interruption.'},
+{c:'m6',q:'Quelle option pour des licences logicielles liées au serveur physique ?',o:['Dedicated Hosts','Spot Instances','On-Demand','Savings Plans'],e:'On voit les sockets et cœurs physiques.'},
+{c:'m6',q:'Quelle option pour un test ponctuel de quelques heures ?',o:['On-Demand','Reserved Instances','Dedicated Hosts','Savings Plans 3 ans'],e:'Aucun engagement, facturé à la seconde sous Linux.'},
+{c:'m6',q:'Quelle est la durée maximale d\'exécution d\'une fonction Lambda ?',o:['15 minutes','5 minutes','1 heure','24 heures'],e:'Mémoire maximale : 10 240 Mo.'},
+{c:'m6',q:'Comment Lambda est-il facturé ?',o:['Aux requêtes et à la durée','À l\'heure d\'instance','Au Go stocké par mois','Par forfait mensuel'],e:'Rien n\'est facturé quand le code ne tourne pas.'},
+{c:'m6',q:'Qu\'est-ce qui déclenche une fonction Lambda ?',o:['Un événement','Une AMI','Un snapshot','Une NACL'],e:'Upload S3, message SNS, requête API Gateway…'},
+{c:'m6',q:'Quel service stocke les images de conteneurs Docker ?',o:['Amazon ECR','Amazon ECS','Amazon EKS','AWS Fargate'],e:'ECS orchestre, EKS fait tourner Kubernetes.'},
+{c:'m6',q:'Quel service fait tourner des conteneurs sans gérer de serveurs ?',o:['AWS Fargate','Amazon EC2','Amazon Lightsail','AWS Outposts'],e:'Il s\'utilise avec ECS ou EKS.'},
+{c:'m6',q:'Quel service fait tourner Kubernetes sur AWS ?',o:['Amazon EKS','Amazon ECS','Amazon ECR','AWS Batch'],e:'ECS est l\'orchestrateur maison d\'AWS.'},
+{c:'m6',q:'Avec Elastic Beanstalk, que fournit le client ?',o:['Le code de l\'application','Les serveurs physiques','Le load balancer réglé','Les correctifs de l\'OS'],e:'Beanstalk gère capacité, load balancing, scaling et monitoring.'},
+{c:'m6',q:'Lequel n\'est PAS un des 4 piliers d\'optimisation des coûts EC2 ?',o:['Acheter du matériel','Choisir la bonne taille','Augmenter l\'élasticité','Optimiser le stockage'],e:'Le quatrième est de choisir le bon modèle de prix.'},
+{c:'m7',q:'Quel stockage est un disque bloc attaché à une instance ?',o:['Amazon EBS','Amazon S3','Amazon EFS','S3 Glacier'],e:'Dans la même AZ que l\'instance.'},
+{c:'m7',q:'Où sont stockés les snapshots EBS ?',o:['Dans Amazon S3','Dans le volume lui-même','Dans l\'instance store','Dans Amazon EFS'],e:'Ils sont incrémentaux.'},
+{c:'m7',q:'Quel type de volume EBS pour une base aux IOPS élevées et constantes ?',o:['io1 ou io2','st1 ou sc1','sc1 seul','gp2 seul'],e:'IOPS provisionnées.'},
+{c:'m7',q:'Quel type EBS est le moins cher, pour des données froides ?',o:['sc1','io2','gp3','st1'],e:'st1 vise le débit, sc1 le froid.'},
+{c:'m7',q:'Quelle est la taille maximale d\'un objet S3 ?',o:['5 To','5 Go','50 To','500 Go'],e:'Au-delà de 100 Mo, on conseille le chargement en plusieurs parties.'},
+{c:'m7',q:'Quelle durabilité S3 Standard est-il conçu pour offrir ?',o:['99,999999999 %','99,9999999 %','99,99999 %','99,999 %'],e:'Les fameux 11 neuf.'},
+{c:'m7',q:'Le nom d\'un bucket S3 doit être…',o:['unique au monde','unique dans la région','unique dans le compte','libre, sans contrainte'],e:'Car il sert dans les URL.'},
+{c:'m7',q:'Données à l\'accès imprévisible : quelle classe S3 ?',o:['Intelligent-Tiering','One Zone-IA','Glacier Deep Archive','S3 Standard'],e:'S3 déplace tout seul les objets entre niveaux.'},
+{c:'m7',q:'Quelle classe garde les données dans une seule AZ ?',o:['One Zone-IA','Standard-IA','Intelligent-Tiering','S3 Standard'],e:'Moins chère, mais perdue si l\'AZ est détruite.'},
+{c:'m7',q:'Quelle classe S3 est la moins chère pour de l\'archivage long ?',o:['Glacier Deep Archive','S3 Standard-IA','S3 One Zone-IA','Intelligent-Tiering'],e:'Lecture en plusieurs heures.'},
+{c:'m7',q:'Comment déplacer automatiquement des objets S3 vers Glacier après 90 jours ?',o:['Une règle de cycle de vie','Une bucket policy dédiée','Une réplication régionale','Un VPC endpoint vers S3'],e:'Le cycle de vie peut aussi supprimer les objets.'},
+{c:'m7',q:'Lequel est gratuit dans S3 ?',o:['Le transfert entrant','Le stockage au Go','Les requêtes GET','Le transfert sortant'],e:'Aussi le transfert vers CloudFront ou EC2 de la même région.'},
+{c:'m7',q:'Plusieurs instances Linux doivent partager un même dossier. Quel service ?',o:['Amazon EFS','Amazon EBS','S3 Glacier','Instance store'],e:'EFS est un système de fichiers NFS multi-AZ.'},
+{c:'m7',q:'Comment s\'appelle le conteneur d\'archives dans S3 Glacier ?',o:['Un vault','Un bucket','Un volume','Un dataset'],e:'Termes clés : archive, vault, vault access policy.'},
+{c:'m7',q:'Combien de temps prend une récupération standard dans Glacier ?',o:['Quelques heures','Quelques secondes','Plusieurs jours','Quelques minutes'],e:'L\'expédiée prend quelques minutes, le bulk de 5 à 12 h.'},
+{c:'m8',q:'Quel service est une base NoSQL entièrement managée ?',o:['Amazon DynamoDB','Amazon RDS','Amazon Aurora','Amazon Redshift'],e:'Clé-valeur et document, sans serveur.'},
+{c:'m8',q:'Que fait le mode Multi-AZ de RDS ?',o:['Une standby synchrone, bascule auto','Des lectures réparties sur deux AZ','Une copie dans une autre région','Une sauvegarde manuelle nocturne'],e:'La standby ne sert pas aux lectures.'},
+{c:'m8',q:'À quoi servent les read replicas de RDS ?',o:['Répartir les lectures','Remplacer les sauvegardes','Chiffrer les données','Bloquer les écritures'],e:'Réplication asynchrone, possible dans une autre région.'},
+{c:'m8',q:'Quel moteur n\'est PAS proposé par RDS ?',o:['MongoDB','MySQL','PostgreSQL','SQL Server'],e:'Aussi MariaDB, Oracle et Aurora.'},
+{c:'m8',q:'Avec RDS, qui applique les correctifs du moteur de base ?',o:['AWS','Le client','Un partenaire','Personne'],e:'Le client gère ses données et l\'optimisation de ses requêtes.'},
+{c:'m8',q:'Quel service est un entrepôt de données pour l\'analyse ?',o:['Amazon Redshift','Amazon DynamoDB','Amazon RDS','Amazon Aurora'],e:'SQL, stockage en colonnes, jusqu\'au pétaoctet.'},
+{c:'m8',q:'Combien de copies des données Aurora garde-t-il ?',o:['6 copies sur 3 AZ','2 copies sur 2 AZ','3 copies sur 1 AZ','4 copies sur 4 AZ'],e:'Le stockage grandit automatiquement.'},
+{c:'m8',q:'Avec quels moteurs Aurora est-il compatible ?',o:['MySQL et PostgreSQL','Oracle et SQL Server','MongoDB et Redis','MariaDB et Db2'],e:'Jusqu\'à 5 fois plus rapide que MySQL standard.'},
+{c:'m8',q:'Dans DynamoDB, comment appelle-t-on une ligne de table ?',o:['Un item','Un tuple','Un record','Un objet'],e:'Un item contient des attributs.'},
+{c:'m8',q:'Quelle clé DynamoDB est obligatoire ?',o:['La clé de partition','La clé de tri','La clé étrangère','La clé KMS'],e:'La clé de tri est optionnelle.'},
+{c:'m8',q:'Une appli de boutique a besoin de transactions SQL. Quel service ?',o:['Amazon RDS','Amazon DynamoDB','Amazon Redshift','S3 Glacier'],e:'Ou Aurora, relationnel lui aussi.'},
+{c:'m8',q:'Où place-t-on de préférence une instance RDS ?',o:['Dans un subnet privé','Dans un subnet public','Dans une edge location','Hors de tout VPC'],e:'Seuls les serveurs d\'appli doivent la joindre.'},
+{c:'m9',q:'Combien de piliers compte le Well-Architected Framework ?',o:['Six','Cinq','Quatre','Sept'],e:'Le sixième, ajouté plus tard, est la durabilité.'},
+{c:'m9',q:'Quel pilier vise à se rétablir après une panne ?',o:['Fiabilité','Sécurité','Performance','Coût'],e:'Reliability : reprise, montée en charge, tests de reprise.'},
+{c:'m9',q:'Quel pilier vise à éviter les dépenses inutiles ?',o:['Optimisation des coûts','Excellence opérationnelle','Efficacité des performances','Fiabilité'],e:'Mesurer, payer à l\'usage, choisir le bon modèle.'},
+{c:'m9',q:'Quel pilier recommande l\'infrastructure en code et de petits changements réversibles ?',o:['Excellence opérationnelle','Optimisation des coûts','Durabilité','Fiabilité'],e:'Il porte sur l\'exploitation et la supervision.'},
+{c:'m9',q:'Quel pilier porte sur l\'impact environnemental ?',o:['Durabilité','Fiabilité','Performance','Sécurité'],e:'Sustainability.'},
+{c:'m9',q:'Comment calcule-t-on la disponibilité ?',o:['Temps de fonctionnement / temps total','Nombre de pannes / nombre de jours','Temps de réparation / temps total','Nombre de serveurs / nombre d\'AZ'],e:'La fiabilité, elle, se mesure par le MTBF.'},
+{c:'m9',q:'Que vaut le MTBF ?',o:['MTTF plus MTTR','MTTF moins MTTR','MTTR divisé par MTTF','MTTF fois MTTR'],e:'Temps moyen entre deux pannes.'},
+{c:'m9',q:'Une disponibilité de 99,99 % permet environ combien d\'arrêt par an ?',o:['53 minutes','8,8 heures','5 minutes','3,6 jours'],e:'99,9 % ≈ 8,8 h ; 99,999 % ≈ 5 min.'},
+{c:'m9',q:'Lequel n\'est PAS un facteur de disponibilité vu dans le cours ?',o:['La couleur du rack','La tolérance aux pannes','La scalabilité','La capacité de reprise'],e:'Plus de disponibilité implique plus de coût.'},
+{c:'m9',q:'Combien de catégories de recommandations Trusted Advisor couvre-t-il ?',o:['Cinq','Trois','Six','Dix'],e:'Coûts, performance, sécurité, tolérance aux pannes, limites de service.'},
+{c:'m9',q:'Quel outil signale un bucket S3 ouvert ou des instances sous-utilisées ?',o:['AWS Trusted Advisor','AWS Artifact','Amazon Route 53','AWS Direct Connect'],e:'Il analyse tout le compte en temps réel.'},
+{c:'m9',q:'Quel plan de support donne accès à toutes les vérifications Trusted Advisor ?',o:['Business ou supérieur','Basic seulement','Developer seulement','Aucun, elles sont payantes'],e:'Basic et Developer n\'ont que les vérifications de base.'},
+{c:'m10',q:'Quel load balancer pour du routage HTTP selon le chemin de l\'URL ?',o:['Application Load Balancer','Network Load Balancer','Classic Load Balancer','Gateway Load Balancer'],e:'Couche 7, idéal pour les microservices.'},
+{c:'m10',q:'Quel load balancer pour des millions de requêtes TCP avec une latence minimale ?',o:['Network Load Balancer','Application Load Balancer','Classic Load Balancer','Un VPC endpoint'],e:'Couche 4, avec une IP fixe par AZ.'},
+{c:'m10',q:'Quel load balancer est l\'ancienne génération ?',o:['Classic Load Balancer','Application Load Balancer','Network Load Balancer','Gateway Load Balancer'],e:'Il fonctionne aux couches 4 et 7.'},
+{c:'m10',q:'Comment un load balancer évite-t-il d\'envoyer du trafic vers une instance en panne ?',o:['Grâce aux health checks','Grâce aux snapshots','Grâce aux tags','Grâce à IAM'],e:'Les cibles en mauvais état sont retirées du routage.'},
+{c:'m10',q:'Quel service collecte métriques et logs, et déclenche des alarmes ?',o:['Amazon CloudWatch','AWS CloudTrail','AWS Config','Trusted Advisor'],e:'CloudTrail, lui, journalise les appels d\'API.'},
+{c:'m10',q:'Quels sont les états d\'une alarme CloudWatch ?',o:['OK, ALARM, INSUFFICIENT_DATA','ON, OFF, UNKNOWN, PENDING','GREEN, ORANGE, RED, GREY','START, STOP, PAUSE, RESUME'],e:'Une alarme peut notifier SNS ou lancer une action Auto Scaling.'},
+{c:'m10',q:'À quelle fréquence le monitoring de base envoie-t-il les métriques EC2 ?',o:['Toutes les 5 minutes','Toutes les minutes','Toutes les 15 minutes','Toutes les heures'],e:'Le monitoring détaillé passe à une minute.'},
+{c:'m10',q:'Quelles capacités définit-on dans un Auto Scaling group ?',o:['Minimale, souhaitée, maximale','Basse, moyenne, haute','Initiale, finale, cible','Réservée, Spot, On-Demand'],e:'Le groupe reste toujours entre le minimum et le maximum.'},
+{c:'m10',q:'Sur quoi s\'appuie un Auto Scaling group pour lancer ses instances ?',o:['Un launch template','Une bucket policy','Une route table','Un snapshot RDS'],e:'Ou une launch configuration, plus ancienne.'},
+{c:'m10',q:'La charge monte chaque lundi à 9 h. Quel type de mise à l\'échelle ?',o:['Planifiée','Manuelle','Dynamique','Aléatoire'],e:'On connaît l\'heure à l\'avance.'},
+{c:'m10',q:'Garder le CPU moyen à 50 % : quelle politique ?',o:['Target tracking','Planifiée','Manuelle','Prédictive'],e:'Auto Scaling ajoute ou retire des instances pour rester à la cible.'},
+{c:'m10',q:'Que fait Auto Scaling d\'une instance qui échoue à son health check ?',o:['Il la remplace','Il la redémarre en boucle','Il la met en pause','Il envoie un mail seulement'],e:'Le groupe garde ainsi sa capacité souhaitée.'},
+{c:'m10',q:'Quel service ajuste aussi les tables DynamoDB et les tâches ECS ?',o:['AWS Auto Scaling','Amazon EC2 Auto Scaling','Elastic Load Balancing','Amazon CloudFront'],e:'EC2 Auto Scaling ne gère que des instances EC2.'},
+{c:'m10',q:'Quel trio rend une appli élastique et hautement disponible ?',o:['ELB, CloudWatch, Auto Scaling','S3, Glacier, EFS','IAM, KMS, Shield','Route 53, VPC, Direct Connect'],e:'ELB répartit, CloudWatch mesure, Auto Scaling ajuste.'}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ALL=Object.keys(CH);
+let sel=new Set(ALL),run=null;
+$('#nq').textContent=Q.length;
+const getBest=()=>{try{return localStorage.getItem('acfBest')}catch(e){return null}};
+const setBest=v=>{try{localStorage.setItem('acfBest',v)}catch(e){}};
+const showBest=()=>{const b=getBest();$('#best').textContent=b?b+' %':'–'};showBest();
+const chips=()=>{$('#chips').innerHTML='<button class="chip" type="button" data-k="all" aria-pressed="'+(sel.size===ALL.length)+'">Tous</button>'+ALL.map(k=>'<button class="chip" type="button" data-k="'+k+'" aria-pressed="'+(sel.size<ALL.length&&sel.has(k))+'">'+esc(CH[k])+' ('+Q.filter(q=>q.c===k).length+')</button>').join('')};
+chips();
+$('#chips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;const k=b.dataset.k;
+ if(k==='all')sel=new Set(ALL);else if(sel.size===ALL.length)sel=new Set([k]);else{sel.has(k)?sel.delete(k):sel.add(k);if(!sel.size)sel=new Set(ALL)}chips()});
+const start=list=>{run={qs:list.map(q=>({...q,opts:shuf(q.o.map((t,i)=>({t,ok:i===0})))})),i:0,ans:[]};draw()};
+$('#start').addEventListener('click',()=>{const pool=shuf(Q.filter(q=>sel.has(q.c)));start(pool.slice(0,+$('#cnt').value))});
+const draw=()=>{const r=run,q=r.qs[r.i],a=r.ans[r.i];const L='ABCD';
+ $('#zone').innerHTML='<div class="card"><div class="bar"><i style="width:'+(r.i/r.qs.length*100)+'%"></i></div><div class="meta"><span>Question '+(r.i+1)+' / '+r.qs.length+'</span><span>'+esc(CH[q.c])+' · '+r.ans.filter(x=>x&&x.ok).length+' juste(s)</span></div><p class="qt">'+esc(q.q)+'</p><div class="opts">'+
+ q.opts.map((o,j)=>{let c='';if(a){if(o.ok)c=' ok';else if(a.j===j)c=' ko'}return '<button class="opt'+c+'" type="button" data-j="'+j+'"'+(a?' disabled':'')+'><span class="l">'+L[j]+'</span><span>'+esc(o.t)+'</span></button>'}).join('')+'</div>'+
+ (a?'<div class="exp'+(a.ok?'':' bad')+'"><b>'+(a.ok?'Bonne réponse.':'Raté.')+'</b> '+esc(q.e)+'</div><div class="nx"><button class="go" id="next" type="button">'+(r.i+1<r.qs.length?'Question suivante':'Voir le résultat')+'</button></div>':'')+'</div>';
+ const n=$('#next');if(n)n.focus()};
+$('#zone').addEventListener('click',ev=>{if(!run)return;
+ const o=ev.target.closest('.opt');if(o&&!o.disabled){const j=+o.dataset.j;run.ans[run.i]={j,ok:run.qs[run.i].opts[j].ok};draw();return}
+ if(ev.target.id==='next'){run.i++;run.i<run.qs.length?draw():end();$('#qcm').scrollIntoView({block:'start'});return}
+ if(ev.target.id==='again'){start(run.qs.map(({opts,...q})=>q));return}
+ if(ev.target.id==='errs'){const w=run.qs.filter((q,i)=>!run.ans[i].ok).map(({opts,...q})=>q);if(w.length)start(w)}});
+document.addEventListener('keydown',ev=>{if(!run||!$('#zone .card')||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;const k=ev.key.toUpperCase();const j='ABCD'.indexOf(k)>-1?'ABCD'.indexOf(k):'1234'.indexOf(k);if(j>-1&&!run.ans[run.i]){const b=document.querySelector('.opt[data-j="'+j+'"]');if(b)b.click()}});
+const end=()=>{const r=run,n=r.qs.length,ok=r.ans.filter(a=>a.ok).length,pct=Math.round(ok/n*100);
+ const b=getBest();if(n>=10&&(!b||pct>+b)){setBest(pct);showBest()}
+ const by=ALL.map(k=>{const idx=r.qs.map((q,i)=>q.c===k?i:-1).filter(i=>i>-1);return {k,t:idx.length,g:idx.filter(i=>r.ans[i].ok).length}}).filter(x=>x.t);
+ const wrong=r.qs.map((q,i)=>({q,a:r.ans[i]})).filter(x=>!x.a.ok);
+ $('#zone').innerHTML='<div class="card"><div class="meta"><span>Résultat</span><span>'+ok+' / '+n+'</span></div><div class="score">'+pct+' %</div><p>'+(pct>=80?'Solide. Refais une partie sur tes modules les plus faibles.':pct>=50?'En bonne voie : relis les modules sous 70 % puis rejoue tes erreurs.':'Relis les fiches des modules en difficulté avant de rejouer.')+'</p><div class="rows">'+
+ by.map(x=>'<div class="row"><span>'+esc(CH[x.k])+'</span><span class="t"><i style="width:'+(x.g/x.t*100)+'%"></i></span><span>'+x.g+' / '+x.t+'</span></div>').join('')+'</div><div class="nx">'+(wrong.length?'<button class="go" id="errs" type="button">Rejouer mes '+wrong.length+' erreur(s)</button>':'')+'<button class="go alt" id="again" type="button">Recommencer cette série</button></div>'+
+ (wrong.length?'<h3>À revoir</h3>'+wrong.map(x=>'<div class="rv"><p><b>'+esc(x.q.q)+'</b></p><p>Ta réponse : '+esc(x.q.opts[x.a.j].t)+'</p><p>Bonne réponse : <b>'+esc(x.q.o[0])+'</b></p><p style="color:var(--mut)">'+esc(x.q.e)+'</p></div>').join(''):'')+'</div>'};
+}
+</script>
+</body>
+</html>

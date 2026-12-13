@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Révisions cloud</title>
-<meta name="claude:search" content="Page d'accueil de révisions qui réunit deux cours : Cloud et virtualisation (Proxmox, datacenter) et sécurité AWS (VPC, IAM, KMS, Terraform). On choisit un cours pour lire les fiches ou lancer directement son QCM corrigé. Sorte de portail de révision d'examen avec quiz.">
+<meta name="claude:search" content="Page d'accueil de révisions qui réunit trois cours : Cloud et virtualisation (Proxmox, datacenter), sécurité AWS (VPC, IAM, KMS, Terraform) et AWS Cloud Foundations. On choisit un cours pour lire les fiches ou lancer directement son QCM corrigé. Sorte de portail de révision d'examen avec quiz.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eaf6ef);--mut:light-dark(#4b5160,#a6c2b4);--em:#00a862;--mist:light-dark(#eafaf2,#0d2419);--line:light-dark(#0b0b10,#2c4a3c)}
@@ -35,7 +35,7 @@ footer{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px);font-size:13px;
 <body>
 <header>
  <h1>Choisis ton cours, puis fais le QCM</h1>
- <p>Deux fiches de révision complètes, chacune avec son quiz corrigé tout de suite. Tes scores restent enregistrés dans ce navigateur.</p>
+ <p>Trois fiches de révision complètes, chacune avec son quiz corrigé tout de suite. Tes scores restent enregistrés dans ce navigateur.</p>
 </header>
 <section class="band">
  <div class="grid" id="courses"></div>
@@ -51,7 +51,11 @@ const C=[
  {t:'AWS Cloud Sécu',d:'Cloud Foundations, IaC, AWS Academy modules 3 et 5, labs VPC, IAM 3.1, KMS 5.1 et TP Terraform.',
   n:[['7','chapitres'],['99','questions'],['20','par examen blanc']],
   l:['Schéma du VPC du lab et fiches par chapitre','Attaque par clés fuitées et défenses','QCM chronologique avec score par chapitre'],
-  read:'aws-cloud-secu.html',quiz:'aws-cloud-secu.html#qcm'}
+  read:'aws-cloud-secu.html',quiz:'aws-cloud-secu.html#qcm'},
+ {t:'AWS Cloud Foundations',d:'Les 10 modules AWS Academy Cloud Foundations, des concepts du cloud à l\'Auto Scaling.',
+  n:[['10','modules'],['135','questions'],['20','par examen blanc']],
+  l:['Concepts, économie, infrastructure globale, sécurité','Réseau, calcul, stockage, bases de données','Well-Architected, ELB, CloudWatch, Auto Scaling'],
+  read:'aws-cloud-foundations.html',quiz:'aws-cloud-foundations.html#qcm'}
 ];
 document.getElementById('courses').innerHTML=C.map(c=>'<article><h2>'+c.t+'</h2><p>'+c.d+'</p><div class="stats">'+
  c.n.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div><ul>'+c.l.map(x=>'<li>'+x+'</li>').join('')+
