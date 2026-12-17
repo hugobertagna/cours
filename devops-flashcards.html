@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards DevOps – 4A ICS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+--bg:#fff7ea;--panel:#fff;--ink:#22204a;--muted:#6d6a8a;--line:#efe3cf;
+--acc:#ff5d5d;--ok:#12a36b;--sun:#ffc93c;--code:#f6efe2;
+}
+body.dark{--bg:#1b1936;--panel:#25224a;--ink:#f4f1ff;--muted:#b3aed6;--line:#38345f;--code:#2f2b58;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);
+background-image:radial-gradient(var(--line) 1.4px,transparent 1.4px);background-size:22px 22px;padding:18px 14px 60px}
+h1{font-family:Fredoka,sans-serif;font-size:26px;margin:0 0 2px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.wrap{max-width:860px;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.chip{font:inherit;font-size:13.5px;font-weight:800;padding:6px 13px;border-radius:999px;cursor:pointer;
+border:2px solid var(--line);background:var(--panel);color:var(--ink);transition:transform .1s}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:var(--c,var(--acc));border-color:var(--c,var(--acc));color:#fff}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 14px}
+.bar>i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width .4s}
+.card{background:var(--panel);border:2px solid var(--line);border-left:8px solid var(--c,var(--acc));
+border-radius:20px;box-shadow:0 5px 0 var(--line);padding:22px 24px;min-height:300px;cursor:pointer;position:relative}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+color:#fff;background:var(--c,var(--acc));padding:3px 10px;border-radius:999px;margin-bottom:12px}
+.q{font-family:Fredoka,sans-serif;font-size:23px;line-height:1.3;margin:0 0 6px}
+.hint{color:var(--muted);font-size:14px;margin-top:14px}
+.a{margin-top:16px;border-top:2px dashed var(--line);padding-top:14px;font-size:16px;line-height:1.6}
+.a ul{margin:6px 0;padding-left:20px}.a li{margin:4px 0}
+.a b{color:var(--c,var(--acc))}
+.mem{margin-top:14px;background:var(--code);border-left:5px solid var(--sun);border-radius:12px;padding:10px 14px;font-size:15px}
+.mem b{color:inherit}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:5px;font-size:.9em}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+td,th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+.nav{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-weight:800;padding:10px 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;
+cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.btn.g{background:var(--ok)}.btn.gray{background:none;border:2px solid var(--line);color:var(--ink);box-shadow:none}
+.count{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+svg{max-width:100%;height:auto;display:block;margin:10px auto}
+.foot{text-align:center;margin-top:18px}
+.small{font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+@media(max-width:600px){.q{font-size:20px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:50;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#0b0b10;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)">← Tous les cours</a>
+<div class="wrap">
+<h1>🃏 Flashcards DevOps</h1>
+<div class="sub">Clique la carte (ou <b>Espace</b>) pour retourner · <b>←/→</b> pour naviguer · ✓ = su, ✗ = à revoir</div>
+<div class="chips" id="chips"></div>
+<div class="bar"><i id="prog" style="width:0%"></i></div>
+<div class="card" id="card" onclick="flip()"></div>
+<div class="nav">
+  <button class="btn gray" onclick="prev(event)">←</button>
+  <button class="btn" onclick="flip(event)">Retourner</button>
+  <button class="btn g" onclick="mark(1,event)">✓ Su</button>
+  <button class="btn gray" onclick="mark(0,event)">✗ À revoir</button>
+  <button class="btn gray" onclick="next(event)">→</button>
+</div>
+<div class="count" id="count"></div>
+<div class="foot">
+  <button class="small" onclick="shuffleAll()">🔀 Mélanger</button>
+  <button class="small" onclick="onlyBad()">🔁 Seulement « à revoir »</button>
+  <button class="small" onclick="reset()">↻ Réinitialiser</button>
+  <button class="small" onclick="document.body.classList.toggle('dark')">◐ Thème</button>
+</div>
+</div>
+<script>
+const K8S_SVG=`<svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg" font-family="Nunito,sans-serif">
+<rect x="8" y="14" width="250" height="272" rx="14" fill="#e0e8ff" stroke="#3866e0" stroke-width="2.5"/>
+<text x="133" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#3866e0">CONTROL PLANE (cerveau)</text>
+<rect x="24" y="52" width="218" height="40" rx="9" fill="#fff" stroke="#3866e0"/>
+<text x="133" y="70" text-anchor="middle" font-size="13.5" font-weight="800" fill="#22204a">kube-apiserver</text>
+<text x="133" y="85" text-anchor="middle" font-size="11.5" fill="#6d6a8a">porte d'entrée unique (kubectl)</text>
+<rect x="24" y="100" width="218" height="40" rx="9" fill="#fff" stroke="#3866e0"/>
+<text x="133" y="118" text-anchor="middle" font-size="13.5" font-weight="800" fill="#22204a">etcd</text>
+<text x="133" y="133" text-anchor="middle" font-size="11.5" fill="#6d6a8a">base clé-valeur = état du cluster</text>
+<rect x="24" y="148" width="218" height="40" rx="9" fill="#fff" stroke="#3866e0"/>
+<text x="133" y="166" text-anchor="middle" font-size="13.5" font-weight="800" fill="#22204a">kube-scheduler</text>
+<text x="133" y="181" text-anchor="middle" font-size="11.5" fill="#6d6a8a">choisit le nœud de chaque Pod</text>
+<rect x="24" y="196" width="218" height="46" rx="9" fill="#fff" stroke="#3866e0"/>
+<text x="133" y="214" text-anchor="middle" font-size="13.5" font-weight="800" fill="#22204a">controller-manager</text>
+<text x="133" y="229" text-anchor="middle" font-size="11.5" fill="#6d6a8a">boucle de réconciliation</text>
+<text x="133" y="262" text-anchor="middle" font-size="12" fill="#3866e0" font-weight="700">état réel → état désiré</text>
+<path d="M258 150 H300" stroke="#6d6a8a" stroke-width="2.5" stroke-dasharray="6 4"/>
+<polygon points="300,150 292,146 292,154" fill="#6d6a8a"/>
+<rect x="306" y="14" width="300" height="130" rx="14" fill="#dcf7ea" stroke="#12a36b" stroke-width="2.5"/>
+<text x="456" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="#12a36b">WORKER NODE 1</text>
+<rect x="320" y="48" width="130" height="34" rx="8" fill="#fff" stroke="#12a36b"/>
+<text x="385" y="69" text-anchor="middle" font-size="12.5" font-weight="800">kubelet</text>
+<rect x="462" y="48" width="130" height="34" rx="8" fill="#fff" stroke="#12a36b"/>
+<text x="527" y="69" text-anchor="middle" font-size="12.5" font-weight="800">kube-proxy</text>
+<rect x="320" y="90" width="272" height="42" rx="8" fill="#fff" stroke="#12a36b"/>
+<text x="456" y="106" text-anchor="middle" font-size="12.5" font-weight="800">container runtime (containerd)</text>
+<text x="456" y="123" text-anchor="middle" font-size="11.5" fill="#6d6a8a">Pod ▪ Pod ▪ Pod</text>
+<rect x="306" y="156" width="300" height="130" rx="14" fill="#dcf7ea" stroke="#12a36b" stroke-width="2.5"/>
+<text x="456" y="180" text-anchor="middle" font-size="15" font-weight="800" fill="#12a36b">WORKER NODE 2</text>
+<rect x="320" y="190" width="130" height="34" rx="8" fill="#fff" stroke="#12a36b"/>
+<text x="385" y="211" text-anchor="middle" font-size="12.5" font-weight="800">kubelet</text>
+<rect x="462" y="190" width="130" height="34" rx="8" fill="#fff" stroke="#12a36b"/>
+<text x="527" y="211" text-anchor="middle" font-size="12.5" font-weight="800">kube-proxy</text>
+<rect x="320" y="232" width="272" height="42" rx="8" fill="#fff" stroke="#12a36b"/>
+<text x="456" y="248" text-anchor="middle" font-size="12.5" font-weight="800">container runtime (containerd)</text>
+<text x="456" y="265" text-anchor="middle" font-size="11.5" fill="#6d6a8a">Pod ▪ Pod</text>
+</svg>`;
+
+const PODSVC_SVG=`<svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" font-family="Nunito,sans-serif">
+<text x="40" y="36" font-size="13" font-weight="800" fill="#6d6a8a">Trafic</text>
+<path d="M36 46 V96" stroke="#6d6a8a" stroke-width="2.5"/><polygon points="36,104 31,94 41,94" fill="#6d6a8a"/>
+<rect x="14" y="104" width="150" height="56" rx="12" fill="#ffe9e4" stroke="#ff5d5d" stroke-width="2.5"/>
+<text x="89" y="128" text-anchor="middle" font-size="14" font-weight="800" fill="#ff5d5d">Service</text>
+<text x="89" y="146" text-anchor="middle" font-size="11.5" fill="#6d6a8a">IP + DNS stables</text>
+<path d="M164 132 H214" stroke="#ff5d5d" stroke-width="2.5" stroke-dasharray="5 4"/>
+<polygon points="222,132 212,127 212,137" fill="#ff5d5d"/>
+<text x="193" y="123" text-anchor="middle" font-size="11" fill="#ff5d5d" font-weight="700">selector</text>
+<text x="193" y="153" text-anchor="middle" font-size="11" fill="#ff5d5d" font-weight="700">app: web</text>
+<rect x="224" y="14" width="360" height="200" rx="14" fill="#e0e8ff" stroke="#3866e0" stroke-width="2.5"/>
+<text x="404" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#3866e0">Deployment (replicas: 3)</text>
+<rect x="240" y="48" width="328" height="44" rx="10" fill="#fff" stroke="#3866e0" stroke-dasharray="5 4"/>
+<text x="404" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#22204a">ReplicaSet — maintient 3 copies</text>
+<rect x="244" y="106" width="100" height="90" rx="10" fill="#dcf7ea" stroke="#12a36b" stroke-width="2"/>
+<text x="294" y="134" text-anchor="middle" font-size="13" font-weight="800" fill="#12a36b">Pod</text>
+<text x="294" y="152" text-anchor="middle" font-size="11" fill="#6d6a8a">app: web</text>
+<text x="294" y="172" text-anchor="middle" font-size="11" fill="#6d6a8a">IP éphémère</text>
+<rect x="354" y="106" width="100" height="90" rx="10" fill="#dcf7ea" stroke="#12a36b" stroke-width="2"/>
+<text x="404" y="134" text-anchor="middle" font-size="13" font-weight="800" fill="#12a36b">Pod</text>
+<text x="404" y="152" text-anchor="middle" font-size="11" fill="#6d6a8a">app: web</text>
+<text x="404" y="172" text-anchor="middle" font-size="11" fill="#6d6a8a">IP éphémère</text>
+<rect x="464" y="106" width="100" height="90" rx="10" fill="#dcf7ea" stroke="#12a36b" stroke-width="2"/>
+<text x="514" y="134" text-anchor="middle" font-size="13" font-weight="800" fill="#12a36b">Pod</text>
+<text x="514" y="152" text-anchor="middle" font-size="11" fill="#6d6a8a">app: web</text>
+<text x="514" y="172" text-anchor="middle" font-size="11" fill="#6d6a8a">IP éphémère</text>
+</svg>`;
+
+const PV_SVG=`<svg viewBox="0 0 580 200" xmlns="http://www.w3.org/2000/svg" font-family="Nunito,sans-serif">
+<rect x="10" y="50" width="150" height="90" rx="12" fill="#dcf7ea" stroke="#12a36b" stroke-width="2.5"/>
+<text x="85" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#12a36b">Pod</text>
+<text x="85" y="104" text-anchor="middle" font-size="11.5" fill="#6d6a8a">monte le volume</text>
+<text x="85" y="121" text-anchor="middle" font-size="11.5" fill="#6d6a8a">sur /data</text>
+<path d="M160 95 H208" stroke="#6d6a8a" stroke-width="2.5"/><polygon points="216,95 206,90 206,100" fill="#6d6a8a"/>
+<rect x="218" y="50" width="150" height="90" rx="12" fill="#fff0cc" stroke="#d98a00" stroke-width="2.5"/>
+<text x="293" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="#d98a00">PVC</text>
+<text x="293" y="97" text-anchor="middle" font-size="11.5" fill="#6d6a8a">la DEMANDE</text>
+<text x="293" y="115" text-anchor="middle" font-size="11.5" fill="#6d6a8a">« 10 Gi, RWO »</text>
+<path d="M368 95 H416" stroke="#6d6a8a" stroke-width="2.5" stroke-dasharray="6 4"/><polygon points="424,95 414,90 414,100" fill="#6d6a8a"/>
+<text x="396" y="85" text-anchor="middle" font-size="10.5" fill="#6d6a8a" font-weight="700">bind</text>
+<rect x="426" y="50" width="146" height="90" rx="12" fill="#e0e8ff" stroke="#3866e0" stroke-width="2.5"/>
+<text x="499" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="#3866e0">PV</text>
+<text x="499" y="97" text-anchor="middle" font-size="11.5" fill="#6d6a8a">le STOCK réel</text>
+<text x="499" y="115" text-anchor="middle" font-size="11.5" fill="#6d6a8a">disque, NFS, EBS…</text>
+<text x="290" y="175" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6d6a8a">Le PVC survit au Pod · le PV survit au PVC (selon la politique)</text>
+</svg>`;
+
+const CARDS=[
+/* ============ WORKFLOWS ============ */
+{c:'Workflows',q:"Les 4 workflows Git du cours, en une ligne chacun",
+a:`<table><tr><th>Workflow</th><th>Branches</th><th>Pour qui</th></tr>
+<tr><td><b>Centralized</b></td><td><code>main</code> seule</td><td>Équipe qui sort de SVN → <b>à éviter</b></td></tr>
+<tr><td><b>GitHub Flow</b></td><td>main + feature (2)</td><td>Petite équipe, déploiement fréquent</td></tr>
+<tr><td><b>Git Flow</b></td><td>5 types</td><td>Plusieurs versions en prod, releases strictes</td></tr>
+<tr><td><b>GitLab Flow</b></td><td>4 types (+ environnements)</td><td>Compromis : plusieurs envs, plus simple</td></tr></table>
+<p>👉 <b>Le meilleur workflow n'existe pas</b> : chaque équipe choisit et l'<b>adapte</b>. Toujours passer par des <b>Pull Requests</b>.</p>`,
+m:`<b>1 → 2 → 4 → 5 branches</b> : Centralized (1), GitHub (2), GitLab (4), Git Flow (5). Range-les par nombre de branches et tu ne les confonds plus.`},
+
+{c:'Workflows',q:"Git Flow : les 5 branches (origine → destination)",
+a:`<table><tr><th>Branche</th><th>Créée depuis</th><th>Mergée dans</th></tr>
+<tr><td><b>main</b></td><td>–</td><td>stable, <b>versions taguées</b> uniquement</td></tr>
+<tr><td><b>develop</b></td><td>main</td><td>intégration du projet</td></tr>
+<tr><td><b>feature/*</b></td><td>develop</td><td>develop</td></tr>
+<tr><td><b>release/*</b></td><td>develop</td><td><b>main + develop</b></td></tr>
+<tr><td><b>hotfix/*</b></td><td><b>main</b> ⚠️</td><td><b>main + develop</b></td></tr></table>
+<p>👎 Extrêmement complexe, déploiement lent, <b>incompatible avec le déploiement continu</b>.</p>`,
+m:`<b>« Le Hotfix naît en PROD et rend des comptes aux DEUX parents »</b> : il part de <b>main</b> (c'est là qu'est le bug !) et retourne dans main <i>et</i> develop — sinon le bug <b>revient à la prochaine release</b>. Même règle pour release/* : <b>R et H finissent toujours à deux</b>.`},
+
+{c:'Workflows',q:"GitHub Flow : les étapes + sa grande faiblesse",
+a:`<ol><li>Brancher depuis main, <b>nom explicite</b> (<code>add-login-feature</code>)</li>
+<li>Committer (seul responsable → revert/rebase OK), <b>pousser régulièrement</b></li>
+<li>Ouvrir une <b>Pull Request</b> vers main</li>
+<li>Corriger selon les relecteurs</li>
+<li>Merger puis <b>supprimer la branche</b> : seule main fait foi</li></ol>
+<p>👎 <b>La notion de release n'est pas définie</b> · conflits fréquents vers main · peu adapté aux grands projets.</p>`,
+m:`<b>B-C-P-R-S</b> : Brancher, Committer, PR, Relire, Supprimer. Et la faille à citer d'office : <b>« pas de release »</b>.`},
+
+{c:'Workflows',q:"Quel workflow choisir ? (cas pratique type examen)",
+a:`<table><tr><th>Situation</th><th>Réponse</th></tr>
+<tr><td>Petite équipe, déploie plusieurs fois/jour, débutants Git</td><td><b>GitHub Flow</b></td></tr>
+<tr><td>Maintient les versions 2.x ET 3.x, releases planifiées</td><td><b>Git Flow</b></td></tr>
+<tr><td>Plusieurs environnements (staging, prod) + simplicité</td><td><b>GitLab Flow</b></td></tr>
+<tr><td>Équipe qui sort de SVN</td><td>Centralized (transition seulement)</td></tr></table>
+<p>Structure de réponse : <b>choix + 2-3 justifications + 1 limite</b>.</p>`,
+m:`<b>« Combien de versions vivantes ? »</b> = la question qui tranche. Une seule → GitHub Flow. Plusieurs → Git Flow. Plusieurs <i>environnements</i> mais une version → GitLab Flow.`},
+
+/* ============ DORA ============ */
+{c:'DORA',q:"Les 4 métriques DORA et leurs 2 familles",
+a:`<table><tr><th>Métrique</th><th>Mesure</th><th>Famille</th></tr>
+<tr><td><b>Lead time for changes</b></td><td>du commit → à la prod</td><td rowspan="2"><b>Vitesse</b></td></tr>
+<tr><td><b>Fréquence de déploiement</b></td><td>à quelle fréquence on déploie</td></tr>
+<tr><td><b>Taux d'échec des changements</b></td><td>% de déploiements qui cassent la prod</td><td rowspan="2"><b>Stabilité</b></td></tr>
+<tr><td><b>MTTR</b> (Mean Time To Recovery)</td><td>temps pour rétablir le service</td></tr></table>
+<p>Classement elite / high / medium / low. 👉 Les meilleures équipes sont <b>rapides ET stables</b> : les deux ne s'opposent pas.</p>`,
+m:`<b>« 2 chronos, 2 pannes »</b>.<br>Vitesse = les 2 qui parlent de <b>temps/rythme de livraison</b> (Lead time, Fréquence).<br>Stabilité = les 2 qui parlent de <b>casse</b> (taux d'Échec, MTTR).<br>Astuce : <b>L F É M</b> → « <b>L</b>a <b>F</b>usée <b>É</b>vite le <b>M</b>ur » (vite… sans crasher).`},
+
+{c:'DORA',q:"Comment chaque brique du module améliore les métriques DORA ?",
+a:`<ul><li><b>Git + workflows</b> : petits commits atomiques, PR → <b>lead time ↓</b>, revert facile</li>
+<li><b>Tests automatiques</b> : régressions bloquées avant la prod → <b>taux d'échec ↓</b></li>
+<li><b>Docker</b> : builds reproductibles + images <b>taguées</b> → redéploiement rapide → <b>MTTR ↓</b></li>
+<li><b>CI/CD</b> : build/tests/déploiement automatisés → <b>fréquence ↑</b>, <b>lead time ↓</b>, rollback auto → <b>MTTR ↓</b></li></ul>
+<p>Le tout dans une boucle : mesurer → hypothèse → changer → mesurer → conclure.</p>`,
+m:`<b>Tests = échec ↓ · Docker/rollback = MTTR ↓ · CI/CD = fréquence ↑ et lead time ↓.</b> Une brique, une métrique : réponse immédiate à la question de synthèse.`},
+
+{c:'DORA',q:"DevOps : origine, 4 avantages, 4 piliers, DevOps washing",
+a:`<b>Origine</b> : Dev veut la <b>vitesse</b>, Ops veut la <b>stabilité</b> → conflits → culture commune.<br>
+<b>4 avantages</b> : Vitesse · Qualité · Collaboration · Automatisation.<br>
+<b>4 piliers</b> : Versionnage (Git) · Tests auto · Builds reproductibles (Docker) · CI/CD.<br>
+<b>Boucle 8 étapes</b> : Plan → Code → Build → Test → Release → Deploy → Operate → Monitor → ∞<br>
+<b>DevOps washing</b> : mettre « DevOps » partout sans rien changer. Le vrai DevOps = <b>amélioration continue par l'observation</b> (mesurer → hypothèse → changer → mesurer).`,
+m:`Avantages = <b>V.Q.C.A.</b> (« Vite, Qualité, Collectif, Auto »). Piliers = <b>les 4 chapitres du module</b> dans l'ordre : Git → Tests → Docker → CI/CD.`},
+
+/* ============ GIT CMD ============ */
+{c:'Commandes Git',q:"Les 3 zones de Git et les commandes de passage",
+a:`<b>Working directory</b> → <code>git add</code> → <b>Staging (index)</b> → <code>git commit</code> → <b>Repository (.git)</b><br>
+Retour : <code>git restore</code> (fichiers) / <code>git restore --staged</code> (dé-stager).<br><br>
+<b>Vérifier :</b><ul>
+<li><code>git status</code> — réflexe avant chaque commit</li>
+<li><code>git diff</code> = WD ↔ staging</li>
+<li><code>git diff --staged</code> = staging ↔ dernier commit</li></ul>
+⚠️ <code>git add</code> capture l'état <b>au moment du add</b> : si tu modifies après, il faut re-add.`,
+m:`<b>« diff sans option = ce qui n'est PAS encore prêt ; --staged = ce qui VA partir. »</b><br>Les 3 zones : <b>W-S-R</b> (Work, Stage, Repo).`},
+
+{c:'Commandes Git',q:"Annuler : restore / reset / revert / amend",
+a:`<table><tr><th>Commande</th><th>Agit sur</th><th>Réécrit l'historique ?</th></tr>
+<tr><td><code>git restore f</code></td><td>fichiers (jette les modifs)</td><td>Non</td></tr>
+<tr><td><code>git restore --staged f</code></td><td>dé-stage, garde les modifs</td><td>Non</td></tr>
+<tr><td><code>git reset --soft/--mixed/--hard</code></td><td>déplace la branche (soft=stagé, mixed=WD, hard=effacé)</td><td>Oui (local)</td></tr>
+<tr><td><code>git revert &lt;sha&gt;</code></td><td>crée un <b>commit inverse</b></td><td>Non → <b>sûr si partagé</b></td></tr>
+<tr><td><code>git commit --amend</code></td><td>remplace le dernier commit (nouveau SHA)</td><td>Oui</td></tr></table>`,
+m:`<b>« reSTORE = fichiers · reSET = branche · reVERT = public ».</b><br>Commit déjà poussé à annuler ? → <b>revert, toujours</b> (un reset obligerait à un <code>--force</code> qui casse le travail des autres).`},
+
+{c:'Commandes Git',q:"Travail à distance : fetch, pull, push (+ pourquoi un push est refusé)",
+a:`<ul><li><code>git fetch</code> : télécharge commits/branches, <b>ne touche pas au working directory</b></li>
+<li><code>git pull</code> = <b>fetch + merge</b> dans la branche courante → conflits possibles</li>
+<li><code>git push</code> : envoie les commits. <b>Refusé si la branche diverge</b> → il faut pull d'abord</li>
+<li>1er push : <code>git push -u origin ma-branche</code> (⚠️ ne pas oublier <b>origin</b>)</li>
+<li><code>git remote add origin url</code> (le premier distant s'appelle origin par convention)</li></ul>`,
+m:`<b>« fetch = je regarde, pull = je prends, push = je donne. »</b><br>Push refusé = <b>il manque des commits distants chez toi</b>, jamais un problème de message ou de .gitignore.`},
+
+{c:'Commandes Git',q:"Merge, fast-forward et conflits",
+a:`<b>Fast-forward</b> : si la branche descend directement de la courante, Git <b>déplace juste le pointeur</b>, sans commit de merge.<br>
+<code>--ff-only</code> = <b>échoue</b> si FF impossible · <code>--no-ff</code> = <b>crée toujours</b> un commit de merge.<br><br>
+<b>Conflit</b> (mêmes lignes des deux côtés) :
+<pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD    (moi)
+=======
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; branche (eux)</code></pre>
+Résoudre : éditer → <b>supprimer les marqueurs</b> → <code>git add</code> → <code>git commit</code>.`,
+m:`<b>« ff-ONLY = seulement si c'est propre (sinon j'échoue) · NO-ff = NOn, je veux ma trace. »</b><br>Erreur classique à éviter : committer le fichier <b>avec les marqueurs</b> dedans.`},
+
+{c:'Commandes Git',q:"Commandes avancées : rebase, rebase -i, stash, cherry-pick, bisect",
+a:`<ul><li><code>git rebase main</code> : <b>rejoue</b> les commits de ta branche <b>par-dessus main</b> → historique linéaire mais <b>nouveaux SHA-1</b></li>
+<li><code>git rebase -i HEAD~n</code> : <b>pick</b> (garder) · <b>reword</b> (message) · <b>edit</b> (pause) · <b>squash</b> (fusionner avec le <b>précédent</b>) · <b>exec</b> · <b>drop</b></li>
+<li><code>git stash</code> / <code>apply</code> (garde) / <code>pop</code> (retire) / <code>drop</code> (supprime sans appliquer)</li>
+<li><code>git cherry-pick &lt;sha&gt;</code> : recopie <b>un seul commit</b> ici</li>
+<li><code>git blame f</code> · <code>git bisect</code> · <code>git tag</code> (étiquette <b>fixe</b>)</li></ul>
+⚠️ On ne rebase <b>jamais</b> une branche partagée déjà poussée.`,
+m:`Rebase -i : <b>P.R.E.S.E.D.</b> (pick, reword, edit, squash, exec, drop).<br><b>squash fusionne avec la ligne DU DESSUS</b> → il faut souvent déplacer la ligne d'abord. <br><b>pop</b> = « je sors et je jette le ticket » ; <b>apply</b> = « je garde le ticket ».`},
+
+{c:'Commandes Git',q:"Un bon message de commit + .gitignore",
+a:`<b>Message :</b><ul><li>1<sup>re</sup> ligne &lt; <b>70 caractères</b>, <b>verbe à l'impératif</b> (Add, Fix…)</li>
+<li>ligne vide, puis <b>POURQUOI</b> c'était nécessaire et <b>COMMENT</b></li>
+<li>référence (<code>Issue: 1313</code>), format <code>type(portée): description</code></li>
+<li>commit <b>ATOMIQUE</b> : pas de modifs sans rapport mélangées</li></ul>
+<b>.gitignore</b> : OS (<code>.DS_Store</code>), IDE (<code>.idea</code>), build (<code>build/</code>, <code>__pycache__</code>), logs, archives.<br>
+⚠️ Éviter <code>git add .</code> (aucun contrôle) et <code>git commit -m</code> (messages trop courts).`,
+m:`<b>Un bon commit répond à « POURQUOI », pas à « quoi »</b> — le « quoi », le diff le dit déjà.<br>Test de l'atomicité : si ton titre contient <b>« and »/« et »</b>, découpe le commit.`},
+
+/* ============ TESTS ============ */
+{c:'Les 3 tests',q:"① Tests UNITAIRES — définition, exemple, outils",
+a:`<b>Quoi ?</b> Vérifient une <b>unité de programme</b> (typiquement une fonction) <b>de manière indépendante</b>, selon son <b>contrat de service</b>. Isolés → pas d'effets de bord. <b>Très nombreux, rapides, peu coûteux</b> (base de la pyramide).<br><br>
+<b>Exemple café</b> : <code>taille(Petit)</code> valide / <code>taille(Extra)</code> rejetée ; prix d'un Grand Latte correct.<br>
+<b>Positifs ET négatifs</b> : pour √x → f(16)=4, mais aussi f(-1) (erreur math), f("Hello") (erreur type), f(None) + les <b>bornes</b>.<br>
+<b>Outils</b> : unittest (Python), JUnit (Java). <code>TestCase</code>, méthodes <code>test_*(self)</code>, fichier <code>test_*.py</code>, <code>assertAlmostEqual</code> pour les flottants, <code>assertRaises</code> pour le négatif.`,
+m:`<b>UNitaire = UNe fonction, toute seule.</b><br>Le piège d'examen : on ne teste que les cas valides → pense « <b>le bon, la brute et la limite</b> » (positif, négatif, edge case).`},
+
+{c:'Les 3 tests',q:"② Tests D'INTÉGRATION — définition, exemple, accident célèbre",
+a:`<b>Quoi ?</b> Vérifient le fonctionnement d'un <b>ensemble d'unités</b> : le comportement global de plusieurs modules qui <b>interagissent</b>. Deux modules corrects isolément peuvent <b>mal interagir</b>.<br><br>
+<b>Accident</b> : <b>Mars Climate Orbiter (1999)</b> — un module produisait des unités <b>impériales</b>, l'autre attendait du <b>métrique</b> → sonde perdue.<br>
+<b>Exemple du cours</b> : <code>guess_height_from_age</code> rend des <b>cm</b>, <code>guess_weight_from_height</code> attend des <b>pieds</b> → chaque test unitaire passe, l'intégration échoue.<br>
+<b>Café</b> : enchaînement taille → type → prix ; une saisie invalide ne doit pas appeler le calcul du prix.`,
+m:`<b>Mars = inTÉGRATION.</b> Deux pièces parfaites qui ne s'emboîtent pas : c'est <b>l'interface entre modules</b> qui est testée, pas les modules.`},
+
+{c:'Les 3 tests',q:"③ Tests SYSTÈME (end-to-end) — définition, exemple, outils",
+a:`<b>Quoi ?</b> Vérifient le <b>système complet, de bout en bout</b>, <b>interface comprise</b>, par rapport aux <b>spécifications</b>. On teste les <b>parcours utilisateur</b> (inscription, achat…). <b>Peu nombreux, lents, coûteux, fragiles</b> (sommet de la pyramide).<br><br>
+<b>Exemple réel</b> : <b>Healthcare.gov (2013)</b> — chaque module marchait, mais <b>moins de 1 %</b> des utilisateurs arrivaient à s'inscrire.<br>
+<b>Outils</b> : Selenium, Cypress, <b>Playwright</b> (le plus utilisé). Lancé avec <b>pytest</b>, pas unittest.<br>
+Schéma Playwright : <code>page.goto()</code> → <b>locator</b> (<code>get_by_role</code>) + action (<code>.click()</code>, <code>.fill()</code>) → <b>assertion</b> <code>expect(...).to_be_visible()</code>. <code>--headed</code> pour voir, <b>codegen</b> pour générer.`,
+m:`<b>Healthcare.gov = SYSTÈME</b> (l'utilisateur n'arrive pas au bout du <i>parcours</i>).<br>Playwright en 3 temps : <b>GO → CLIC → EXPECT</b>. Pas de <code>expect</code> = le test <b>passe toujours</b> et ne vérifie rien.`},
+
+{c:'Les 3 tests',q:"Pyramide, mocks/stubs, autres tests, TDD, bisect",
+a:`<b>Pyramide</b> : beaucoup d'unitaires (rapides) → intégration → peu de système (lents, fragiles).<br>
+<b>Mock</b> = faux objet dont on <b>vérifie les interactions</b> (<code>assert_called_with</code>). <b>Stub</b> = <b>réponse prédéfinie</b> (<code>return_value</code>). But : ne pas dépendre d'une API externe et <b>simuler les pannes</b>.<br>
+<b>Autres</b> : Acceptation (utilisateurs finaux) · Robustesse (mode dégradé) · Performance (normal : CPU/RAM) · Montée en charge (×10 000 users).<br>
+<b>TDD</b> : <span style="color:#e8453c"><b>RED</b></span> (test qui échoue) → <span style="color:#12a36b"><b>GREEN</b></span> (code minimal) → <b>REFACTOR</b>.<br>
+<b>git bisect</b> : dichotomie, <b>O(log₂ n)</b> → 675 commits ≈ <b>10 étapes</b>. good/bad, <code>bisect run ./test.sh</code> (0 = good).`,
+m:`<b>Mock = Moyen (on vérifie l'appel) · Stub = Sortie (on fixe la réponse).</b><br>TDD : <b>feu rouge → feu vert → coup de balai</b>.<br>Robustesse = on <b>casse</b> ; Performance = tout va <b>bien</b> ; Charge = il y a <b>foule</b>.`},
+
+/* ============ DOCKER ============ */
+{c:'Docker',q:"Docker : image vs conteneur vs registre + VM",
+a:`<table><tr><th>Image</th><td>la <b>recette</b> en lecture seule, faite de <b>couches (layers)</b></td></tr>
+<tr><th>Conteneur</th><td>une <b>image instanciée</b> (volumes, ports, CPU/RAM)</td></tr>
+<tr><th>Registre</th><td>où on stocke les images : Docker Hub, ghcr.io, GitLab Registry</td></tr></table>
+<b>vs VM</b> : le conteneur tourne <b>directement sur le kernel de l'hôte</b> (pas d'OS invité ni d'hyperviseur) → plus léger, démarre vite, plus de services par serveur. La VM embarque un OS complet → lourde mais <b>mieux isolée</b>.<br>
+⚠️ Risque conteneur : <b>escalade de privilèges</b> jusqu'à l'OS hôte.<br>
+Histoire : LXC (2008) → Docker (2013) → <b>OCI</b> (2015) → Podman, containerd, Kubernetes.`,
+m:`<b>Image = la classe, conteneur = l'objet.</b> (Ou : recette / gâteau.)<br>Un seul mot à retenir pour le VM vs conteneur : <b>KERNEL partagé</b> — tout le reste en découle (léger + moins isolé).`},
+
+{c:'Docker',q:"docker run : les options qui tombent à l'examen",
+a:`<table><tr><td><code>--name</code></td><td>nomme le conteneur</td></tr>
+<tr><td><code>-it</code></td><td>interactif + terminal</td></tr>
+<tr><td><code>-d</code></td><td>détaché (arrière-plan)</td></tr>
+<tr><td><code>-e VAR=val</code></td><td>variable d'environnement</td></tr>
+<tr><td><code>-p [ip:]hôte:conteneur</code></td><td>publie un port</td></tr>
+<tr><td><code>--mount</code></td><td>volume / bind (<code>-v</code> déconseillé)</td></tr></table>
+<code>-p 127.0.0.1:5432:5432</code> → accessible <b>uniquement en local</b>.<br>
+<code>-p 80:8080</code> → port <b>80 de l'hôte</b> vers <b>8080 du conteneur</b>, sur <b>toutes les interfaces</b> ⚠️.<br>
+Autres : <code>docker ps -a</code> (tous, même arrêtés), <code>docker build -t nom:tag .</code>, <code>docker pull img:tag</code>.`,
+m:`<b>« l'Hôte d'abord, comme l'hôte reçoit d'abord » → hôte:conteneur.</b><br>Et : <b>pas d'IP devant = porte ouverte sur le monde</b>.`},
+
+{c:'Docker',q:"Persistance : volume vs bind mount",
+a:`<table><tr><th></th><th>Volume</th><th>Bind mount</th></tr>
+<tr><td>Syntaxe</td><td><code>--mount type=volume,target=/data</code></td><td><code>--mount type=bind,src=/hote,dst=/cont</code></td></tr>
+<tr><td>Principe</td><td>géré <b>entièrement par Docker</b></td><td>dossier <b>existant de l'hôte</b></td></tr>
+<tr><td>👍</td><td>persistance, partage, sauvegardes</td><td>accès direct aux fichiers</td></tr>
+<tr><td>👎</td><td>accès direct difficile</td><td>non géré par Docker</td></tr>
+<tr><td>Usage</td><td><code>/var/lib/postgresql</code></td><td><code>./src:/app</code> en dev</td></tr></table>
+⚠️ Tout ce qui est <b>dans</b> le conteneur disparaît à sa suppression (= à chaque mise à jour).`,
+m:`<b>Volume = coffre-fort de Docker · Bind = fenêtre sur ton disque.</b><br>BDD → volume. Code en dev → bind.`},
+
+{c:'Docker',q:"Dockerfile : instructions + bonnes pratiques",
+a:`<code>FROM</code> (base) · <code>LABEL</code> · <code>COPY</code> · <code>RUN</code> (<b>au build</b>, crée une couche) · <code>EXPOSE</code> (<b>documente</b> seulement !) · <code>VOLUME</code> · <code>CMD</code> (<b>au démarrage</b>) · <code>ENTRYPOINT</code> (script, la commande devient ses arguments) · <code>USER</code>.<br><br>
+<b>Bonnes pratiques :</b><ul>
+<li><b>Ordre des couches</b> : dépendances (<code>requirements.txt</code>) d'abord, <b>code à la fin</b> → cache réutilisé</li>
+<li><b>Un seul RUN</b> groupé + nettoyage (<code>apt-get clean && rm -rf /var/lib/apt/lists/*</code>) sinon les fichiers restent dans une couche</li>
+<li><code>.dockerignore</code> (au minimum <b>.git</b>) → réduit le contexte de build</li>
+<li><b>Multi-stage</b> : <code>FROM x AS builder</code> … <code>COPY --from=builder</code> → image finale minuscule, sans compilateur</li>
+<li>Image <code>-slim</code>, utilisateur <b>non root</b> (<code>USER app</code>)</li></ul>`,
+m:`<b>« Ce qui bouge le moins monte le plus haut »</b> (cache).<br><b>RUN = build, CMD = boot</b> → « RUN pendant la construction, CMD à l'allumage ».<br><b>EXPOSE ne fait que parler, -p agit.</b>`},
+
+{c:'Docker',q:"Shell form vs exec form, PID 1 et signaux",
+a:`Le processus lancé a le <b>PID 1</b> : c'est lui qui reçoit les <b>signaux</b> (SIGTERM au <code>docker stop</code>).<br><br>
+<b>Shell form</b> <code>CMD script.sh arg</code> → exécuté via <code>/bin/sh -c</code>, donc <b>sh a le PID 1</b> et <b>transmet mal les signaux</b> → arrêt brutal (SIGKILL). ❌<br>
+<b>Exec form</b> <code>CMD ["script.sh","arg"]</code> → le script a lui-même le PID 1, il doit gérer les signaux. ✅<br>
+⚠️ Chaque argument doit être <b>un élément séparé</b> du tableau : <code>CMD ["java","-jar","/App.jar"]</code>, jamais une seule chaîne.`,
+m:`<b>« Crochets = carré = correct. »</b> Sans crochets, c'est <code>sh</code> qui prend le PID 1 et <b>avale les signaux</b>.`},
+
+{c:'Docker',q:"Docker Compose : les clés à connaître",
+a:`<pre><code>services:
+  web:
+    image: …
+    ports: ["80:8000"]     # hôte:conteneur
+    depends_on: [db]       # ordre de démarrage
+    networks: [frontend, backend]
+  db:
+    restart: unless-stopped
+    healthcheck: {test: …, interval: 10s, timeout: 3s, retries: 3}</code></pre>
+<b>restart</b> : <code>no</code> (défaut) · <code>always</code> · <code>on-failure</code> (code ≠ 0) · <code>unless-stopped</code> (sauf arrêt manuel).<br>
+<b>networks</b> : un service sur <code>frontend</code> et un sur <code>backend</code> <b>ne peuvent pas se joindre</b> ; l'app présente sur les deux fait le lien.<br>
+<b>healthcheck</b> : check KO après <code>timeout</code>, conteneur <b>unhealthy</b> après <code>retries</code> échecs.`,
+m:`restart : <b>« jamais / toujours / si ça plante / sauf si c'est moi qui l'ai arrêté »</b>.<br>unhealthy = <b>retries</b> (le nombre), pas timeout (le délai d'un check).`},
+
+{c:'Docker',q:"Pourquoi écouter sur 0.0.0.0 dans un conteneur ?",
+a:`Dans le conteneur, <code>127.0.0.1</code> est la <b>loopback DU CONTENEUR</b>, pas celle de l'hôte.<br>
+Le trafic publié par <code>-p</code> est redirigé vers l'<b>interface réseau</b> du conteneur (eth0, réseau bridge).<br>
+Un serveur qui n'écoute que sur 127.0.0.1 <b>ne recevra jamais</b> ces requêtes → il faut écouter sur <b>0.0.0.0</b> (toutes les interfaces).<br><br>
+À ne pas confondre : côté <b>hôte</b>, <code>-p 127.0.0.1:…</code> est au contraire une <b>bonne</b> pratique (restreint l'accès).`,
+m:`<b>« Dedans : 0.0.0.0 (j'ouvre). Dehors : 127.0.0.1 (je ferme). »</b> Le même nombre, deux rôles opposés selon le côté du mur.`},
+
+/* ============ IaC ============ */
+{c:'IaC',q:"Infrastructure as Code : définition, avantages, déclaratif vs impératif",
+a:`<b>Avant</b> : infra configurée à la main (commandes, GUI) → non reproductible, erreurs, différences invisibles entre versions.<br>
+<b>IaC</b> : définir l'infrastructure <b>sous forme de code</b> → lisible, modifiable, automatisable, <b>reproductible</b> et <b>versionnable</b> (diffs, rollbacks avec Git, revue en PR).<br><br>
+<table><tr><th>Déclaratif</th><td>on décrit le <b>résultat attendu</b> (YAML/JSON) → <b>Docker Compose, Terraform, Kubernetes</b></td></tr>
+<tr><th>Impératif</th><td>on décrit <b>comment</b> y arriver (Shell, Python, Ruby)</td></tr></table>
+Outils : Chef, Puppet, Ansible, Terraform.`,
+m:`<b>Déclaratif = le menu au restaurant</b> (« je veux un steak ») · <b>Impératif = la recette</b> (« allume le feu, pose la viande… »).<br>Si c'est du <b>YAML</b>, c'est quasi toujours <b>déclaratif</b>.`},
+
+/* ============ CI/CD ============ */
+{c:'CI/CD',q:"CI, Livraison continue, Déploiement continu : LA distinction",
+a:`<table><tr><th>Intégration continue (CI)</th><td>Intégrer (merger) <b>aussi souvent que possible</b> + <b>build et tests automatiques à chaque intégration</b> → détecter l'erreur au plus tôt</td></tr>
+<tr><th>Livraison continue<br>(<b>Delivery</b>)</th><td>Chaque version livrée automatiquement sur un <b>environnement de test/staging</b> (QA, acceptation). <b>La mise en production reste une décision humaine</b></td></tr>
+<tr><th>Déploiement continu<br>(<b>Deployment</b>)</th><td>Chaque version déployée <b>automatiquement en production</b>, sans intervention humaine</td></tr></table>`,
+m:`<b>DeliveRy = Rampe de lancement (ça attend le feu vert). DeploYment = Yallah, en prod !</b><br>Le mot-clé qui distingue : <b>« décision humaine »</b>.`},
+
+{c:'CI/CD',q:"Les 5 avantages de la CI/CD",
+a:`<ul><li>Moins de temps pour <b>détecter et corriger</b> les erreurs</li>
+<li>Moins de temps pour <b>déployer</b> une nouvelle version</li>
+<li><b>Automatisation</b> des tâches répétitives et peu intéressantes</li>
+<li><b>Rapports automatiques</b> sur la cause des erreurs</li>
+<li>Possibilité de <b>rollback</b> en cas d'erreur</li></ul>
+⚠️ Piège de QCM : la CI/CD <b>ne supprime pas les bugs</b>. Elle améliore la <b>réaction</b> face à eux.`,
+m:`<b>D.D.A.R.R.</b> : Détecter, Déployer, Automatiser, Rapporter, Rollback.<br>Les 2 premiers sont des <b>temps réduits</b>, les 3 derniers des <b>capacités gagnées</b>.`},
+
+{c:'CI/CD',q:"Pipeline : définition, étapes, environnements, outils",
+a:`<b>Pipeline</b> = <b>enchaînement d'étapes</b> automatisées : <b>Code → Build → Test → Release → Deploy</b>.<br>
+<b>Outils</b> : <b>Jenkins</b> (historique), <b>GitHub Actions</b> et <b>GitLab CI</b> (intégrés), Travis, CircleCI.<br><br>
+<b>Environnements</b> : Développement (poste du dev) → Testing (tests auto) → <b>Staging</b> (<b>miroir le plus fidèle possible de la prod</b>, données prod anonymisées) → Production (clients).<br><br>
+<b>Que met-on dedans ? « Absolument tout »</b> : linting, formatage, compilation, tests, dépendances, qualité (SonarQube), failles de sécurité, documentation, images Docker, déploiement.`,
+m:`<b>Staging = le sosie de la prod.</b> Si on te demande « que doit être le staging ? » → le mot <b>miroir</b>.<br>Vocabulaire : GitHub = <code>on / jobs / runs-on / steps / uses / run / <b>needs</b> / secrets</code> · GitLab = <code>stages / script / <b>needs</b> / rules</code>.`},
+
+{c:'CI/CD',q:"GitHub Actions vs GitLab CI : lire un fichier",
+a:`<b>GitHub</b> (<code>.github/workflows/*.yml</code>) :
+<pre><code>on:
+  push: {branches: [main]}   # déclencheur
+jobs:
+  test:
+    runs-on: ubuntu-latest   # runner
+    steps:
+      - uses: actions/checkout@v5   # action toute faite
+      - run: npm test               # commande
+  deploy:
+    needs: test              # ⚠️ sinon ils tournent EN PARALLÈLE</code></pre>
+<b>GitLab</b> (<code>.gitlab-ci.yml</code>) : <code>stages: [test, deploy]</code> (ordre) ; chaque job a <code>stage</code>, <code>script</code>, <code>needs</code>, <code>rules</code> (<code>if: $CI_COMMIT_BRANCH == "main"</code>).`,
+m:`<b>Le réflexe de correction : « où est le needs ? »</b> Sans <code>needs</code>, deploy tourne en parallèle des tests → on publie même si les tests échouent. C'est l'erreur n°1 des exercices.`},
+
+/* ============ ROLLBACK / SÉCURITÉ ============ */
+{c:'Rollback & sécu',q:"Rollback : stratégies et difficultés",
+a:`<b>Principe</b> : les erreurs arrivent, on améliore la <b>réaction</b>.<br><br>
+<b>Stratégies :</b><ul>
+<li>Redéployer une <b>image Docker taguée par version</b> (jamais <code>latest</code> seul : il est écrasé !) ou un <b>artefact</b> de pipeline</li>
+<li><code>git revert</code> + le pipeline redéploie</li>
+<li><b>Blue/green</b> : <b>deux environnements de production identiques</b>, on déploie sur l'inactif puis on <b>bascule le trafic</b> → retour quasi instantané</li>
+<li><b>Automatiser</b> : définir des <b>métriques d'échec</b> + une <b>procédure</b> intégrée au pipeline</li></ul>
+<b>Difficultés</b> : <b>migrations de BDD</b> (difficiles à défaire), versions des dépendances, infrastructure de l'époque.`,
+m:`<b>Pas de tag de version = pas de rollback.</b> C'est la phrase à écrire.<br>Blue/green : <b>on ne redéploie pas, on rebascule un interrupteur.</b>`},
+
+{c:'Rollback & sécu',q:"Sécurité d'un pipeline CI/CD",
+a:`<b>① Secrets</b> : identifiants de déploiement, tokens d'API → <b>jamais en clair</b> dans le code ou les logs. On utilise les <b>secrets</b> de la plateforme (<code>secrets.GITHUB_TOKEN</code>, variables masquées GitLab).<br><br>
+<b>② Supply chain poisoning</b> (chaîne d'approvisionnement) : une dépendance compromise s'exécute dans le pipeline ou en prod.<br>
+<b>Exemple à citer : node-ipc (2022)</b> — paquet npm modifié pour <b>effacer les fichiers</b> des machines dont l'IP était en Russie/Biélorussie ; des <b>centaines de paquets</b> en dépendaient.<br><br>
+<b>Parades</b> : <b>épingler les versions</b>, auditer les dépendances, <b>limiter les droits des tokens</b>, scanner les images.`,
+m:`Deux risques, deux mots : <b>SECRETS</b> (ce qui fuit) et <b>SUPPLY CHAIN</b> (ce qui entre). Un exemple suffit : <b>node-ipc 2022</b>.`},
+
+/* ============ KUBERNETES ============ */
+{c:'Kubernetes',q:"Architecture d'un cluster K8s (schéma)",
+a:K8S_SVG+`<b>Control plane (cerveau)</b> : <b>apiserver</b> (porte d'entrée unique, tout passe par lui) · <b>etcd</b> (base clé-valeur = <b>tout l'état du cluster</b>) · <b>scheduler</b> (choisit le nœud de chaque Pod) · <b>controller-manager</b> (boucles de réconciliation).<br>
+<b>Workers</b> : <b>kubelet</b> (agent qui démarre/surveille les Pods) · <b>kube-proxy</b> (règles réseau des Services) · <b>container runtime</b> (containerd, OCI).<br>
+K8s est <b>déclaratif</b> : on décrit l'<b>état désiré</b>, les contrôleurs font converger l'état réel (boucle de réconciliation).`,
+m:`Control plane = <b>A.E.S.C.</b> : <b>A</b>piserver (l'accueil), <b>E</b>tcd (la mémoire), <b>S</b>cheduler (le placeur), <b>C</b>ontroller (le gardien).<br>Worker = <b>« Kubelet travaille, Proxy branche, Runtime fait tourner ».</b><br>Compose = <b>1 machine</b> · K8s = <b>un cluster</b> (HA, self-healing, scaling).`},
+
+{c:'Kubernetes',q:"Les objets K8s à connaître (autres que Pod/Deploy/Svc)",
+a:`<table><tr><td><b>ReplicaSet</b></td><td>maintient N copies d'un Pod (piloté par le Deployment)</td></tr>
+<tr><td><b>Ingress</b></td><td>routage HTTP(S) de l'extérieur vers les Services (domaine/chemin), TLS</td></tr>
+<tr><td><b>ConfigMap</b></td><td>configuration <b>non sensible</b> (env vars ou fichiers)</td></tr>
+<tr><td><b>Secret</b></td><td>⚠️ <b>encodé en base64, PAS chiffré</b> par défaut</td></tr>
+<tr><td><b>Namespace</b></td><td>découpage logique (équipes, environnements)</td></tr>
+<tr><td><b>StatefulSet</b></td><td>applications <b>avec état</b> (BDD) : identité + stockage stables</td></tr>
+<tr><td><b>DaemonSet</b></td><td><b>un Pod sur chaque nœud</b> (logs, monitoring)</td></tr>
+<tr><td><b>Job / CronJob</b></td><td>tâche ponctuelle / planifiée</td></tr></table>`,
+m:`<b>Secret K8s = base64 = PAS un chiffrement</b> (question piège garantie).<br><b>Daemon = partout</b> (un par nœud) · <b>Stateful = il se souvient</b> (BDD).`},
+
+{c:'Kubernetes',q:"Santé, ressources et statuts d'erreur",
+a:`<ul><li><b>livenessProbe</b> KO → le conteneur est <b>REDÉMARRÉ</b> (il est bloqué)</li>
+<li><b>readinessProbe</b> KO → le Pod est <b>RETIRÉ DU SERVICE</b> (plus de trafic), <b>pas</b> redémarré</li>
+<li><b>startupProbe</b> → laisse le temps à une app lente de démarrer</li>
+<li><b>requests</b> = réservé (sert au <b>scheduler</b> pour placer le Pod) · <b>limits</b> = plafond (dépassement mémoire → <b>OOMKilled</b>)</li>
+<li><b>HPA</b> : ajuste le nombre de réplicas selon le CPU</li></ul>
+<b>Erreurs</b> : <code>ImagePullBackOff</code> (image introuvable) · <code>CrashLoopBackOff</code> (démarre puis plante en boucle → <code>kubectl logs</code>) · <code>Pending</code> (pas plaçable) · <code>OOMKilled</code> (mémoire).<br>
+<b>kubectl</b> : <code>apply -f</code> · <code>get</code> · <code>describe</code> · <code>logs</code> · <code>scale</code> · <code>rollout status/undo</code>.`,
+m:`<b>LIVEness = il est VIVANT ? sinon on le RÉANIME (restart).<br>READYness = il est PRÊT ? sinon on l'écarte de la file (plus de trafic).</b><br>requests = <b>réservation</b>, limits = <b>limite</b>.`},
+
+/* ============ POD / DEPLOY / SVC ============ */
+{c:'Pod/Deploy/Svc',q:"Pod, Deployment, Service : rôles et lien (schéma)",
+a:PODSVC_SVG+`<b>Pod</b> : la <b>plus petite unité déployable</b>. 1+ conteneurs qui <b>partagent le réseau (même IP)</b> et des volumes. <b>Éphémère</b> : son IP change à chaque recréation.<br>
+<b>Deployment</b> : état désiré d'une app <b>sans état</b> (image, nb de <b>réplicas</b>). Gère des ReplicaSets → <b>rolling update</b> + <b>rollback</b> (<code>kubectl rollout undo</code>).<br>
+<b>Service</b> : <b>IP et nom DNS stables</b> devant un groupe de Pods + <b>répartition de charge</b>. Types : <b>ClusterIP</b> (interne, défaut) · <b>NodePort</b> (port sur chaque nœud) · <b>LoadBalancer</b> (LB du cloud).<br>
+🔗 <b>Le lien se fait par LABELS</b>, pas par nom : <code>selector.matchLabels</code> du Deployment <b>doit correspondre</b> aux labels du template, et le <code>selector</code> du Service cible ces mêmes labels.`,
+m:`<b>« Le Pod est mortel, le Service est éternel. »</b> C'est pour ça qu'on ne tape jamais l'IP d'un Pod.<br>Service types en montant vers l'extérieur : <b>Cluster</b>IP (dedans) → <b>Node</b>Port (sur les nœuds) → <b>LoadBalancer</b> (dehors).<br>Erreur n°1 des manifestes : <b>labels qui ne correspondent pas</b> (+ <code>targetPort</code> ≠ <code>containerPort</code>).`},
+
+/* ============ PV / PVC ============ */
+{c:'PV & PVC',q:"PersistentVolume (PV) et PersistentVolumeClaim (PVC)",
+a:PV_SVG+`<b>PV (PersistentVolume)</b> : la <b>ressource de stockage réelle</b> du cluster (disque, NFS, EBS…), provisionnée par l'admin ou dynamiquement via une <b>StorageClass</b>. C'est <b>l'offre</b>.<br>
+<b>PVC (PersistentVolumeClaim)</b> : la <b>DEMANDE</b> de stockage faite par un Pod (taille, mode d'accès). C'est <b>la demande</b>.<br>
+K8s <b>lie</b> (bind) le PVC à un PV compatible, puis le Pod monte le PVC comme volume.<br><br>
+<b>Pourquoi ?</b> Comme un conteneur, un Pod est <b>éphémère</b> : sans PV/PVC, les données disparaissent à sa recréation. Le PVC <b>survit au Pod</b>.<br>
+Modes d'accès : RWO (un nœud en écriture), ROX (lecture multiple), RWX (écriture multiple). Utilisé surtout avec les <b>StatefulSet</b> (BDD).`,
+m:`<b>PVC = le Client qui Commande · PV = le stock en réserve.</b><br>Analogie Docker : le PVC/PV est au Pod ce que le <b>volume</b> est au conteneur — « ça survit à la suppression ».`},
+
+/* ============ ANSIBLE ============ */
+{c:'Ansible',q:"Ansible : principe et vocabulaire",
+a:`Outil de <b>gestion de configuration</b> et d'automatisation (forme d'IaC) : installer des paquets, déployer des fichiers, gérer services et utilisateurs sur de nombreux serveurs.<br>
+<b>Agentless</b> : rien à installer sur les cibles, <b>SSH + Python</b> suffisent · modèle <b>push</b> · fichiers <b>YAML</b> versionnables.<br><br>
+<table><tr><td><b>Inventaire</b></td><td>liste des hôtes en <b>groupes</b> (<code>[webservers]</code>)</td></tr>
+<tr><td><b>Module</b></td><td>unité d'action : <code>apt</code>, <code>copy</code>, <code>template</code>, <code>service</code></td></tr>
+<tr><td><b>Task</b></td><td>appel d'un module avec ses paramètres</td></tr>
+<tr><td><b>Play</b></td><td>un groupe d'hôtes + une liste de tâches</td></tr>
+<tr><td><b>Playbook</b></td><td>fichier YAML contenant un ou plusieurs plays</td></tr>
+<tr><td><b>Handler</b></td><td>tâche exécutée <b>seulement si notifiée</b>, <b>une fois, en fin de play</b></td></tr>
+<tr><td><b>Role / Template / Vault / become</b></td><td>réutilisable / Jinja2 / chiffrement / sudo</td></tr></table>`,
+m:`Hiérarchie : <b>Module → Task → Play → Playbook</b> (du plus petit au plus grand).<br><b>Agentless = juste SSH.</b> (Puppet/Chef, eux, installent un agent = modèle <b>pull</b>.)<br>Handler = <b>le pompier : il ne sort que si on l'appelle, et une seule fois.</b>`},
+
+{c:'Ansible',q:"Idempotence (la notion clé) + erreurs classiques",
+a:`<b>Idempotent</b> = exécuter l'opération <b>une ou plusieurs fois donne le même état final</b>. Si la cible est déjà conforme, Ansible ne change rien (<code>ok</code> au lieu de <code>changed</code>) → on peut <b>relancer sans risque</b>.<br>
+Les modules sont idempotents (<code>apt: state=present</code>) ; <b><code>shell</code> et <code>command</code> ne le sont PAS</b> (toujours <code>changed</code>) → à éviter quand un module existe.<br><br>
+<b>Erreurs typiques d'un playbook :</b><ul>
+<li>pas de <code>become: true</code> → échec sur /etc et apt</li>
+<li><code>shell: apt-get install</code> au lieu du module <code>apt</code></li>
+<li>redémarrage à chaque exécution au lieu d'un <b>handler</b> avec <code>notify</code></li>
+<li>service non <code>enabled: true</code> au boot</li></ul>
+<code>ansible-playbook -i inv site.yml --check --diff</code> = simulation.`,
+m:`<b>Idempotent = « appuyer 10 fois sur le bouton d'ascenseur ne le fait pas venir 10 fois ».</b><br>Dans une correction de playbook, cherche toujours : <b>become ? module ou shell ? handler ?</b>`},
+
+/* ============ TERRAFORM ============ */
+{c:'Terraform',q:"Terraform vs Ansible : la comparaison attendue",
+a:`<table><tr><th></th><th>Terraform</th><th>Ansible</th></tr>
+<tr><td>Rôle</td><td><b>PROVISIONNER</b> l'infra (VM, réseaux, services cloud)</td><td><b>CONFIGURER</b> les machines existantes</td></tr>
+<tr><td>Approche</td><td>Déclaratif (HCL)</td><td>YAML, modules déclaratifs</td></tr>
+<tr><td>Mémoire</td><td>conserve un <b>fichier d'état (state)</b></td><td>pas d'état, agentless (SSH, push)</td></tr>
+<tr><td>Flux</td><td><code>plan</code> (calcule le diff) → <code>apply</code></td><td><code>ansible-playbook</code></td></tr></table>
+👉 Usage combiné typique : <b>Terraform crée les VM, puis Ansible les configure.</b><br>
+Puppet/Chef : configuration <b>avec agent</b> (modèle pull).<br>
+Avec conteneurs + K8s, on tend vers une <b>infrastructure immuable</b> : on <b>remplace</b> plutôt qu'on ne modifie.`,
+m:`<b>Terraform construit la maison, Ansible y installe les meubles.</b><br>Le mot qui n'appartient qu'à Terraform : <b>state</b> (+ <code>plan</code>/<code>apply</code>).`}
+];
+
+let order=CARDS.map((_,i)=>i), pos=0, shown=false, filter='Tous', done={};
+try{done=JSON.parse(localStorage.getItem('fc-devops')||'{}')}catch(e){done={}}
+const CATS=[...new Set(CARDS.map(c=>c.c))];
+const COL={'Workflows':'#e8a400','DORA':'#ff5d5d','Commandes Git':'#f46b1e','Les 3 tests':'#12a36b','Docker':'#1d8fe0','IaC':'#00a39a','CI/CD':'#7c5ce6','Rollback & sécu':'#e0479e','Kubernetes':'#3866e0','Pod/Deploy/Svc':'#2f8f5b','PV & PVC':'#b07b12','Ansible':'#d6304f','Terraform':'#7b4ae0'};
+function save(){try{localStorage.setItem('fc-devops',JSON.stringify(done))}catch(e){}}
+
+function chips(){
+  const h=['Tous',...CATS].map(c=>`<button class="chip ${filter===c?'on':''}" style="--c:${COL[c]||'#ff5d5d'}" onclick="setFilter('${c.replace(/'/g,"\\'")}')">${c}${c==='Tous'?' ('+CARDS.length+')':''}</button>`).join('');
+  document.getElementById('chips').innerHTML=h;
+}
+function setFilter(c){filter=c;build();chips()}
+function build(){
+  order=CARDS.map((_,i)=>i).filter(i=>filter==='Tous'||CARDS[i].c===filter);
+  pos=0;shown=false;render();
+}
+function render(){
+  const el=document.getElementById('card');
+  if(!order.length){el.innerHTML='<p>Aucune carte ici. 🎉</p>';document.getElementById('count').textContent='';return}
+  const c=CARDS[order[pos]],col=COL[c.c]||'#ff5d5d';
+  el.style.setProperty('--c',col);
+  el.innerHTML=`<span class="tag">${c.c}</span>${done[order[pos]]===1?'<span style="float:right;font-size:20px">✅</span>':done[order[pos]]===0?'<span style="float:right;font-size:20px">🔁</span>':''}
+  <p class="q">${c.q}</p>`+
+  (shown?`<div class="a">${c.a}</div>`+(c.m?`<div class="mem">🧠 <b>Mémo :</b> ${c.m}</div>`:''):`<div class="hint">👆 Réponds dans ta tête, puis clique pour vérifier.</div>`);
+  document.getElementById('count').textContent=`Carte ${pos+1} / ${order.length}`;
+  const ok=order.filter(i=>done[i]===1).length;
+  document.getElementById('prog').style.width=(order.length?100*ok/order.length:0)+'%';
+}
+function flip(e){if(e)e.stopPropagation();shown=!shown;render()}
+function next(e){if(e)e.stopPropagation();pos=(pos+1)%order.length;shown=false;render()}
+function prev(e){if(e)e.stopPropagation();pos=(pos-1+order.length)%order.length;shown=false;render()}
+function mark(v,e){if(e)e.stopPropagation();done[order[pos]]=v;save();next()}
+function shuffleAll(){for(let i=order.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}pos=0;shown=false;render()}
+function onlyBad(){const b=CARDS.map((_,i)=>i).filter(i=>done[i]===0);if(!b.length){alert('Aucune carte marquée « à revoir ».');return}order=b;pos=0;shown=false;filter='Tous';chips();render()}
+function reset(){done={};save();build()}
+document.addEventListener('keydown',e=>{
+  if(e.key===' '){e.preventDefault();flip()}
+  else if(e.key==='ArrowRight')next();else if(e.key==='ArrowLeft')prev();
+  else if(e.key==='1')mark(1);else if(e.key==='2')mark(0);
+});
+chips();build();
+</script>
+</body>
+</html>

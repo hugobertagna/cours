@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sécurité offensive des systèmes — Fiche de révision (Cours 1 &amp; 2)</title>
+<style>
+:root{
+  --bg:#0f1115; --panel:#161a21; --panel2:#1c2129; --line:#2a313c;
+  --txt:#e6e9ee; --dim:#9aa4b2; --accent:#ff8a3d; --accent2:#4ea1ff;
+  --ok:#3ecf8e; --ko:#ff5f6d; --warn:#ffcc55;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);
+ font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 90px}
+header.hero{padding:46px 20px 34px;border-bottom:1px solid var(--line);
+ background:linear-gradient(160deg,#1a1f28,#0f1115);}
+header.hero .wrap{padding-bottom:0}
+h1{margin:0 0 6px;font-size:30px;letter-spacing:-.4px}
+.sub{color:var(--dim);font-size:15px}
+.badges{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--panel2);border:1px solid var(--line);border-radius:999px;
+ padding:4px 12px;font-size:12.5px;color:var(--dim)}
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(15,17,21,.93);
+ backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0}
+nav.toc .wrap{padding-bottom:0;display:flex;gap:6px;flex-wrap:wrap}
+nav.toc a{color:var(--dim);text-decoration:none;font-size:13px;padding:5px 11px;
+ border-radius:7px;border:1px solid transparent}
+nav.toc a:hover{color:var(--txt);background:var(--panel2);border-color:var(--line)}
+h2{margin:52px 0 4px;font-size:23px;letter-spacing:-.3px;padding-bottom:10px;
+ border-bottom:2px solid var(--accent)}
+h2 .n{color:var(--accent);font-weight:800;margin-right:8px}
+h3{margin:30px 0 8px;font-size:18px;color:#fff}
+h3::before{content:"▸ ";color:var(--accent2)}
+h4{margin:18px 0 6px;font-size:15.5px;color:var(--accent2)}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 0;padding-left:22px}
+li{margin:4px 0}
+code{background:#242a33;border:1px solid var(--line);padding:1px 6px;border-radius:5px;
+ font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:#ffd9a8}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+ padding:16px 18px;margin:14px 0}
+.card.def{border-left:4px solid var(--accent2)}
+.card.key{border-left:4px solid var(--accent);background:var(--panel2)}
+.card.warnb{border-left:4px solid var(--warn)}
+.card h4:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel2);color:#fff;font-weight:600}
+tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+.tag{display:inline-block;background:#242a33;border:1px solid var(--line);
+ border-radius:6px;padding:2px 8px;font-size:12.5px;margin:2px 3px 2px 0}
+.tag.ok{border-color:#2f6b52;color:var(--ok)}
+.tag.ko{border-color:#6b2f35;color:var(--ko)}
+.scale{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.scale span{flex:1;min-width:92px;text-align:center;padding:7px 4px;border-radius:7px;
+ font-size:12.5px;border:1px solid var(--line);background:var(--panel2)}
+.mnemo{color:var(--warn);font-weight:600}
+details.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+ margin:10px 0;padding:0}
+details.q>summary{cursor:pointer;padding:13px 16px;font-weight:600;list-style:none;
+ display:flex;gap:10px;align-items:flex-start}
+details.q>summary::-webkit-details-marker{display:none}
+details.q>summary::before{content:"?";flex:0 0 22px;height:22px;border-radius:50%;
+ background:var(--accent2);color:#06101d;font-size:13px;font-weight:800;
+ display:grid;place-items:center;margin-top:1px}
+details.q[open]>summary{border-bottom:1px solid var(--line);color:var(--accent)}
+details.q .ans{padding:13px 16px 16px;color:#dde3ea}
+details.q .ans ul{margin-top:4px}
+.qcm-item{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+ padding:14px 16px;margin:12px 0}
+.qcm-item .qtxt{font-weight:600;margin-bottom:10px}
+.qcm-item .qtxt .num{color:var(--accent);margin-right:6px}
+.opt{display:block;width:100%;text-align:left;background:var(--panel2);
+ border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;
+ margin:6px 0;cursor:pointer;font:inherit;font-size:14.6px;transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--accent2)}
+.opt:disabled{cursor:default}
+.opt.good{border-color:var(--ok);background:rgba(62,207,142,.13);color:#bdf2d9}
+.opt.bad{border-color:var(--ko);background:rgba(255,95,109,.12);color:#ffc9cd}
+.expl{display:none;margin-top:9px;padding:10px 12px;border-radius:8px;
+ background:#12171e;border:1px solid var(--line);font-size:14px;color:var(--dim)}
+.expl.show{display:block}
+.expl b{color:var(--ok)}
+.scorebar{position:sticky;top:46px;z-index:15;background:var(--panel2);
+ border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:16px 0;
+ display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.scorebar b{color:var(--accent);font-size:17px}
+.btn{background:var(--accent);color:#1a0f05;border:0;border-radius:8px;
+ padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;font-size:13.5px}
+.btn.alt{background:var(--panel);color:var(--txt);border:1px solid var(--line)}
+.note{color:var(--dim);font-size:13.5px;font-style:italic}
+.chain{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.chain .b{background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+ padding:8px 12px;font-size:13.5px}
+.chain .ar{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps li{counter-increment:s;position:relative;padding-left:38px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;
+ border-radius:50%;background:var(--accent);color:#1a0f05;font-weight:800;font-size:13.5px;
+ display:grid;place-items:center}
+footer{color:var(--dim);font-size:13px;text-align:center;padding:30px 20px;
+ border-top:1px solid var(--line);margin-top:50px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:50;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#0b0b10;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)">← Tous les cours</a>
+<header class="hero"><div class="wrap">
+  <h1>Sécurité offensive des systèmes — Fiche de révision</h1>
+  <div class="sub">Cours 1 : Notions fondamentales et approches méthodologiques &nbsp;•&nbsp; Cours 2 : Deep dive into system security — 4ICS</div>
+  <div class="badges">
+    <span class="badge">Partiel théorie 70 % · ~20 questions ouvertes · 1 h</span>
+    <span class="badge">Partiel pratique 30 % · CTF 2 h + rapport</span>
+    <span class="badge">Compétences techniques ET rédactionnelles évaluées</span>
+  </div>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#c1">Cours 1</a>
+  <a href="#vuln">Vulnérabilités</a>
+  <a href="#ptes">PTES</a>
+  <a href="#c2">Cours 2</a>
+  <a href="#linux">Linux</a>
+  <a href="#docker">Docker</a>
+  <a href="#ad">Active Directory</a>
+  <a href="#reco">Recommandations</a>
+  <a href="#voc">Vocabulaire</a>
+  <a href="#ouvertes">Questions ouvertes</a>
+  <a href="#qcm">QCM</a>
+</div></nav>
+
+<div class="wrap">
+<h2 id="c1"><span class="n">I.</span> Cours 1 — Notions fondamentales</h2>
+
+<h3>Profils / familles d'attaquants</h3>
+<div class="card key">
+<ul>
+  <li><b>Cybercriminels</b> — motivation financière</li>
+  <li><b>Hacktivistes</b> — motivation idéologique / militante</li>
+  <li><b>Hackers étatiques</b> — espionnage, sabotage, intérêt d'un État</li>
+  <li><b>Hackers « just for fun »</b> — défi, curiosité, réputation</li>
+  <li><b>Salariés ou fonctionnaires mal intentionnés</b> — menace interne</li>
+</ul>
+</div>
+
+<h4>Types de menaces (référentiel ANSSI)</h4>
+<table>
+<tr><th>Type de menace</th><th>Qui / quoi</th></tr>
+<tr><td><b>Menaces stratégiques</b></td><td>États, institutions, administrations — espionnage et sabotage de haut niveau</td></tr>
+<tr><td><b>Menaces systémiques</b></td><td>Cybercriminalité organisée, attaques de masse touchant tout un écosystème</td></tr>
+<tr><td><b>Menaces hacktivistes ou isolées</b></td><td>Militants, petits groupes, individus isolés</td></tr>
+</table>
+
+<h3>Test d'intrusion (TI / pentest)</h3>
+<div class="card def">
+<p><b>Définition :</b> se placer dans la peau d'un attaquant afin d'<b>évaluer le niveau de sécurité</b> de tout ou partie d'un SI, de la façon la plus <b>exhaustive</b> possible.</p>
+<p><b>Objectifs :</b></p>
+<ul>
+  <li>Évaluer le niveau de sécurité du SI en étant le plus exhaustif possible</li>
+  <li>Exploiter ou non la ou les vulnérabilités <b>selon le contexte</b></li>
+  <li>Rédiger un rapport (50 à 100 pages)</li>
+  <li>Animer une restitution « managériale » au client</li>
+</ul>
+</div>
+<div class="card warnb">
+<p><b>Deux pièges classiques d'examen :</b></p>
+<ul>
+  <li>Un <b>pentest n'est pas un CTF</b> : le CTF est une <b>compétition</b> et un moyen de se former ; le pentest est une <b>mission professionnelle</b> avec des objectifs précis.</li>
+  <li>Un <b>scan de vulnérabilités n'est pas un test d'intrusion</b> : ce n'est qu'<b>une phase</b> du TI.</li>
+</ul>
+</div>
+
+<h3>Les 3 approches de test</h3>
+<table>
+<tr><th>Approche</th><th>Informations fournies</th><th>Exemples</th></tr>
+<tr><td><b>White box</b><br>(boîte blanche)</td><td>Toutes les informations</td><td>Schéma d'architecture, comptes utilisateurs, code source</td></tr>
+<tr><td><b>Grey box</b><br>(boîte grise)</td><td>Quelques informations</td><td>Nombre limité d'infos : comptes pour passer l'étape d'authentification</td></tr>
+<tr><td><b>Black box</b><br>(boîte noire)</td><td>Aucune information</td><td>Liste d'IP, noms de domaine, nom de l'entreprise</td></tr>
+</table>
+<p class="note">Domaine d'étude du cours : <b>grey box et black box</b>.</p>
+
+<h3>Les différents types de tests d'intrusion</h3>
+<div class="grid2">
+<div class="card">
+<h4>Pentest externe</h4>
+<ul><li>Sites web, API, serveurs SMTP, FTP…</li>
+<li>Applicatif lourd (App Java, C#…)</li>
+<li>Cloud (Entra ID…)</li></ul>
+</div>
+<div class="card">
+<h4>Pentest interne</h4>
+<ul><li>Réseau bureautique standard — environnement Microsoft Active Directory</li>
+<li>Réseau Wi-Fi, Bluetooth…</li>
+<li>Application lourde</li>
+<li>Réseaux industriels (transports, agroalimentaire, sidérurgie)</li></ul>
+</div>
+</div>
+<div class="card">
+<ul>
+  <li><b>Social Engineering (SE)</b> : phishing (mail), vishing (voix/téléphone), smishing (SMS), quishing (QR code), intrusion physique</li>
+  <li><b>Red Team</b> : scénario réaliste d'attaque</li>
+  <li><b>Purple Team</b> : coopération entre Blue Team et Red Team</li>
+  <li><b>Autres</b> : audit d'architecture (logiciel, réseau, organisationnel), audit de code, audit « à la demande »</li>
+</ul>
+</div>
+
+<h3>L'auditeur / pentester</h3>
+<div class="card def">
+<p><b>Définition :</b> personne chargée d'évaluer le niveau de sécurité d'un SI afin d'<b>identifier des vulnérabilités</b> et de <b>promulguer les recommandations associées</b>.</p>
+<p><b>Les 6 qualités :</b></p>
+<span class="tag">Compétent</span><span class="tag">Déontologie (impartialité, conscience pro.)</span><span class="tag">Méthodique</span><span class="tag">Discret</span><span class="tag">Compétences rédactionnelles</span><span class="tag">Communicatif</span>
+</div>
+
+<h2 id="vuln"><span class="n">II.</span> Vulnérabilités : définir et caractériser</h2>
+
+<h3>Qu'est-ce qu'une vulnérabilité ?</h3>
+<div class="card key">
+<ol>
+  <li>Une <b>configuration trop permissive</b> (mauvaise configuration)</li>
+  <li>Un <b>défaut de mise à jour</b> du système ou de l'application</li>
+  <li>Un <b>défaut de conception</b> ou de logique « métier »</li>
+  <li>Un <b>bogue</b> (éventuellement avec une race condition)</li>
+</ol>
+</div>
+
+<h3>Vulnérabilités chaînées / liées</h3>
+<p>Une vulnérabilité en permet une autre : l'enchaînement produit un impact bien supérieur à la somme des parties. Exemples du cours :</p>
+<div class="chain">
+  <span class="b">Fuite d'information technique<br><span class="note">bannière vsftpd 2.3.4</span></span><span class="ar">→</span>
+  <span class="b">Service obsolète impacté par une vulnérabilité publique<br><span class="note">recherche CVE + exploit</span></span>
+</div>
+<div class="chain">
+  <span class="b">Directory Listing<br><span class="note">indexation des dossiers sans contrôle d'accès</span></span><span class="ar">→</span>
+  <span class="b">Accès public à des fichiers sensibles<br><span class="note">/data/admin/files · COMPTA_XXX_2020.zip</span></span>
+</div>
+<p>Autres exemples vus en cours (environnement Active Directory) :</p>
+<ul>
+  <li><b>Énumération anonyme des objets de l'AD (LDAP)</b> → lister utilisateurs, groupes, ordinateurs sans être authentifié</li>
+  <li><b>Descriptions d'utilisateurs contenant des données sensibles</b> (mots de passe) → rejeu des mots de passe sur d'autres comptes</li>
+</ul>
+
+<h3>Les 2 grandes familles de vulnérabilités</h3>
+<table>
+<tr><th></th><th>Vulnérabilité « technique »</th><th>Vulnérabilité « métier »</th></tr>
+<tr><td><b>Nature</b></td><td>Faille ou faiblesse dans un composant : logiciel, système, protocole</td><td>Lacune dans les procédures ou la gestion des données « business »</td></tr>
+<tr><td><b>Origine</b></td><td>Développement (mauvaise conception, obsolescence du code) et configurations</td><td>Défaut de contrôle des processus métier</td></tr>
+<tr><td><b>Exemple</b></td><td>Directory Listing</td><td>Acheter une paire de baskets au prix d'une paire de chaussettes ; accès public à des fichiers sensibles</td></tr>
+<tr><td><b>Niveau de l'attaquant</b></td><td>Qualifications avancées en informatique</td><td>Niveau de connaissances informatiques moindre</td></tr>
+</table>
+
+<h3>Caractérisation d'une vulnérabilité (méthode ANSSI)</h3>
+<p>But : établir un <b>niveau global de criticité</b> tout en proposant des recommandations. Échelle de criticité :</p>
+<div class="scale"><span>Information</span><span>Mineur</span><span>Modéré</span><span>Majeur</span><span>Critique</span></div>
+<p><b>Les 3 étapes :</b></p>
+<ol class="steps">
+  <li><b>Identifier</b> — ex. « le serveur x.x.x.x utilise HTTP » → transport de données non sécurisé</li>
+  <li><b>Déterminer</b> — selon l'environnement technique : la probabilité d'exploitation et les impacts potentiels</li>
+  <li><b>Conseiller</b> — recommandations techniques et organisationnelles</li>
+</ol>
+
+<h4>Modèle simplifié de fiche de vulnérabilité (à savoir par cœur)</h4>
+<table>
+<tr><th>Rubrique</th><th>Valeurs possibles</th></tr>
+<tr><td><b>Périmètre</b></td><td>Serveur x.x.x.x</td></tr>
+<tr><td><b>Description</b></td><td>Explication de l'état constaté</td></tr>
+<tr><td><b>Probabilité d'exploitation globale</b></td><td>Invraisemblable · Improbable · Possible · Probable · Quasi certaine</td></tr>
+<tr><td>↳ Condition d'exploitation</td><td>Utilisateur anonyme · Utilisateur authentifié : standard, tech, admin</td></tr>
+<tr><td>↳ Facilité technique d'exploitation</td><td>0 · 1 · 2 · 3 · 4</td></tr>
+<tr><td>↳ Facilité de découverte</td><td>0 · 1 · 2 · 3 · 4</td></tr>
+<tr><td><b>Impact global</b></td><td>Négligeable · Mineur · Modéré · Majeur · Critique</td></tr>
+<tr><td>↳ Impact technique = <b>menaces</b></td><td>Disponibilité · Intégrité · Confidentialité · Traçabilité</td></tr>
+<tr><td>↳ Impact métier = <b>risques</b></td><td>Image de marque · Financier · Violation de la vie privée · Non-conformité</td></tr>
+<tr><td><b>Recommandations</b> — Priorité</td><td>Long · Moyen · Court · Très court terme</td></tr>
+<tr><td>↳ Responsable des corrections</td><td>Développement · Système · Réseau · Sécurité</td></tr>
+<tr><td>↳ Difficulté</td><td>Triviale · Moyenne · Complexe · Très complexe</td></tr>
+</table>
+
+<h4>Menaces (impacts techniques) vs Risques (impacts métier)</h4>
+<div class="grid2">
+<div class="card def">
+<h4>Menaces = impacts techniques <span class="mnemo">(D.I.C.T.)</span></h4>
+<ul>
+<li><b>Disponibilité</b> : arrêt de services, suppression de ressources</li>
+<li><b>Intégrité</b> : modification ou corruption de données</li>
+<li><b>Confidentialité</b> : exfiltration de données sensibles</li>
+<li><b>Traçabilité</b> : désactivation ou falsification des logs</li>
+</ul>
+</div>
+<div class="card def">
+<h4>Risques = impacts métier</h4>
+<ul>
+<li><b>Image de marque</b> : atteinte à la réputation et à la confiance des clients</li>
+<li><b>Financier</b> : pertes économiques directes et coûts de remédiation</li>
+<li><b>Violation de la vie privée</b> : exposition de données à caractère personnel</li>
+<li><b>Non-conformité</b> : amendes ou restrictions pour non-respect des réglementations</li>
+</ul>
+</div>
+</div>
+
+<h4>Les 2 corrections de fiche vues en cours</h4>
+<table>
+<tr><th></th><th>Directory Listing</th><th>Accès public à des fichiers sensibles</th></tr>
+<tr><td>Probabilité d'exploitation</td><td>Possible</td><td>Quasi certaine</td></tr>
+<tr><td>Impact technique</td><td>Confidentialité</td><td>Confidentialité</td></tr>
+<tr><td>Impact métier</td><td>Défaut de conformité</td><td>Image de marque, financier, violation de la vie privée, défaut de conformité</td></tr>
+<tr><td>Criticité globale</td><td><b>Modérée</b></td><td><b>Critique</b></td></tr>
+<tr><td>Recommandation</td><td>Interdire ou imposer un contrôle d'accès à la consultation des répertoires du service web</td><td>Supprimer le fichier et vérifier si d'autres documents sont concernés</td></tr>
+<tr><td>Priorité / responsable / difficulté</td><td>Moyen terme · Système · Triviale</td><td>Urgent · Sécurité · Moyenne</td></tr>
+</table>
+
+<h3>CVSS — Common Vulnerability Scoring System</h3>
+<div class="card def">
+<ul>
+<li>Standard international « américain » pour évaluer la <b>gravité</b> des vulnérabilités — CVE, mais pas que</li>
+<li>Permet aux organisations de <b>prioriser</b> la correction des failles</li>
+<li>Fournit un score <b>objectif et reproductible</b></li>
+<li>Score de <b>0 à 10</b>, où 10 = vulnérabilité critique</li>
+<li>3 métriques principales :
+  <ul>
+   <li><b>Base</b> : caractéristiques intrinsèques (complexité d'exploitation, impact sur C/I/D)</li>
+   <li><b>Temporelle</b> : évolution du risque selon les correctifs et la disponibilité des exploits</li>
+   <li><b>Environnementale</b> : impact spécifique au contexte de l'organisation</li>
+  </ul>
+</li>
+</ul>
+<p class="note">Exemple de vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N</code> (Directory Listing)</p>
+</div>
+
+<h4>Les 5 limites du CVSS (« c'est bien… MAIS »)</h4>
+<table>
+<tr><th>Problème</th><th>Explication</th><th>Conséquence</th></tr>
+<tr><td>Focalisation sur la vulnérabilité elle-même</td><td>Mesure la gravité technique sans tenir compte de la probabilité d'exploitation</td><td>Peut sur- ou sous-évaluer la menace du point de vue de l'auditeur</td></tr>
+<tr><td>Pas de prise en compte de la kill chain</td><td>Chaque vulnérabilité est évaluée isolément alors qu'un attaquant les combine</td><td>Plusieurs failles de score moyen deviennent critiques si elles sont chaînées</td></tr>
+<tr><td>Pas de contexte métier</td><td>Ne tient pas compte de l'importance du système : un serveur AD ≠ une machine de test</td><td>Décisions de gestion du risque déconnectées de l'impact business</td></tr>
+<tr><td>Effet de surconfiance</td><td>Certaines équipes se fient uniquement au CVSS</td><td>Risque d'ignorer des failles « moyennes » activement exploitées <i>in the wild</i></td></tr>
+<tr><td>Complexité d'évaluation</td><td>Plusieurs jeux de métriques mais souvent seul le score de Base est publié</td><td>Le score par défaut devient la référence, au détriment de la pertinence</td></tr>
+</table>
+<h2 id="ptes"><span class="n">III.</span> Méthodologie PTES — les 7 phases</h2>
+<p class="note">Autres méthodologies existantes : <b>OSSTMM, OWASP Testing Guide, ISSAF, NIST SP 800-115, CREST</b>.</p>
+
+<ol class="steps">
+<li><b>Pre-engagement</b>
+  <ul>
+   <li>Phase commerciale : discuter avec le client, comprendre ses attentes, son budget</li>
+   <li>Contrat conclu = convention de service, puis rédaction d'un <b>mandat d'audit</b> contenant a minima :
+     <ul>
+      <li>Périmètre (adresses IP, DNS…) — <i>« un périmètre, ça se respecte ! »</i></li>
+      <li>Tranches horaires des tests</li>
+      <li>IP publiques autorisées pour mener les tests</li>
+      <li>Contact technique : DSI, RSSI, SysAdmin</li>
+      <li>Signature du commanditaire de l'audit et du prestataire d'hébergement s'il existe</li>
+     </ul>
+   </li>
+  </ul>
+</li>
+<li><b>Intelligence gathering</b> — recueillir des données publiquement accessibles
+  <ul>
+   <li><b>Approche passive</b> : recherche en source ouverte (OSINT), inspection du site (quel serveur web, quels frameworks)</li>
+   <li><b>Approche active</b> : scanners de ports et services, scan de répertoires, fuzzing</li>
+  </ul>
+</li>
+<li><b>Threat modeling</b> — traiter les informations récoltées pour déterminer la <b>valeur de chaque cible</b> et modéliser les impacts de chaque menace. On formule des hypothèses (fuite d'info via bannière, pas de protection contre les attaques automatisées, mots de passe par défaut, une CVE…) qui devront toutes être <b>confirmées ou infirmées</b>.</li>
+<li><b>Vulnerability analysis</b> — étude des failles pour identifier des vecteurs d'attaque plausibles</li>
+<li><b>Exploitation</b> — tenter de tirer parti d'une faille <b>sans altérer l'intégrité</b> de la ressource visée</li>
+<li><b>Post-exploitation</b> — intervient après une exploitation réussie</li>
+<li><b>Reporting</b></li>
+</ol>
+
+<h4>Phase 4 — Les 3 modes d'analyse de vulnérabilités</h4>
+<table>
+<tr><th></th><th>Automatique</th><th>Semi-automatique</th><th>Manuel</th></tr>
+<tr><td><b>Outils</b></td><td>Nessus, OpenVAS</td><td>Metasploit, Nmap, NetExec</td><td>Ses doigts, son clavier, sa tête</td></tr>
+<tr><td><b>+</b></td><td>Permet de dégrossir les grands périmètres (100 IP…)</td><td>Retourne moins de faux positifs</td><td>Plus précis, notamment pour la logique métier d'une application</td></tr>
+<tr><td><b>−</b></td><td>Beaucoup de faux positifs</td><td>Certains outils ne sont pas à jour, la détection peut être biaisée</td><td>Lent ; beaucoup d'efforts pour parfois aucun résultat probant</td></tr>
+</table>
+<div class="card warnb">
+<b>Attention lors des scans :</b>
+<ul>
+<li><b>Portée</b> du scan : respecter scrupuleusement le périmètre (pas de scan sur un CIDR trop large)</li>
+<li><b>Intensité</b> du scan : risque de surcharge de la bande passante, de DoS de certains serveurs</li>
+</ul>
+</div>
+
+<h4>Phase 5 — Exploitation : à faire / à bannir</h4>
+<div class="grid2">
+<div class="card">
+<h4>Démarche</h4>
+<ul><li>Rechercher des exploits publics puis les <b>étudier</b> (revue du code source)</li>
+<li>Calquer leur mise en œuvre sur le périmètre</li></ul>
+</div>
+<div class="card">
+<h4>Comportements à bannir</h4>
+<ul><li>Utiliser des exploits non reconnus par la communauté</li>
+<li>Ne pas prévenir le client avant d'exploiter des vulns jugées à risque (BOF, DoS)</li>
+<li>Ne pas prévenir le client si un test se passe mal (down temporaire d'un serveur)</li></ul>
+</div>
+</div>
+
+<h4>Phase 6 — Post-exploitation : les 5 actions</h4>
+<ul>
+<li>Trouver un chemin d'<b>élévation de privilèges</b> : utilisateur standard → administrateur</li>
+<li>Tenter de <b>dérober les identifiants</b> d'autres comptes (password spraying, brute force)</li>
+<li>Assurer le <b>maintien de la connexion</b> en déposant une backdoor — <b>à supprimer après l'audit</b></li>
+<li>Déterminer les <b>informations sensibles</b> qui ont le plus de valeur</li>
+<li>Récolter des <b>informations connexes</b> sur le réseau (documentations)</li>
+</ul>
+
+<h4>Phase 7 — Reporting</h4>
+<div class="grid2">
+<div class="card">
+<h4>Partie managériale</h4>
+<p>Synthèse des vulnérabilités les plus graves, expliquée clairement aux <b>DSI / RSSI / DG</b>, sans détails trop techniques.</p>
+</div>
+<div class="card">
+<h4>Partie technique</h4>
+<p>Explication détaillée des actions menées pour <b>chaque actif non conforme à l'état de l'art</b>.</p>
+</div>
+</div>
+<p><b>Structure type d'un rapport :</b></p>
+<ol>
+<li><b>Introduction</b> : rappel du contexte, des acteurs, du périmètre et des conditions de tests</li>
+<li><b>Partie managériale</b> : conclusion (synthèse, points négatifs / positifs) puis plan d'actions (priorisation des vulnérabilités à traiter)</li>
+<li><b>Partie technique</b> : services actifs, présentation de chaque vulnérabilité (fiche vuln), scénario d'intrusion</li>
+<li><b>Annexes</b></li>
+</ol>
+
+<h3>Environnement de pentesting</h3>
+<table>
+<tr><th></th><th>Kali Linux</th><th>Exegol</th></tr>
+<tr><td><b>Nature</b></td><td>Distribution Linux spécialisée très populaire</td><td>Environnement de pentesting <b>conteneurisé</b> avec des outils pré-packagés</td></tr>
+<tr><td><b>+</b></td><td>MAJ très fréquentes, plus de 600 outils dédiés, GUI agréable</td><td>Fini les conflits de dépendances, tous les must-have tools sont pré-packagés</td></tr>
+<tr><td><b>−</b></td><td>Outils parfois non à jour, voire inutilisables en l'état</td><td>Très lourd : une image community fait plus de 50 Go — à réserver si on maîtrise Docker</td></tr>
+</table>
+
+<h3>Conseils pratiques et synthèse du cours 1</h3>
+<div class="card">
+<h4>« Open your mind » — mais discernement</h4>
+<p>Avant d'utiliser un outil ou un PoC trouvé sur le web, se demander : effets de bord ? Est-il maintenu ? Source fiable (chercheur, pentester, team CTF… ou script kiddie) ? Faire un tour du code et des issues GitHub. <b>On n'installe/exécute pas n'importe quoi.</b></p>
+</div>
+<div class="card">
+<h4>Starter pack du pentester</h4>
+<ul>
+<li>Laptop sous Debian, Ubuntu, ArchLinux ou Fedora</li>
+<li>Clés USB : une pour le transfert de données (à wiper après chaque mission), une version portable de Kali/Ubuntu/Windows</li>
+<li>SSD externe avec deux partitions, par exemple 850 Go chiffrés et 100 Go non chiffrés</li>
+<li>Gestionnaire de mots de passe dédié : KeePassXC, Bitwarden, LastPass</li>
+<li>Bonne maîtrise de Docker</li>
+</ul>
+</div>
+<div class="card key">
+<h4>Synthèse</h4>
+<ul>
+<li>Le test d'intrusion est un moyen de <b>simuler</b> une attaque informatique</li>
+<li>Caractériser une vuln permet de mieux comprendre sa <b>probabilité d'exploitation</b> et ses <b>impacts</b></li>
+<li>Suivre une <b>méthodologie</b> pour structurer ses tests (PTES)</li>
+<li>Maîtriser quelques outils « stars » plutôt que des outils méconnus ou des wrappers</li>
+<li>Tout n'est pas technique : l'aspect <b>rédactionnel</b> ne doit pas être négligé</li>
+<li><i>« La cybersécurité est un voyage et non une destination »</i></li>
+</ul>
+</div>
+<h2 id="c2"><span class="n">IV.</span> Cours 2 — Panorama des attaques</h2>
+
+<h3>Positionnement de l'attaquant</h3>
+<div class="grid2">
+<div class="card">
+<h4>Externe</h4>
+<p>Tous les profils vus au cours 1. Géographiquement : <b>chez lui</b>.</p>
+</div>
+<div class="card">
+<h4>Interne</h4>
+<p>Attaquant ayant accès physiquement aux locaux :</p>
+<ul><li>Voiture proche des locaux (Wi-Fi)</li>
+<li>Connecté physiquement au réseau</li>
+<li>Connecté virtuellement au réseau, par exemple après la compromission d'un poste</li></ul>
+</div>
+</div>
+
+<h3>Les 10 grandes familles d'attaques informatiques</h3>
+<table>
+<tr><th>Famille</th><th>Traitée dans le cours ?</th></tr>
+<tr><td>Malwares</td><td class="note">Non — attaque dangereuse pouvant gravement impacter la santé d'un SI</td></tr>
+<tr><td>Phishing</td><td class="note">Non — attaque intrusive, uniquement en Red Team, jamais en pentest</td></tr>
+<tr><td>Web vulnerabilities</td><td class="note">Hors sujet pour ce cours</td></tr>
+<tr><td>DoS / DDoS</td><td class="note">Non — attaque dangereuse</td></tr>
+<tr><td><b>Weak / Old system configurations</b></td><td><span class="tag ok">Abordé</span></td></tr>
+<tr><td><b>Mots de passe (brute force, etc.)</b></td><td><span class="tag ok">Abordé</span></td></tr>
+<tr><td><b>Public vulnerabilities</b></td><td><span class="tag ok">Abordé</span></td></tr>
+<tr><td><b>MITM</b></td><td><span class="tag ok">Abordé</span></td></tr>
+<tr><td>Wireless attacks</td><td class="note">Hors sujet pour ce cours</td></tr>
+<tr><td><b>Illegitimate access</b></td><td><span class="tag ok">Abordé</span></td></tr>
+</table>
+
+<h3>Attaques par mot de passe — <i>pre-auth</i> (en ligne)</h3>
+<table>
+<tr><th>Technique</th><th>Principe</th><th>Exemple</th></tr>
+<tr><td><b>Password spraying</b></td><td>Des utilisateurs <b>réels</b>, <b>1 seul</b> mot de passe réel ou probable</td><td>user1 = cpe123! · user2 = cpe123! · Septembre2024, Company2024</td></tr>
+<tr><td><b>password = username</b></td><td>Le login sert de mot de passe</td><td>user1 = user1 · user2 = user2</td></tr>
+<tr><td><b>Dictionary</b></td><td>Des utilisateurs <b>communs</b>, <b>X</b> mots de passe, de préférence customisés au contexte de l'audit</td><td>admin = password, p@ssw0rd · client2024!, client123!</td></tr>
+</table>
+<p class="note">Le password spraying suppose de <b>prouver que ces utilisateurs existent réellement</b> sur le système visé.</p>
+
+<h3>Attaques par mot de passe — <i>offline</i> « I've got a hash »</h3>
+<ol class="steps">
+<li>Comparer les mots de passe hachés avec des <b>bases publiques de hashs cassés</b> ayant fuité sur Internet</li>
+<li><b>Attaque par dictionnaire</b> + règles de dérivation de caractères (a=@, s=$…)</li>
+<li><b>Rainbow tables</b> — en voie d'obsolescence</li>
+<li><b>Brute force incrémental</b> + custom rules</li>
+</ol>
+<div class="card def">
+<h4>Rainbow tables</h4>
+<p>Tables <b>précalculées</b> contenant les correspondances entre des valeurs de hachage et leurs entrées originales.</p>
+<ul>
+<li><b>Avantage :</b> évite de recalculer les hachages à chaque fois → gain de temps et de puissance de calcul</li>
+<li><b>Inconvénients :</b> beaucoup d'espace de stockage ; <b>inefficace face au salage et au poivrage</b></li>
+</ul>
+</div>
+
+<h3>Illegitimate access</h3>
+<div class="grid2">
+<div class="card">
+<h4>Virtuellement (contre un SI)</h4>
+<ul>
+<li><b>Bypassing</b> : contournement réseau, d'authentification, de filtres de sécurité</li>
+<li><b>Escaping</b> : SSH jail escape, container escaping</li>
+<li><b>Hijacking</b> : session take-over, vol de jetons de session</li>
+</ul>
+</div>
+<div class="card">
+<h4>Physiquement — Red Team uniquement</h4>
+<ul>
+<li><b>Vishing</b> : appels téléphoniques malicieux</li>
+<li><b>Intrusion physique</b> : vérifier la sécurité physique — accès par badge ? possible d'accéder au réseau ?</li>
+</ul>
+</div>
+</div>
+
+<h3>MITM — Man In The Middle</h3>
+<p class="note">Uniquement possible sur des <b>réseaux internes</b> : on ne renifle pas le trafic Internet depuis chez soi.</p>
+<div class="card def">
+<h4>Sniffing</h4>
+<ul>
+<li><b>Passif</b> : voler des communications en clair</li>
+<li><b>Actif :</b>
+  <ul>
+   <li><b>Spoofing</b> — DNS, ARP</li>
+   <li><b>Relaying</b> — NTLM relay</li>
+   <li><b>Tampering</b> — cookies stealing</li>
+   <li><b>Stripping</b> — SSL/TLS</li>
+  </ul>
+</li>
+</ul>
+</div>
+<div class="card warnb">
+<h4>Pourquoi le MITM décline</h4>
+<ul>
+<li>Moins il y a d'acteurs actifs sur le réseau, moins l'attaque a de chances de réussir</li>
+<li>Les protocoles intègrent de plus en plus nativement le <b>chiffrement</b> et la <b>segmentation réseau</b> ; un trafic chiffré élimine quasiment la possibilité de ce type d'attaque</li>
+<li>Prise de conscience des organisations : la sécurité informatique est comme la sécurité routière — nécessaire pour minimiser les dommages en cas d'accident</li>
+</ul>
+<p class="note">À retenir : « les outils évoluent, les méthodes d'attaque, elles, se peaufinent ».</p>
+</div>
+
+<h2 id="linux"><span class="n">V.</span> Sécurité des systèmes Linux</h2>
+<div class="card def">
+<h4>Pourquoi Linux est « secure by design »</h4>
+<ul>
+<li>Meilleure gestion des privilèges — utilisateurs et entre processus</li>
+<li>Outils de sécurité avancés intégrés : privilèges utilisateurs, AppArmor…</li>
+<li>Beaucoup moins de logiciels préinstallés que Windows</li>
+</ul>
+<p>Autres caractéristiques : open source, fiable, stable, léger, modulaire, robuste, performant ; présent partout (Android, équipements réseaux, IoT) ; communauté très active. <b>Attention : on utilise une distribution Linux, pas Linux directement.</b></p>
+</div>
+<div class="card key">
+<h4>D'où viennent les élévations de privilèges en situation réelle</h4>
+<ul>
+<li><b>Applications tierces vulnérables</b> : Apache, OpenSSH, Squid…</li>
+<li><b>Configurations poreuses d'administrateurs</b> : droits trop lestes</li>
+</ul>
+</div>
+<div class="card">
+<h4>Que observer méticuleusement en post-exploitation Linux</h4>
+<ul>
+<li>La <b>nomenclature</b> des fichiers</li>
+<li>Les <b>droits</b> des fichiers</li>
+<li>Le <b>type</b> des fichiers — commande <code>file</code></li>
+<li>Les <b>processus</b> et les tâches automatisées <code>cron</code></li>
+<li>Les <b>variables d'environnement</b></li>
+<li>Le <b>contenu</b> des fichiers via des recherches récursives en masse</li>
+<li>Les <b>versions</b> des services, du noyau, etc.</li>
+</ul>
+<p class="note">Utiliser des outils de détection pour faciliter l'analyse (linpeas) et consulter les cheat sheets connues.</p>
+</div>
+
+<h2 id="docker"><span class="n">VI.</span> Sécurité des conteneurs (Docker)</h2>
+<div class="card def">
+<h4>Conteneur vs machine virtuelle</h4>
+<ul>
+<li><b>Conteneur</b> = virtualisation de <b>processus</b> afin d'émuler un service / une application</li>
+<li><b>Machine virtuelle</b> = virtualisation de <b>composants</b> (RAM, CPU…) pour émuler un OS</li>
+</ul>
+<p><b>Apports :</b> portabilité, interopérabilité, isolation ; réduction du temps et des coûts de déploiement de quelques minutes/heures à quelques secondes ; architecture micro-services système (1 reverse proxy, 1 webserver, 1 database).</p>
+</div>
+<div class="card warnb">
+<h4>Pourquoi les conteneurs sont une cible intéressante</h4>
+<ul>
+<li>Forte croissance de la conteneurisation ces dernières années</li>
+<li>Technologie de virtualisation avancée, complexe, <b>peu ou mal maîtrisée</b> par les acteurs (dev, sysadmin)</li>
+<li>Souffre du « tant que ça marche, ça passe » : quid de la sécurité ?</li>
+<li>Environnements et artefacts de développement généralement <b>peu sécurisés</b></li>
+<li>Docker <b>n'alerte pas</b> l'utilisateur en cas de configuration poreuse détectée</li>
+</ul>
+</div>
+
+<h4>Les 4 vecteurs d'attaque contre un environnement Docker</h4>
+<table>
+<tr><th>Vecteur</th><th>Détail</th></tr>
+<tr><td><b>Fichiers de configuration lisibles / exposés</b></td><td>Dockerfile, docker-compose.yml : tokens API, mots de passe, IP…</td></tr>
+<tr><td><b>Depuis l'hôte Docker</b></td><td>Permissions Docker ; fichiers de configuration de Docker lui-même lisibles</td></tr>
+<tr><td><b>Depuis le réseau</b></td><td>Docker Registry sur le port <code>5000</code> (supply chain attack) ; socket Docker exposé sans TLS sur <code>2375</code></td></tr>
+<tr><td><b>Depuis l'intérieur d'un conteneur</b></td><td>Une mauvaise configuration intrinsèque du conteneur peut mener à un <b>container escaping</b></td></tr>
+</table>
+
+<h4>Matrice des vulnérabilités impactant Docker</h4>
+<table>
+<tr><th>Minor</th><th>Moderate</th><th>High</th><th>Critical</th></tr>
+<tr>
+<td>Segmentation perfectible des réseaux inter-conteneurs<br>Utilisation d'images Docker non signées</td>
+<td>OS en tant qu'image de base pour exécuter un service<br>Gestion des montages de volumes perfectible<br>Image de base non mise à jour<br>Mode Docker Rootless non activé</td>
+<td>Utilisateur par défaut root lors de l'instanciation du conteneur<br>Gestion insuffisante des ressources physiques allouées<br>Données sensibles dans le fichier de configuration</td>
+<td>Registres de conteneurs Docker non sécurisés<br>Exposition de l'API Docker sans contrôle d'accès<br>Conteneur s'exécutant dans un environnement privilégié non restreint<br>Utilisateur ajouté au groupe docker</td>
+</tr>
+</table>
+<h2 id="ad"><span class="n">VII.</span> Windows &amp; Active Directory</h2>
+
+<div class="card def">
+<h4>Un aperçu de Windows</h4>
+<ul>
+<li>OS le plus populaire au monde, développé par Microsoft</li>
+<li>Comme il est le plus utilisé, il est la <b>cible préférée</b> des cyberattaquants</li>
+<li>Prend en charge une vaste gamme de logiciels — autant de portes d'entrée</li>
+<li>Interopérabilité, User Interface, User Experience</li>
+<li>Les produits Microsoft (Windows, Office, O365) sont hégémoniques</li>
+<li>MAJ automatique, à éviter si possible sans environnement de pré-production</li>
+</ul>
+</div>
+
+<h3>Active Directory : concepts fondamentaux</h3>
+<div class="card key">
+<p><b>Définition :</b> annuaire « propriétaire » dématérialisé d'une organisation utilisant le protocole <b>LDAP / LDAPS</b> sur les ports <code>389</code> et <code>636</code>.</p>
+<ul>
+<li><b>Objets</b> : utilisateurs, groupes, ordinateurs, imprimantes</li>
+<li><b>OU</b> (Organizational Unit) : conteneur d'objets</li>
+<li><b>Forêt</b> : collection d'<b>arbres</b> (domaines) liés ou non entre eux</li>
+</ul>
+</div>
+
+<h4>Authentifications élémentaires d'une machine Windows</h4>
+<table>
+<tr><th></th><th>Authentification locale <code>.\user</code></th><th>Authentification de domaine <code>DOMAIN\user</code></th></tr>
+<tr><td><b>Protocoles</b></td><td>—</td><td>NTLM (deprecated), Kerberos</td></tr>
+<tr><td><b>Sécurités complémentaires</b></td><td>Code PIN · authentification biométrique locale · clé physique type YubiKey</td><td>2FA via HOTP/TOTP · smart cards (dispositif physique + code PIN) · authentification par certificat, PKI</td></tr>
+</table>
+
+<h3>AD : backbone de l'entreprise… oui MAIS</h3>
+<div class="card warnb">
+<ul>
+<li><b>SPoF — Single Point of Failure :</b> en cas d'indisponibilité de l'AD, si toutes les applications métier y sont interconnectées, aucune ne sera disponible car les collaborateurs ne pourront pas s'authentifier → paralysie de tout ou partie de l'activité.</li>
+<li><b>SPoC — Single Point of Compromise :</b> si le domaine est compromis, un attaquant pourra contrôler tout ou partie des autres ressources du SI (applications métier, messagerie, serveurs de fichiers, hyperviseurs, serveurs de sauvegarde) si elles sont interconnectées au domaine.</li>
+</ul>
+<p><b>Conclusion :</b> ne pas interconnecter toutes les authentifications d'un SI à l'AD, surtout pour les ressources sensibles : hyperviseurs, serveurs de backup, applications bancaires, caméras. <span class="note">Exception : un mécanisme de cache d'identifiants intégré à l'application métier.</span></p>
+</div>
+
+<h4>Pentest interne contre un AD : ce qui change</h4>
+<ul>
+<li>Composant <b>sensible</b> : on interagit avec la backbone du réseau</li>
+<li>Plus complexe et plus difficile : autres outils, autres méthodes, autres protocoles</li>
+<li>Autre vocabulaire / jargon, autres approches techniques</li>
+<li>Demande de <b>cartographier</b> le réseau interne en profondeur</li>
+<li>Parfois beaucoup d'efforts pour peu de résultats : MAJ auto, IDS, IPS, AV, EDR, XDR</li>
+</ul>
+
+<h4>Attaques AD les plus fréquentes</h4>
+<ul>
+<li><b>QuickWins</b> : vulnérabilités publiques déjà PoCées</li>
+<li>Vulnérabilités d'<b>applications reliées à l'AD</b> : VEEAM, VMware ESXi…</li>
+<li><b>Mauvaises configurations AD connues :</b>
+  <ul>
+   <li>Rejeu de mots de passe ou de hashs NT sur les utilisateurs du domaine</li>
+   <li>Partages de fichiers réseau non durcis : manque de contrôle d'accès, credentials dans des fichiers</li>
+   <li>Droits trop étendus sur les objets : utilisateurs trop privilégiés, GPO et ADCS mal configurés</li>
+  </ul>
+</li>
+</ul>
+
+<h3>Objectifs : auditeur vs attaquant</h3>
+<div class="grid2">
+<div class="card def">
+<h4>Objectifs de l'auditeur</h4>
+<ul>
+<li>Compromettre des actifs stratégiques avec le <b>niveau d'habilitation le plus faible possible</b></li>
+<li>Devenir <b>administrateur du domaine</b> si possible</li>
+<li><b>Dump du fichier NTDS.dit</b></li>
+<li>Cassage des hashs de mots de passe et rejeu pour compromettre d'autres comptes stratégiques : PDG, DAF, DSI, DRH</li>
+</ul>
+</div>
+<div class="card def">
+<h4>Objectifs « primaires » de l'attaquant</h4>
+<ul>
+<li><b>Rester silencieux</b> : pas de scan réseau de masse, pas de compromission directe via des vulns connues</li>
+<li>Se <b>fondre dans l'activité légitime</b> du SI — <i>Living Off The Land</i></li>
+<li>Compromettre des serveurs anciens souffrant de vulnérabilités de configuration <b>non monitorés</b></li>
+<li>Évaluer la valeur des actifs compromis en vue de leur <b>exfiltration et monétisation</b></li>
+<li>Assurer une <b>persistance durable</b> au sein du SI</li>
+</ul>
+</div>
+</div>
+<div class="card">
+<h4>Objectifs « subsidiaires » de l'attaquant</h4>
+<ul>
+<li><b>Lateral movement et pivoting</b> : compromettre d'autres artefacts stratégiques — serveurs de prod, GTC, automates, barrières, panneaux d'affichage, comptes de réseaux sociaux, caméras</li>
+<li><b>Parasiter et persister</b> : déni de service interne, rançongiciel, backdoor ; falsifier ses traces en faisant porter le chapeau à un autre salarié</li>
+<li><b>Attaquer les actifs cloud</b> synchronisés avec le SI on-premise : tenant O365 (Teams, Outlook, OneDrive, SharePoint), Microsoft Entra ID</li>
+</ul>
+</div>
+
+<h3>SAM vs LSASS vs NTDS.dit <span class="note">(tombe très souvent)</span></h3>
+<table>
+<tr><th></th><th>SAM</th><th>LSASS</th><th>NTDS.dit</th></tr>
+<tr><td><b>Stocke</b></td><td>Hashs des comptes <b>locaux</b> (machine / utilisateurs)</td><td><b>Secrets d'authentification</b> des utilisateurs actuellement ou récemment connectés</td><td>Hashs des comptes utilisateurs et machines <b>du domaine</b></td></tr>
+<tr><td><b>Emplacement</b></td><td><code>C:\Windows\System32\Config\SAM</code></td><td><b>RAM</b></td><td><code>C:\Windows\NTDS\NTDS.dit</code></td></tr>
+<tr><td><b>Présent sur</b></td><td>Tous les Windows</td><td>Tous les Windows</td><td>Uniquement les <b>contrôleurs de domaine</b></td></tr>
+<tr><td><b>Impact</b></td><td>Compromission locale. Si LAPS n'est pas implémenté, mouvement latéral possible vers d'autres postes en réutilisant le hash de l'admin local</td><td>Vol d'identifiants pouvant mener à la compromission d'autres serveurs</td><td><b>Compromission du domaine</b></td></tr>
+</table>
+
+<h3>NTLM</h3>
+<div class="card def">
+<p>Protocole d'authentification <b>obsolète depuis 01/26</b>, mais encore omniprésent pour la <b>rétrocompatibilité</b>. Fonctionnement en 3 messages :</p>
+<ol class="steps">
+<li><b>NEGOTIATE</b> : le client contacte le serveur et annonce ses capacités — versions NTLM supportées, flags, options de sécurité</li>
+<li><b>CHALLENGE</b> : le serveur répond avec un <b>nonce aléatoire de 8 octets</b> (le server challenge) et ses métadonnées négociées</li>
+<li><b>AUTHENTICATE</b> : le client calcule une réponse à partir du challenge et de son <b>hash NT</b>, puis la renvoie avec son nom d'utilisateur et son domaine</li>
+</ol>
+<p><b>Puis 4-5-6 :</b> le serveur transmet le triplet (username, challenge, réponse) au DC via le protocole <b>Netlogon (MS-NRPC)</b>. Le DC recalcule la réponse à partir du hash stocké dans NTDS.dit et renvoie <code>true/false</code> au serveur.</p>
+</div>
+
+<h4>NTLM : les vecteurs d'attaque</h4>
+<table>
+<tr><th>Catégorie</th><th>But</th><th>Techniques</th></tr>
+<tr><td>Capture / coercition</td><td>Obtenir une réponse NTLM</td><td>LLMNR/NBT-NS, WPAD/ADIDNS, mitm6 (DHCPv6), coercition RPC</td></tr>
+<tr><td>NTLM relay</td><td>S'authentifier en tant que la victime</td><td>SMB relay, LDAP relay (RBCD), AD CS relay (ESC8), cross-protocol</td></tr>
+<tr><td>Offline cracking</td><td>Retrouver le mot de passe</td><td>Réponse NTLMv2, downgrade NTLMv1</td></tr>
+<tr><td>Hash reuse</td><td>Mouvement latéral</td><td>Pass-the-hash, overpass-the-hash</td></tr>
+<tr><td>Hash sources</td><td>Voler des hashs NT</td><td>SAM/LSA dump, LSASS, DCSync, NTDS.dit</td></tr>
+<tr><td>NTLM reflection</td><td>Relayer l'authentification vers l'hôte lui-même</td><td>ADIDNS, SMB mux, Kerberos</td></tr>
+</table>
+
+<h4>NTLM Relay — prérequis</h4>
+<div class="card key">
+<ul>
+<li><b>Pas ou faible cloisonnement réseau</b> : communication possible entre l'attaquant, la victime et le ou les serveurs cibles</li>
+<li>Les <b>protocoles de couche 7</b> utilisés (SMB, HTTP, LDAP…) doivent prendre en charge l'authentification NTLM, et les <b>mécanismes de protection contre le relais doivent être absents ou désactivés</b> : SMB signing, LDAP signing…</li>
+<li>Le <b>compte relayé doit disposer des droits nécessaires</b> sur la cible visée</li>
+</ul>
+<p><b>Scénario LLMNR poisoning over SMB :</b> l'attaquant met en place son relais et attend (<code>responder.py</code>) → un utilisateur du même segment réseau déclenche un événement générant du trafic LLMNR → l'attaquant capture la requête et la relaie via le protocole de son choix, ici SMB, vers des cibles ne nécessitant pas la signature SMB (<code>ntlmrelayx.py</code>).</p>
+</div>
+
+<h4>NTLM ≠ hash NT <span class="note">(distinction classique en examen)</span></h4>
+<table>
+<tr><th></th><th>Réponse NTLMv2</th><th>Hash NT</th></tr>
+<tr><td><b>Nature</b></td><td>Résultat d'un mécanisme challenge / réponse</td><td>Le mot de passe de l'utilisateur simplement haché</td></tr>
+<tr><td><b>Cassage</b></td><td>Théoriquement cassable, mais bien plus robuste donc plus difficile</td><td>Théoriquement cassable, mais souvent inutile de retrouver le clair</td></tr>
+<tr><td><b>NTLM relay</b></td><td><b>Oui</b></td><td><b>Non</b> — ce n'est pas un protocole d'authentification, juste un format de hash</td></tr>
+<tr><td><b>Pass-the-Hash</b></td><td><b>Non</b></td><td><b>Oui</b></td></tr>
+</table>
+
+<h3>Kerberos — « 2AS 2TGS 2AP »</h3>
+<div class="card def">
+<p>Protocole d'authentification depuis Windows 2000, basé sur des <b>tickets</b> délivrés par un <b>tiers de confiance : le KDC</b> (port <code>88</code>), hébergé sur chaque contrôleur de domaine.</p>
+<ol class="steps">
+<li><b>AS (1-2)</b> : le client prouve son identité au KDC en envoyant un <b>timestamp chiffré</b> avec sa clé dérivée de son mot de passe — c'est la <b>pré-authentification</b>. Le KDC renvoie un <b>TGT</b>, chiffré avec la clé du compte <b>krbtgt</b> et contenant le <b>PAC</b> (SID, groupes), plus une clé de session chiffrée avec la clé du client.</li>
+<li><b>TGS (3-4)</b> : le client présente son TGT et un <b>authenticator</b> chiffré avec la clé de session, en précisant le service visé via son <b>SPN</b> (<code>cifs/SRV01</code>). Le KDC renvoie un <b>Service Ticket (ST)</b> chiffré avec la clé du compte de service, et une clé de session de service.</li>
+<li><b>AP (5-6)</b> : le client présente le ST <b>directement au service</b>. Le serveur le déchiffre avec sa propre clé, lit le PAC et accorde l'accès. <b>Contrairement à NTLM, le service ne contacte pas le DC.</b> L'AP-REP, optionnel, permet l'<b>authentification mutuelle</b>.</li>
+</ol>
+</div>
+
+<h4>Kerberos : les vecteurs d'attaque</h4>
+<table>
+<tr><th>Catégorie</th><th>But</th><th>Techniques</th></tr>
+<tr><td>Offline roasting</td><td>Cassage de mot de passe hors ligne</td><td>AS-REP roasting, <b>Kerberoasting</b></td></tr>
+<tr><td>Ticket forgery</td><td>Persistance dans le domaine</td><td>Golden ticket, Silver ticket, Diamond ticket, Sapphire ticket</td></tr>
+<tr><td>Delegation abuse</td><td>Usurper un utilisateur</td><td>Unconstrained, Constrained (S4U), RBCD</td></tr>
+<tr><td>Credential reuse</td><td>Mouvement latéral</td><td>Pass-the-ticket, overpass-the-hash</td></tr>
+<tr><td>PKINIT / ADCS</td><td>Récupérer des clés, s'authentifier</td><td>Shadow credentials, UnPAC-the-hash, ADCS (ESC1+)</td></tr>
+<tr><td>Protocol CVEs</td><td>Élévation de privilèges</td><td>noPac, Bronze bit, Kerberos relay, RC4 downgrade</td></tr>
+</table>
+<div class="card">
+<h4>Kerberoasting</h4>
+<p>On demande un <b>Service Ticket</b> pour un compte disposant d'un <b>SPN</b> ; ce ST est chiffré avec la <b>service key</b>, c'est-à-dire la clé secrète du compte utilisateur qui possède le SPN, <b>dérivée de son mot de passe</b> — <code>MD4(UTF-16LE("password"))</code>. On casse donc le ST hors ligne pour retrouver le mot de passe du compte de service.</p>
+<p class="note"><b>SPN</b> : identifiant unique associant un service (ex. <code>HTTP/srv-prod-001.spoonable.local</code>) à un compte AD pour permettre son authentification via Kerberos.</p>
+</div>
+
+<h3>NTLM vs Kerberos — tableau comparatif</h3>
+<table>
+<tr><th>Critère</th><th>NTLM</th><th>Kerberos</th></tr>
+<tr><td><b>Modèle</b></td><td>Challenge / réponse entre client et serveur</td><td>Tickets délivrés par un tiers de confiance, le KDC</td></tr>
+<tr><td><b>Rôle du DC</b></td><td>Sollicité à chaque authentification via Netlogon</td><td>Uniquement à l'émission des tickets ; le service valide seul le ST</td></tr>
+<tr><td><b>Authentification mutuelle</b></td><td>Non, le client ne vérifie pas le serveur</td><td>Oui, via l'AP-REP</td></tr>
+<tr><td><b>Secret utilisé</b></td><td>Hash NT directement — MD4, non salé</td><td>Clés dérivées du mot de passe : AES salé, ou RC4 = hash NT</td></tr>
+<tr><td><b>Délégation</b></td><td>Non prévue</td><td>Native : unconstrained, constrained, RBCD</td></tr>
+<tr><td><b>Prérequis</b></td><td>Aucun : accès par IP, workgroup, comptes locaux</td><td>DNS, SPN valides, synchronisation horaire ±5 min</td></tr>
+<tr><td><b>Attaques typiques</b></td><td>Relay, coercition, pass-the-hash, cassage NetNTLMv1/v2</td><td>AS-REP roasting, Kerberoasting, PtT, overpass-the-hash, Golden/Silver tickets, abus de délégation</td></tr>
+<tr><td><b>Durcissement</b></td><td>Signature SMB/LDAP, EPA, channel binding, NTLMv1 désactivé</td><td>AES uniquement, pré-auth obligatoire, gMSA, Protected Users, rotation krbtgt</td></tr>
+</table>
+
+<h3>Windows Access Tokens</h3>
+<table>
+<tr><th></th><th>Primary token</th><th>Impersonate token</th></tr>
+<tr><td><b>Est attribué à</b></td><td>Un <b>processus</b></td><td>Un <b>thread</b></td></tr>
+<tr><td><b>Est obtenu suite à</b></td><td>Une authentification <b>interactive</b></td><td>Principalement une authentification <b>réseau</b></td></tr>
+<tr><td><b>Identifiants stockés dans LSASS ?</b></td><td><b>Oui</b></td><td><b>Non</b></td></tr>
+</table>
+<div class="card key">
+<h4>Attaque « Impersonate » — prérequis et objectif</h4>
+<ul>
+<li>Être <b>administrateur local</b> d'un serveur</li>
+<li><b>Contourner l'EDR</b> — en pratique il est peu commun de voir tout un parc « EDRisé »</li>
+<li>Qu'un <b>utilisateur du domaine plus privilégié se soit déjà connecté</b>, en session interactive ou non</li>
+</ul>
+<p><b>Objectif :</b> usurper son token pour exécuter des commandes à sa place depuis la machine compromise.</p>
+</div>
+<h2 id="reco"><span class="n">VIII.</span> Recommandations &amp; bonnes pratiques</h2>
+
+<h3>Mauvaises pratiques à éviter pendant un test d'intrusion</h3>
+<div class="card warnb">
+<ul>
+<li>Lancer une attaque <b>brute force sans avoir consulté la politique de mot de passe</b> — risque de verrouillage des comptes</li>
+<li>Utiliser des techniques pouvant impacter la <b>disponibilité</b>, l'<b>intégrité</b> ou au comportement imprévisible (race condition)</li>
+<li>Ne pas évaluer l'impact de l'exploitation d'une vuln avant d'appuyer sur Entrée</li>
+<li>Auditer un <b>réseau adjacent</b> sans autorisation écrite préalable du client</li>
+<li>Utiliser des outils provenant de <b>sources non fiables</b></li>
+<li>Perturber les activités numériques d'un salarié sans informer les tierces parties</li>
+<li>Supprimer des fichiers déposés sur le réseau du client suite aux tests</li>
+<li>Ne pas respecter les <b>tranches horaires</b> allouées aux scans</li>
+<li>Négliger les mesures de sécurité physique en place</li>
+<li><b>Juger</b> le SI d'un client</li>
+<li>Ne pas collecter constamment des <b>preuves</b> : screenshots, logs, noms de vulns</li>
+<li><b>Omettre de signaler immédiatement</b> les vulnérabilités critiques ou un incident de sécurité</li>
+</ul>
+</div>
+
+<h3>Recommandations générales</h3>
+<div class="card">
+<ul>
+<li><b>Segmenter</b> le réseau physique et logique puis le durcir : macro et micro segmentation</li>
+<li><b>Contrôle d'accès au réseau physique</b> : NAC 802.1X, port security, filtrage MAC, DHCP snooping</li>
+<li>Gestion de l'<b>obsolescence</b> des logiciels, y compris développés en interne, et des patchs de sécurité</li>
+<li><b>Gestion des comptes</b> : politique de mots de passe, groupes adéquats, anciens collaborateurs, <b>principe du moindre privilège</b></li>
+<li>Démarche <b>DevSecOps</b> : gestion des scripts et artefacts de développement, pipeline CI/CD sans identifiants, mots de passe ou tokens en clair</li>
+<li><b>Durcir les serveurs</b> : chiffrement des disques physiques et virtuels, AV, EDR, XDR</li>
+<li><b>Bannir les protocoles non chiffrés</b> : HTTP, TELNET…</li>
+<li><b>Former les équipes</b> aux bonnes pratiques d'administration système</li>
+<li><b>Loguer, alerter, analyser</b> les journaux systèmes : qui s'authentifie, à quelle heure, pour quelle raison</li>
+<li><b>Sauvegarder</b> selon le principe <b>3-2-1</b>, chiffré si possible, dont une copie immuable en WORM</li>
+<li><b>Auditer proactivement</b> son SI en interne</li>
+<li>Disposer d'un <b>plan de réponse aux incidents</b> : gestion de crise, plan de sauvegarde du patrimoine informationnel, « retour au papier »</li>
+<li>Utiliser des <b>bastions</b> ou machines de rebond post-authentification VPN</li>
+<li>Mettre en œuvre une stratégie de <b>deceptive security</b> : honeypots</li>
+</ul>
+</div>
+
+<div class="grid2">
+<div class="card">
+<h4>Spécifiques à Linux</h4>
+<ul>
+<li>Gestion circonstanciée des droits — bannir le <code>chmod 777</code></li>
+<li>Authentification forte <b>password-less</b> : clé privée/publique + 2FA/MFA si le serveur est hautement stratégique</li>
+<li>Désactiver ou désinstaller les services et programmes inutiles</li>
+<li>Préférer la <b>conteneurisation</b> pour une meilleure isolation entre processus</li>
+<li>Utiliser uniquement des <b>repositories officiels</b>, pas forcément ceux de la distribution mais ceux des éditeurs</li>
+<li>Pare-feu système : <b>ufw</b> ou iptables, pour contrôler l'exposition des ports dans un LAN</li>
+<li>Modules de sécurité avancés : <b>AppArmor / SELinux</b></li>
+</ul>
+</div>
+<div class="card">
+<h4>Spécifiques à Windows</h4>
+<ul>
+<li>Gestion des comptes et droits d'accès du domaine : politique de mdp, groupes, anciens collaborateurs, nombre d'admins</li>
+<li>Gestion des <b>protocoles dangereux / obsolètes</b> : SMBv1, LLMNR, NBT-NS, mDNS, NTLMv1 et v2, IPv6</li>
+<li><b>Durcir les postes</b> : utilisateur non admin local par défaut, GPO restrictives, chiffrement du disque</li>
+<li>Appliquer les patchs de sécurité (<b>patch tuesday</b>), sandboxés avant tout déploiement en production</li>
+<li>Instaurer l'approche <b>Tiering</b> dans l'infrastructure</li>
+</ul>
+</div>
+</div>
+
+<div class="card">
+<h4>Spécifiques à Docker</h4>
+<ul>
+<li>Privilégier le mode <b>rootless</b> sur un hôte Docker, sinon utiliser Docker préfixé par <code>sudo</code></li>
+<li>Éviter de définir <b>root comme utilisateur par défaut</b> dans les images</li>
+<li>Utiliser uniquement des <b>images officielles</b> ou approuvées par la communauté sur Docker Hub</li>
+<li><b>Cloisonner</b> les conteneurs via des réseaux dédiés</li>
+<li><b>Sécuriser le registre privé</b> avec une authentification : HTTP Basic Auth, OAuth</li>
+<li>Gérer les <b>ressources physiques</b> des conteneurs pour limiter la consommation excessive</li>
+<li>Effectuer des <b>audits réguliers</b> des hôtes Docker et des artefacts associés</li>
+<li>Protéger les <b>données sensibles</b> exposées dans les Dockerfile et docker-compose</li>
+</ul>
+</div>
+
+<h3>Le modèle de Tiering <span class="note">(« le must du must »)</span></h3>
+<table>
+<tr><th>Niveau</th><th>Contenu</th></tr>
+<tr><td><b>Tier −1</b></td><td>Infrastructure hébergeant / restaurant les VM mais <b>située en dehors de l'AD</b> : hyperviseurs, solutions de sauvegarde. Leur compromission permet de contourner les protections des autres tiers <b>si et seulement si les disques ne sont pas chiffrés</b>.</td></tr>
+<tr><td><b>Tier 0</b></td><td>Composants qui gèrent le <b>contrôle des identités</b> : contrôleurs de domaine, autorité de certification, services AD, comptes Domain Admin. <b>La couche la plus importante.</b></td></tr>
+<tr><td><b>Tier 1</b></td><td>Serveurs connexes et <b>applications métier</b> : apps internes, bases de données, serveurs de fichiers, composants de gestion du parc (SCCM, WSUS, SCOM).</td></tr>
+<tr><td><b>Tier 2</b></td><td><b>Postes de travail</b> et terminaux mobiles des utilisateurs. La couche la plus à risque, généralement le <b>point d'entrée des attaquants</b>.</td></tr>
+</table>
+<div class="card key">
+<p><b>Tiering AD :</b> un administrateur T0 ne gère que des composants T0 et ne doit pas se connecter à une couche inférieure ; un administrateur T1 n'opère que sur les serveurs applicatifs métier et ne doit aller ni au-dessus ni en dessous ; un administrateur T2 gère les postes de travail et ne doit pas accéder à un serveur T1.</p>
+<p><b>Question piège :</b> combien de comptes devrait posséder un SysAdmin in-chief ? → <b>4</b> : T0, T1, T2 et son compte utilisateur standard sans privilège.</p>
+<p class="note">Seuls les flux réseau nécessaires doivent être ouverts entre les couches (ex. T2 → T0 : Kerberos, SMB, HTTPS).</p>
+</div>
+
+<h3>Priorisation des vulnérabilités en conditions réelles</h3>
+<p class="note">Sur environ 108 000 CVE, <b>moins de 5 %</b> représentent un vrai risque opérationnel ; une vulnérabilité non observée en environnement réel a peu d'impact pratique.</p>
+<table>
+<tr><th>Situation</th><th>Priorité</th></tr>
+<tr><td>Présente, PoC public et accessible depuis Internet</td><td><b>Urgente</b></td></tr>
+<tr><td>Présente, pas d'exploit connu mais facilement créable, accessible depuis Internet</td><td><b>Importante</b></td></tr>
+<tr><td>Présente, sans exploit connu ni accessible depuis Internet</td><td><b>Intermédiaire</b></td></tr>
+<tr><td>Présente, sans exploit connu, non accessible depuis Internet, exploitabilité très complexe</td><td><b>Basse</b></td></tr>
+<tr><td>Présente mais non observable en environnement réel et non exposée Internet</td><td><b>Négligeable</b></td></tr>
+</table>
+
+<h3>Stories times — les 3 scénarios du cours</h3>
+<div class="card">
+<h4>Le pentest externe « classico-classique »</h4>
+<p>Beaucoup de périmètres ne sont pas « cassables » : périmètre restreint, environnement à jour, faible exposition des services, contraintes de temps, absence de PoC. <b>Le pentester est soumis à une obligation de moyens, et non de résultats.</b> Face à un OIV ou une entreprise du CAC 40, ne pas obtenir de compromission complète est normal — et même plutôt rassurant.</p>
+</div>
+<div class="card">
+<h4>Scénario Y — externe → interne (GLPI)</h4>
+<ol>
+<li>Premier accès : application GLPI avec des <b>comptes par défaut</b> (glpi/glpi, tech/tech, postonly/postonly, normal/normal)</li>
+<li>Analyse des tickets → comptes du domaine, mots de passe, IP internes</li>
+<li>Connexion au serveur VPN (dans le périmètre) → appel client, accès réseau interne</li>
+<li>Connexion RDP sur un serveur Windows ; l'utilisateur était <b>administrateur local</b></li>
+<li><b>Dump du processus lsass.exe</b> et analyse en local sur la machine d'attaque</li>
+<li>Hash NT de l'<b>administrateur du domaine</b> présent dans l'artefact (connecté récemment)</li>
+<li>Connexion SMB en <b>Pass-the-Hash</b> sur le contrôleur de domaine</li>
+<li>Extraction de <b>NTDS.dit</b> et de données sensibles, puis cassage des hashs en local</li>
+</ol>
+</div>
+<div class="card">
+<h4>Scénario Z — interne « From ZERO to HERO » en 15 minutes</h4>
+<ol>
+<li>Premier accès par connexion RJ45</li>
+<li><b>Absence totale de cloisonnement réseau</b> : postes et serveurs dans le même 172.16.0.0/16</li>
+<li>Serveurs et postes à jour — un bon point</li>
+<li>Mais <b>énumération anonyme de l'Active Directory</b> → liste de tous les utilisateurs du domaine</li>
+<li><b>Password spraying</b> : samaccountname = mot de passe</li>
+<li>Deux comptes administrateurs du domaine obtenus → contrôle total en 15 minutes</li>
+<li>Bonus : rejeu des tests depuis le parking via un <b>Wi-Fi visiteur non segmenté</b></li>
+</ol>
+</div>
+
+<h3>Le pentest à l'ère de l'IA agentique</h3>
+<div class="grid2">
+<div class="card">
+<h4>Avantages</h4>
+<ul>
+<li>Gain de temps pour la compréhension des termes techniques complexes</li>
+<li>Génération ou adaptation rapide de PoC</li>
+<li>Analyse rapide de grandes quantités de code</li>
+<li>Suggestion de pistes à partir des résultats observés</li>
+<li>Rédaction des livrables</li>
+</ul>
+</div>
+<div class="card">
+<h4>Inconvénients</h4>
+<ul>
+<li>Perte de maîtrise des outils et techniques à moyen/long terme</li>
+<li>Question de la <b>souveraineté des données</b> pour les IA grand public</li>
+<li>Risque de <b>DoS</b> si l'IA n'est pas bridée, commandes dangereuses</li>
+<li>Fausse impression de fiabilité : pistes pertinentes en apparence mais inadaptées au contexte</li>
+<li>L'IA ne possède pas la connaissance complète du <b>contexte métier</b> du client</li>
+</ul>
+</div>
+</div>
+
+<h2 id="voc"><span class="n">IX.</span> Vocabulaire à connaître</h2>
+
+<div class="card def">
+<h4>Exploit vs Payload</h4>
+<ul>
+<li><b>Exploit</b> : script permettant de vérifier / exploiter la présence d'une vulnérabilité dans un système — <i>le missile</i></li>
+<li><b>Payload</b> (charge utile) : portion de code permettant d'exécuter une action malveillante — <i>l'ogive du missile</i></li>
+</ul>
+<p class="note">En règle générale un exploit contient une payload, mais il existe des exploits « payload-less » dont le seul but est de confirmer la présence de la vulnérabilité sans l'exploiter.</p>
+</div>
+
+<table>
+<tr><th>Terme</th><th>Définition</th></tr>
+<tr><td><b>Exfiltration</b></td><td>Rapatrier des données hautement sensibles suite à la compromission totale ou partielle d'un SI</td></tr>
+<tr><td><b>Pivoting</b></td><td>Après avoir compromis un premier système, l'utiliser comme point de départ pour attaquer d'autres systèmes d'un réseau <b>initialement inatteignable</b></td></tr>
+<tr><td><b>Lateral movement</b></td><td>Progression <b>horizontale</b> d'un attaquant à travers le réseau, d'un système à l'autre — ex. rejeu de mot de passe vers d'autres serveurs</td></tr>
+<tr><td><b>Persistence</b></td><td>Maintenir sa présence dans un SI après l'intrusion initiale afin d'assurer un accès continu et prolongé</td></tr>
+<tr><td><b>Race condition</b></td><td>Événement indésirable survenant aléatoirement lorsque des opérations concurrentes ne sont pas correctement synchronisées — ex. dump « en live » de NTDS.dit pouvant faire redémarrer le DC</td></tr>
+<tr><td><b>EDR</b></td><td>« Antivirus ++ » utilisant l'analyse comportementale et le machine learning, centré sur la détection et le blocage proactif des menaces avancées ou inconnues</td></tr>
+<tr><td><b>XDR</b></td><td>« EDR 2.0 » : étend la détection et la réponse au-delà des endpoints — réseaux, e-mails, instances cloud</td></tr>
+<tr><td><b>IDS</b></td><td>Équipement de sécurité <b>passif</b> qui surveille et détecte les comportements ou signes d'intrusion</td></tr>
+<tr><td><b>IPS</b></td><td>Équipement de sécurité <b>actif</b> qui va au-delà de la détection et <b>bloque ou filtre</b> le trafic malveillant</td></tr>
+<tr><td><b>UTM</b></td><td>Solution « all in one » regroupant plusieurs fonctions de sécurité dans un seul équipement : IDS, IPS, routing, firewall, filtrage d'URL, VPN</td></tr>
+<tr><td><b>AppArmor</b></td><td>Module de sécurité avancé Linux utilisant un modèle de profil basé sur le <b>chemin d'accès</b></td></tr>
+<tr><td><b>SELinux</b></td><td>Module de sécurité avancé Linux utilisant un modèle basé sur les <b>étiquettes / labels</b> attribuées aux fichiers, processus et ressources</td></tr>
+<tr><td><b>LOTL</b></td><td><i>Living Off The Land</i> : se fondre dans l'activité légitime du SI en utilisant les outils déjà présents</td></tr>
+<tr><td><b>LAPS</b></td><td>Technologie Windows qui, si elle n'est pas implémentée, permet le mouvement latéral par réutilisation du hash de l'admin local</td></tr>
+</table>
+
+<div class="card def">
+<h4>Sauvegarde 3-2-1</h4>
+<ul>
+<li><b>3</b> copies de vos données au moins</li>
+<li><b>2</b> supports différents au moins</li>
+<li><b>1</b> copie hors site, pour la protection contre les pertes physiques : incendie, vol</li>
+</ul>
+</div>
+
+<div class="card def">
+<h4>Salage vs Poivrage</h4>
+<table>
+<tr><th></th><th>Salage (salt)</th><th>Poivrage (pepper)</th></tr>
+<tr><td><b>Chaîne</b></td><td><b>Aléatoire et unique</b> par utilisateur</td><td><b>Fixe</b>, la même pour tous les utilisateurs</td></tr>
+<tr><td><b>Stockage</b></td><td>Stocké de manière sécurisée avec le hash dans la base</td><td><b>Non stocké</b> en base de données</td></tr>
+<tr><td><b>Exemple</b></td><td>user1 : hash("hello" + "abc123") · user2 : hash("hello" + "abc321") → hashs différents</td><td>user1 et user2 : hash("hello" + "xyz123") → hashs identiques</td></tr>
+</table>
+<p class="note">Les deux rendent les rainbow tables inefficaces.</p>
+</div>
+
+<div class="card key">
+<h4>Les 3 citations du cours</h4>
+<ul>
+<li>« La cybersécurité est un voyage et non une destination »</li>
+<li>« Un périmètre, ça se respecte »</li>
+<li>« Une culture plutôt qu'un arsenal »</li>
+</ul>
+<p class="note">Et la fameuse « couche 8 du modèle OSI » : l'utilisateur.</p>
+</div>
+<h2 id="ouvertes"><span class="n">X.</span> Questions ouvertes — 55 questions d'entraînement</h2>
+<p class="note">Format du partiel théorique : 1 h, une vingtaine de questions ouvertes. Clique sur une question pour afficher la correction. Essaie de rédiger ta réponse avant d'ouvrir.</p>
+<div style="margin:14px 0"><button class="btn alt" onclick="document.querySelectorAll('details.q').forEach(d=>d.open=true)">Tout ouvrir</button>
+<button class="btn alt" onclick="document.querySelectorAll('details.q').forEach(d=>d.open=false)">Tout fermer</button></div>
+
+<h3>Fondamentaux</h3>
+
+<details class="q"><summary>1. Qu'est-ce qu'un test d'intrusion ? Citez ses objectifs.</summary><div class="ans">
+Un test d'intrusion consiste à <b>se placer dans la peau d'un attaquant</b> afin d'évaluer le niveau de sécurité de tout ou partie d'un SI. Objectifs :
+<ul><li>Évaluer le niveau de sécurité en étant le plus exhaustif possible</li>
+<li>Exploiter ou non la ou les vulnérabilités <b>selon le contexte</b></li>
+<li>Rédiger un rapport de 50 à 100 pages</li>
+<li>Animer une restitution managériale au client</li></ul>
+</div></details>
+
+<details class="q"><summary>2. Quelle est la différence entre un CTF et un test d'intrusion ?</summary><div class="ans">
+Le <b>CTF est une compétition</b> et un moyen de se former à appréhender et maîtriser des attaques informatiques. Le <b>test d'intrusion n'est pas une compétition</b> : c'est une <b>mission professionnelle</b> encadrée, avec des objectifs précis, un périmètre, un mandat et un livrable.
+</div></details>
+
+<details class="q"><summary>3. Un scan de vulnérabilités est-il un test d'intrusion ? Justifiez.</summary><div class="ans">
+<b>Non.</b> Le scan de vulnérabilités n'est qu'<b>une des phases</b> d'un test d'intrusion (la phase <i>vulnerability analysis</i>). Un TI comprend aussi le pre-engagement, la collecte d'informations, le threat modeling, l'exploitation, la post-exploitation et le reporting.
+</div></details>
+
+<details class="q"><summary>4. Citez les différents profils d'attaquants.</summary><div class="ans">
+Cybercriminels ; hacktivistes ; hackers étatiques ; hackers « just for fun » ; salariés ou fonctionnaires mal intentionnés.
+</div></details>
+
+<details class="q"><summary>5. Quels sont les trois types de menaces selon le référentiel ANSSI ?</summary><div class="ans">
+Les menaces <b>stratégiques</b> (États, institutions), les menaces <b>systémiques</b> (cybercriminalité organisée, attaques de masse) et les menaces <b>hacktivistes ou isolées</b> (militants, individus).
+</div></details>
+
+<details class="q"><summary>6. Décrivez les trois approches de test d'intrusion. Laquelle ou lesquelles sont étudiées dans ce cours ?</summary><div class="ans">
+<ul><li><b>White box</b> : toutes les informations sont fournies — schéma d'architecture, comptes utilisateurs, code source</li>
+<li><b>Grey box</b> : quelques informations — nombre limité d'infos, typiquement des comptes pour passer l'étape d'authentification</li>
+<li><b>Black box</b> : aucune information — liste d'IP, noms de domaine, nom de l'entreprise</li></ul>
+Le cours porte sur la <b>grey box et la black box</b>.
+</div></details>
+
+<details class="q"><summary>7. Citez les différents types de tests d'intrusion.</summary><div class="ans">
+<b>Pentest externe</b> (sites web, API, SMTP, FTP, applicatif lourd, cloud/Entra ID) ; <b>pentest interne</b> (réseau bureautique Active Directory, Wi-Fi/Bluetooth, application lourde, réseaux industriels) ; <b>social engineering</b> (phishing, vishing, smishing, quishing, intrusion physique) ; <b>Red Team</b> (scénario réaliste) ; <b>Purple Team</b> (coopération Blue Team / Red Team) ; <b>autres audits</b> : architecture logicielle/réseau/organisationnelle, audit de code, audit à la demande.
+</div></details>
+
+<details class="q"><summary>8. Qu'est-ce qu'un auditeur / pentester ? Citez ses six qualités.</summary><div class="ans">
+Personne chargée d'<b>évaluer le niveau de sécurité d'un SI</b> afin d'identifier des vulnérabilités et de promulguer les recommandations associées.<br>
+Qualités : compétent ; faire preuve de déontologie (impartialité, conscience professionnelle) ; méthodique ; discret ; disposer de compétences rédactionnelles ; être communicatif.
+</div></details>
+
+<h3>Vulnérabilités et caractérisation</h3>
+
+<details class="q"><summary>9. Qu'est-ce qu'une vulnérabilité ? Donnez les quatre origines possibles.</summary><div class="ans">
+Une configuration trop permissive (mauvaise configuration) ; un défaut de mise à jour du système ou de l'application ; un défaut de conception ou de logique métier ; un bogue, éventuellement avec une race condition.
+</div></details>
+
+<details class="q"><summary>10. Qu'appelle-t-on des « vulnérabilités chaînées » ? Donnez un exemple.</summary><div class="ans">
+Des vulnérabilités dont l'<b>enchaînement</b> permet à l'attaquant d'aller plus loin que chacune prise isolément ; l'impact combiné est supérieur à la somme des impacts individuels.<br>
+Exemples du cours : une <b>fuite d'information technique</b> (bannière vsftpd 2.3.4) qui mène à l'exploitation d'un <b>service obsolète impacté par une vulnérabilité publique</b> ; ou un <b>Directory Listing</b> qui mène à un <b>accès public à des fichiers sensibles</b>.
+</div></details>
+
+<details class="q"><summary>11. Différenciez une vulnérabilité « technique » d'une vulnérabilité « métier ».</summary><div class="ans">
+La vuln <b>technique</b> est une faille ou faiblesse dans un composant — logiciel, système, protocole — liée à des problèmes de développement ou de configuration ; son exploitation demande des qualifications avancées en informatique.<br>
+La vuln <b>métier</b> est une lacune dans les procédures ou la gestion des données business, liée à un défaut de contrôle des processus métier ; elle peut gravement impacter la santé de l'entreprise et s'exploite avec un niveau de connaissances informatiques moindre. Exemple : acquérir une paire de baskets au prix d'une paire de chaussettes.
+</div></details>
+
+<details class="q"><summary>12. Comment caractérise-t-on une vulnérabilité selon l'ANSSI ? Quelle est l'échelle de criticité ?</summary><div class="ans">
+On établit un <b>niveau global de criticité</b> tout en proposant des recommandations, en trois étapes : <b>identifier</b> (ex. « le serveur x.x.x.x utilise HTTP » → transport de données non sécurisé), <b>déterminer</b> selon l'environnement technique la probabilité d'exploitation et les impacts potentiels, puis <b>conseiller</b> avec des recommandations techniques et organisationnelles.<br>
+Échelle : <b>Information – Mineur – Modéré – Majeur – Critique</b>.
+</div></details>
+
+<details class="q"><summary>13. Détaillez les rubriques d'une fiche de vulnérabilité (modèle simplifié).</summary><div class="ans">
+Périmètre ; description ; <b>probabilité d'exploitation globale</b> [invraisemblable, improbable, possible, probable, quasi certaine] décomposée en condition d'exploitation [utilisateur anonyme, utilisateur authentifié standard/tech/admin], facilité technique d'exploitation [0 à 4] et facilité de découverte [0 à 4] ; <b>impact global</b> [négligeable, mineur, modéré, majeur, critique] décomposé en impact technique [disponibilité, intégrité, confidentialité, traçabilité] et impact métier [image de marque, financier, violation de la vie privée, non-conformité] ; <b>recommandations</b> avec priorité [long, moyen, court, très court terme], responsable des corrections [développement, système, réseau, sécurité] et difficulté [triviale, moyenne, complexe, très complexe].
+</div></details>
+
+<details class="q"><summary>14. Quelle est la différence entre une menace et un risque ? Citez-les.</summary><div class="ans">
+Les <b>menaces</b> sont les <b>impacts techniques</b> : disponibilité (arrêt de services, suppression de ressources), intégrité (modification ou corruption de données), confidentialité (exfiltration de données sensibles), traçabilité (désactivation ou falsification des logs).<br>
+Les <b>risques</b> sont les <b>impacts métier</b> : image de marque (réputation, confiance des clients), financier (pertes directes et coûts de remédiation), violation de la vie privée (exposition de DCP), non-conformité (amendes, restrictions réglementaires).
+</div></details>
+
+<details class="q"><summary>15. Qu'est-ce que le CVSS ? Quelles sont ses trois métriques principales ?</summary><div class="ans">
+Le <b>Common Vulnerability Scoring System</b> est un standard international américain d'évaluation de la <b>gravité</b> des vulnérabilités (CVE, mais pas que). Il permet de <b>prioriser</b> la correction des failles et fournit un score <b>objectif et reproductible</b> de <b>0 à 10</b>, 10 étant critique.<br>
+Métriques : <b>Base</b> (caractéristiques intrinsèques : complexité d'exploitation, impact sur confidentialité/intégrité/disponibilité), <b>Temporelle</b> (évolution du risque selon les correctifs et la disponibilité des exploits), <b>Environnementale</b> (impact spécifique au contexte de l'organisation).
+</div></details>
+
+<details class="q"><summary>16. Quelles sont les limites du CVSS ?</summary><div class="ans">
+<ul><li><b>Focalisation sur la vulnérabilité seule</b> : mesure la gravité technique sans tenir compte de la probabilité d'exploitation → sur- ou sous-évaluation de la menace</li>
+<li><b>Pas de prise en compte de la kill chain</b> : chaque vuln est évaluée isolément, alors que l'attaquant les chaîne → plusieurs failles moyennes peuvent devenir critiques</li>
+<li><b>Pas de contexte métier</b> : un serveur AD et une machine de test ont le même poids → décisions déconnectées de l'impact business</li>
+<li><b>Effet de surconfiance</b> : se fier uniquement au CVSS fait ignorer des failles « moyennes » activement exploitées dans la nature</li>
+<li><b>Complexité d'évaluation</b> : seul le score de Base est souvent publié, ce qui standardise au détriment de la pertinence</li></ul>
+</div></details>
+
+<h3>Méthodologie</h3>
+
+<details class="q"><summary>17. Citez et expliquez les sept phases de la méthodologie PTES.</summary><div class="ans">
+<ol><li><b>Pre-engagement</b> : phase commerciale, convention de service et mandat d'audit</li>
+<li><b>Intelligence gathering</b> : collecte d'informations publiques, approche passive et active</li>
+<li><b>Threat modeling</b> : déterminer la valeur de chaque cible et modéliser les impacts des menaces identifiées</li>
+<li><b>Vulnerability analysis</b> : étude des failles pour identifier des vecteurs d'attaque plausibles</li>
+<li><b>Exploitation</b> : tirer parti d'une faille sans altérer l'intégrité de la ressource</li>
+<li><b>Post-exploitation</b> : élévation de privilèges, vol d'identifiants, persistance, identification des données de valeur</li>
+<li><b>Reporting</b> : partie managériale et partie technique</li></ol>
+<span class="note">Autres méthodologies : OSSTMM, OWASP Testing Guide, ISSAF, NIST SP 800-115, CREST.</span>
+</div></details>
+
+<details class="q"><summary>18. Que doit contenir a minima un mandat d'audit ?</summary><div class="ans">
+Le <b>périmètre</b> (adresses IP, DNS) ; les <b>tranches horaires</b> des tests ; les <b>IP publiques autorisées</b> pour mener les tests ; le <b>contact technique</b> (DSI, RSSI, SysAdmin) ; la <b>signature</b> du commanditaire de l'audit et du prestataire d'hébergement s'il existe.
+</div></details>
+
+<details class="q"><summary>19. Différenciez l'approche passive et l'approche active lors de l'intelligence gathering.</summary><div class="ans">
+L'approche <b>passive</b> ne touche pas la cible : recherche d'informations en source ouverte, inspection du site (quel serveur web, quels frameworks). L'approche <b>active</b> interagit avec la cible : scanners de ports et services, scan de répertoires, fuzzing.
+</div></details>
+
+<details class="q"><summary>20. Comparez les analyses de vulnérabilités automatique, semi-automatique et manuelle.</summary><div class="ans">
+<ul><li><b>Automatique</b> (Nessus, OpenVAS) : permet de dégrossir de grands périmètres, mais beaucoup de faux positifs</li>
+<li><b>Semi-automatique</b> (Metasploit, Nmap, NetExec) : moins de faux positifs, mais certains outils ne sont pas à jour donc la détection peut être biaisée</li>
+<li><b>Manuelle</b> (ses doigts, son clavier, sa tête) : plus précise, notamment pour la logique métier, mais lente et parfois beaucoup d'efforts pour aucun résultat probant</li></ul>
+Attention à la <b>portée</b> du scan (respecter le périmètre) et à son <b>intensité</b> (surcharge de bande passante, DoS possible).
+</div></details>
+
+<details class="q"><summary>21. Quels comportements sont à bannir lors de la phase d'exploitation ?</summary><div class="ans">
+Utiliser des exploits non reconnus par la communauté ; ne pas prévenir le client avant d'exploiter des vulnérabilités jugées à risque (BOF, DoS) ; ne pas prévenir le client si un test se passe mal, par exemple le down temporaire d'un serveur.
+</div></details>
+
+<details class="q"><summary>22. Que fait-on pendant la phase de post-exploitation ?</summary><div class="ans">
+Trouver un chemin d'<b>élévation de privilèges</b> (utilisateur standard → administrateur) ; tenter de <b>dérober les identifiants</b> d'autres comptes (password spraying, brute force) ; assurer le <b>maintien de la connexion</b> en déposant une backdoor, à supprimer après l'audit ; déterminer les <b>informations sensibles</b> de plus grande valeur ; récolter des <b>informations connexes</b> sur le réseau.
+</div></details>
+
+<details class="q"><summary>23. Quelle est la structure type d'un rapport de test d'intrusion ?</summary><div class="ans">
+<b>Introduction</b> (contexte de l'audit, acteurs, périmètre, conditions de tests) ; <b>partie managériale</b> (conclusion avec synthèse et points positifs/négatifs, puis plan d'actions priorisé) destinée aux DSI/RSSI/DG sans détails trop techniques ; <b>partie technique</b> (services actifs, présentation de chaque vulnérabilité sous forme de fiche vuln, scénario d'intrusion) détaillant les actions menées pour chaque actif non conforme à l'état de l'art ; <b>annexes</b>.
+</div></details>
+
+<details class="q"><summary>24. Comparez Kali Linux et Exegol.</summary><div class="ans">
+<b>Kali</b> est une distribution Linux spécialisée très populaire : mises à jour très fréquentes, plus de 600 outils dédiés, GUI agréable ; mais ses outils sont parfois non à jour voire inutilisables en l'état.<br>
+<b>Exegol</b> est un environnement de pentesting <b>conteneurisé</b> avec des outils pré-packagés : fini les conflits de dépendances ; mais très lourd, une image community dépasse 50 Go, et il faut être à l'aise avec Docker.
+</div></details>
+
+<h3>Attaques et systèmes</h3>
+
+<details class="q"><summary>25. Citez les grandes familles d'attaques informatiques.</summary><div class="ans">
+Malwares ; phishing ; web vulnerabilities ; DoS/DDoS ; weak/old system configurations ; attaques sur les mots de passe (brute force) ; public vulnerabilities ; MITM ; wireless attacks ; illegitimate access.<br>
+<span class="note">Abordées dans le cours : configurations faibles ou anciennes, mots de passe, vulnérabilités publiques, MITM, accès illégitimes.</span>
+</div></details>
+
+<details class="q"><summary>26. Décrivez les types d'attaques par force brute en pre-auth.</summary><div class="ans">
+<ul><li><b>Password spraying</b> : des utilisateurs réels et <b>un seul</b> mot de passe réel ou probable (Septembre2024, Company2024) — on vérifie d'abord que ces utilisateurs existent réellement</li>
+<li><b>password = username</b> : le login est utilisé comme mot de passe</li>
+<li><b>Dictionary</b> : des utilisateurs communs (admin, adm) et <b>X</b> mots de passe, de préférence customisés au contexte de l'audit</li></ul>
+</div></details>
+
+<details class="q"><summary>27. Quelles techniques permettent d'attaquer un hash hors ligne ?</summary><div class="ans">
+<ol><li>Comparer les mots de passe hachés avec des <b>bases publiques de hashs cassés</b> ayant fuité</li>
+<li><b>Attaque par dictionnaire</b> avec des règles de dérivation de caractères (a=@, s=$)</li>
+<li><b>Rainbow tables</b>, de plus en plus obsolètes</li>
+<li><b>Brute force incrémental</b> avec custom rules</li></ol>
+</div></details>
+
+<details class="q"><summary>28. Qu'est-ce qu'une rainbow table ? Avantages et inconvénients ?</summary><div class="ans">
+Table <b>précalculée</b> contenant des correspondances entre des valeurs de hachage et leurs entrées originales.<br>
+<b>Avantage :</b> évite de recalculer les hachages à chaque fois, d'où un gain de temps et de puissance de calcul.<br>
+<b>Inconvénients :</b> nécessite beaucoup d'espace de stockage et devient <b>inefficace face au salage et au poivrage</b>.
+</div></details>
+
+<details class="q"><summary>29. Qu'est-ce que le salage et le poivrage ? Quelle différence ?</summary><div class="ans">
+Le <b>salage</b> ajoute une chaîne <b>aléatoire et unique</b> à chaque mot de passe avant hachage ; le sel est stocké de manière sécurisée avec le hash en base. Deux utilisateurs ayant le même mot de passe auront donc des hashs différents.<br>
+Le <b>poivrage</b> ajoute une chaîne <b>fixe, identique pour tous les utilisateurs</b>, et <b>non stockée en base de données</b>. Deux utilisateurs ayant le même mot de passe auront le même hash.
+</div></details>
+
+<details class="q"><summary>30. Qu'entend-on par « illegitimate access » ?</summary><div class="ans">
+<b>Virtuellement, contre un SI :</b> <i>bypassing</i> (contournement réseau, d'authentification, de filtres de sécurité), <i>escaping</i> (SSH jail escape, container escaping), <i>hijacking</i> (session take-over, vol de jetons de session).<br>
+<b>Physiquement, en Red Team uniquement :</b> vishing (appels téléphoniques malicieux) et intrusion physique (accès par badge, accès au réseau).
+</div></details>
+
+<details class="q"><summary>31. Qu'est-ce qu'une attaque MITM ? Quelles en sont les déclinaisons et pourquoi décline-t-elle ?</summary><div class="ans">
+Le <b>Man In The Middle</b> consiste à s'intercaler dans les communications ; il n'est possible que sur des <b>réseaux internes</b>.<br>
+<b>Sniffing passif</b> : voler les communications en clair. <b>Sniffing actif</b> : spoofing (DNS, ARP), relaying (NTLM relay), tampering (vol de cookies), stripping (SSL/TLS).<br>
+Elle décline car : moins il y a d'acteurs actifs sur le réseau, moins elle réussit ; les protocoles intègrent de plus en plus nativement le <b>chiffrement</b> et la <b>segmentation réseau</b>, et un trafic chiffré élimine quasiment la possibilité de l'attaque ; les organisations ont pris conscience des enjeux de sécurité.
+</div></details>
+
+<details class="q"><summary>32. Pourquoi dit-on que Linux est « secure by design » ? D'où viennent alors les élévations de privilèges ?</summary><div class="ans">
+Parce qu'il offre une <b>meilleure gestion des privilèges</b> (utilisateurs et entre processus), des <b>outils de sécurité avancés intégrés</b> (AppArmor, gestion des privilèges) et <b>beaucoup moins de logiciels préinstallés</b> que Windows.<br>
+En situation réelle, les chemins d'élévation viennent surtout des <b>applications tierces vulnérables</b> (Apache, OpenSSH, Squid) et des <b>configurations poreuses d'administrateurs</b> (droits trop lestes).
+</div></details>
+
+<details class="q"><summary>33. Que faut-il observer lors d'une post-exploitation sur un système Linux ?</summary><div class="ans">
+La nomenclature des fichiers ; les droits des fichiers ; le type des fichiers (commande <code>file</code>) ; les processus et les tâches automatisées cron ; les variables d'environnement ; le contenu des fichiers via des recherches récursives en masse ; les versions des services et du noyau. On s'aide d'outils de détection comme linpeas et des cheat sheets connues.
+</div></details>
+
+<details class="q"><summary>34. Quelle est la différence entre un conteneur et une machine virtuelle ?</summary><div class="ans">
+Un <b>conteneur</b> est une virtualisation de <b>processus</b> afin d'émuler un service ou une application ; une <b>machine virtuelle</b> est une virtualisation de <b>composants</b> (RAM, CPU, etc.) pour émuler un OS complet.
+</div></details>
+
+<details class="q"><summary>35. Quels sont les vecteurs d'attaque contre un environnement Docker ?</summary><div class="ans">
+<ul><li><b>Fichiers de configuration lisibles ou exposés</b> des images : Dockerfile, docker-compose.yml contenant tokens API, mots de passe, IP</li>
+<li><b>Depuis l'hôte Docker</b> : permissions Docker, fichiers de configuration de Docker lui-même lisibles</li>
+<li><b>Depuis le réseau</b> : Docker Registry sur le port 5000 (supply chain attack), socket Docker exposé sans TLS sur le port 2375</li>
+<li><b>Depuis l'intérieur d'un conteneur</b> : une mauvaise configuration intrinsèque peut mener à un container escaping</li></ul>
+</div></details>
+
+<h3>Active Directory</h3>
+
+<details class="q"><summary>36. Qu'est-ce qu'un Active Directory ? Quels objets contient-il ?</summary><div class="ans">
+Un <b>annuaire propriétaire dématérialisé</b> d'une organisation, utilisant le protocole <b>LDAP/LDAPS</b> sur les ports <b>389 et 636</b>. Il contient des objets : utilisateurs, groupes, ordinateurs, imprimantes, ainsi que des <b>OU</b> (unités d'organisation), qui sont des conteneurs d'objets. Une <b>forêt</b> AD est une collection d'<b>arbres</b> (domaines) liés ou non entre eux.
+</div></details>
+
+<details class="q"><summary>37. Pourquoi dit-on que l'AD est un SPoF et un SPoC ?</summary><div class="ans">
+<b>SPoF — Single Point of Failure :</b> en cas d'indisponibilité de l'AD, si toutes les applications métier y sont interconnectées, aucune ne sera disponible car les collaborateurs ne pourront pas s'authentifier, ce qui paralyse tout ou partie de l'activité.<br>
+<b>SPoC — Single Point of Compromise :</b> si le domaine est compromis, l'attaquant peut contrôler tout ou partie des autres ressources du SI (applications métier, messagerie, serveurs de fichiers, hyperviseurs, serveurs de sauvegarde) si elles y sont interconnectées.<br>
+Conclusion : ne pas interconnecter toutes les authentifications à l'AD, surtout les ressources sensibles.
+</div></details>
+
+<details class="q"><summary>38. Différenciez SAM, LSASS et NTDS.dit.</summary><div class="ans">
+<ul><li><b>SAM</b> : stocke les hashs des comptes <b>locaux</b>, dans <code>C:\Windows\System32\Config\SAM</code>, présent sur tous les Windows. Impact : compromission locale ; sans LAPS, mouvement latéral possible en réutilisant le hash de l'admin local.</li>
+<li><b>LSASS</b> : stocke les <b>secrets d'authentification</b> des utilisateurs actuellement ou récemment connectés, en <b>RAM</b>, présent sur tous les Windows. Impact : vol d'identifiants pouvant mener à la compromission d'autres serveurs.</li>
+<li><b>NTDS.dit</b> : stocke les hashs des comptes utilisateurs et machines <b>du domaine</b>, dans <code>C:\Windows\NTDS\NTDS.dit</code>, uniquement sur les <b>contrôleurs de domaine</b>. Impact : compromission du domaine.</li></ul>
+</div></details>
+
+<details class="q"><summary>39. Expliquez le fonctionnement du protocole NTLM.</summary><div class="ans">
+Trois messages : <b>NEGOTIATE</b>, le client contacte le serveur et annonce ses capacités (versions supportées, flags, options de sécurité) ; <b>CHALLENGE</b>, le serveur répond avec un <b>nonce aléatoire de 8 octets</b> et ses métadonnées ; <b>AUTHENTICATE</b>, le client calcule une réponse à partir du challenge et de son <b>hash NT</b> puis la renvoie avec son nom d'utilisateur et son domaine.<br>
+Ensuite, le serveur transmet le triplet (username, challenge, réponse) au DC via <b>Netlogon (MS-NRPC)</b> ; le DC recalcule la réponse à partir du hash stocké dans NTDS.dit et répond true/false.
+</div></details>
+
+<details class="q"><summary>40. Quels sont les prérequis d'une attaque NTLM Relay ?</summary><div class="ans">
+<ul><li>Pas ou faible <b>cloisonnement réseau</b> : communication possible entre l'attaquant, la victime et les serveurs cibles</li>
+<li>Les protocoles de <b>couche 7</b> utilisés (SMB, HTTP, LDAP) doivent supporter l'authentification NTLM, et les mécanismes de protection contre le relais doivent être <b>absents ou désactivés</b> (SMB signing, LDAP signing)</li>
+<li>Le <b>compte relayé</b> doit disposer des droits nécessaires sur la cible visée</li></ul>
+</div></details>
+
+<details class="q"><summary>41. Quelle est la différence entre une réponse NTLMv2 et un hash NT ?</summary><div class="ans">
+La <b>réponse NTLMv2</b> est le résultat d'un mécanisme challenge/réponse : beaucoup plus robuste donc plus difficile à casser, elle peut être utilisée dans une attaque <b>NTLM relay</b> mais <b>pas</b> pour un Pass-the-Hash.<br>
+Le <b>hash NT</b> est simplement le mot de passe haché de l'utilisateur : il permet une attaque <b>Pass-the-Hash</b> sans avoir à retrouver le mot de passe en clair, mais il <b>ne peut pas</b> servir à un NTLM relay car ce n'est pas un protocole d'authentification, seulement un format de hash.
+</div></details>
+
+<details class="q"><summary>42. Expliquez le fonctionnement de Kerberos.</summary><div class="ans">
+Protocole d'authentification basé sur des <b>tickets</b> délivrés par un tiers de confiance, le <b>KDC</b> (port 88), hébergé sur chaque DC. Il se décompose en « 2AS 2TGS 2AP » :
+<ul><li><b>AS (1-2)</b> : le client prouve son identité en envoyant un <b>timestamp chiffré</b> avec sa clé dérivée de son mot de passe — la <b>pré-authentification</b>. Le KDC renvoie un <b>TGT</b> chiffré avec la clé du compte <b>krbtgt</b> et contenant le <b>PAC</b> (SID, groupes), plus une clé de session.</li>
+<li><b>TGS (3-4)</b> : le client présente son TGT et un <b>authenticator</b> chiffré avec la clé de session, en précisant le service via son <b>SPN</b>. Le KDC renvoie un <b>Service Ticket</b> chiffré avec la clé du compte de service.</li>
+<li><b>AP (5-6)</b> : le client présente le ST <b>directement au service</b>, qui le déchiffre avec sa propre clé, lit le PAC et accorde l'accès — <b>sans contacter le DC</b>. L'AP-REP, optionnel, assure l'authentification mutuelle.</li></ul>
+</div></details>
+
+<details class="q"><summary>43. Qu'est-ce que le Kerberoasting ? Qu'est-ce qu'un SPN ?</summary><div class="ans">
+Le <b>Kerberoasting</b> consiste à demander un <b>Service Ticket</b> pour un compte possédant un SPN ; ce ticket est chiffré avec la <b>service key</b>, c'est-à-dire la clé secrète du compte propriétaire du SPN, <b>dérivée de son mot de passe</b>. On casse donc le ticket <b>hors ligne</b> pour retrouver ce mot de passe.<br>
+Un <b>SPN</b> (Service Principal Name) est un identifiant unique associant un service, par exemple <code>HTTP/srv-prod-001.spoonable.local</code>, à un compte AD afin de permettre son authentification via Kerberos.
+</div></details>
+
+<details class="q"><summary>44. Comparez NTLM et Kerberos.</summary><div class="ans">
+<ul><li><b>Modèle</b> : challenge/réponse entre client et serveur vs tickets délivrés par le KDC</li>
+<li><b>Rôle du DC</b> : sollicité à chaque authentification via Netlogon vs seulement à l'émission des tickets, le service validant seul le ST</li>
+<li><b>Authentification mutuelle</b> : absente vs présente via l'AP-REP</li>
+<li><b>Secret</b> : hash NT directement (MD4, non salé) vs clés dérivées du mot de passe (AES salé, ou RC4 = hash NT)</li>
+<li><b>Délégation</b> : non prévue vs native (unconstrained, constrained, RBCD)</li>
+<li><b>Prérequis</b> : aucun, accès par IP vs DNS, SPN valides et synchronisation horaire à ±5 min</li>
+<li><b>Attaques</b> : relay, coercition, pass-the-hash, cassage NetNTLM vs AS-REP roasting, Kerberoasting, pass-the-ticket, Golden/Silver tickets, abus de délégation</li>
+<li><b>Durcissement</b> : signature SMB/LDAP, EPA, channel binding vs AES uniquement, pré-auth obligatoire, gMSA, Protected Users, rotation krbtgt</li></ul>
+</div></details>
+
+<details class="q"><summary>45. Différenciez un primary token d'un impersonate token. Quels sont les prérequis d'une attaque Impersonate ?</summary><div class="ans">
+Le <b>primary token</b> est attribué à un <b>processus</b>, obtenu suite à une authentification <b>interactive</b>, et des identifiants de connexion <b>sont stockés dans LSASS</b>.<br>
+L'<b>impersonate token</b> est attribué à un <b>thread</b>, obtenu principalement via une authentification <b>réseau</b>, et <b>aucun identifiant n'est stocké dans LSASS</b>.<br>
+Prérequis de l'attaque : être <b>administrateur local</b> du serveur, <b>contourner l'EDR</b>, et qu'un <b>utilisateur du domaine plus privilégié se soit déjà connecté</b>. Objectif : usurper son token pour exécuter des commandes à sa place.
+</div></details>
+
+<details class="q"><summary>46. Quels sont les objectifs d'un auditeur en environnement Windows ? Et ceux d'un attaquant ?</summary><div class="ans">
+<b>Auditeur :</b> compromettre des actifs stratégiques avec le <b>niveau d'habilitation le plus faible possible</b> ; devenir administrateur du domaine si possible ; dumper le fichier <b>NTDS.dit</b> ; casser les hashs et les rejouer pour compromettre d'autres comptes stratégiques (PDG, DAF, DSI, DRH).<br>
+<b>Attaquant, objectifs primaires :</b> rester <b>silencieux</b> (pas de scan de masse), se fondre dans l'activité légitime (LOTL), compromettre des serveurs anciens non monitorés, évaluer la valeur des actifs en vue de leur exfiltration et monétisation, assurer une <b>persistance durable</b>.<br>
+<b>Objectifs subsidiaires :</b> lateral movement et pivoting, parasiter les activités (DoS interne, rançongiciel, backdoor, falsification des traces), attaquer les actifs cloud synchronisés (O365, Entra ID).
+</div></details>
+
+<h3>Recommandations</h3>
+
+<details class="q"><summary>47. Expliquez le modèle de Tiering. Combien de comptes un SysAdmin in-chief devrait-il posséder ?</summary><div class="ans">
+<ul><li><b>Tier −1</b> : infrastructure hébergeant ou restaurant les VM mais <b>située en dehors de l'AD</b> (hyperviseurs, solutions de sauvegarde) ; sa compromission contourne les protections des autres tiers si les disques ne sont pas chiffrés</li>
+<li><b>Tier 0</b> : composants contrôlant les <b>identités</b> — contrôleurs de domaine, autorité de certification, comptes Domain Admin ; la couche la plus importante</li>
+<li><b>Tier 1</b> : serveurs et <b>applications métier</b>, bases de données, serveurs de fichiers, gestion du parc (SCCM, WSUS, SCOM)</li>
+<li><b>Tier 2</b> : <b>postes de travail</b> et terminaux des utilisateurs, la couche la plus à risque et le point d'entrée habituel des attaquants</li></ul>
+Un administrateur d'un tier ne doit jamais se connecter aux autres couches, et seuls les flux nécessaires sont ouverts entre couches.<br>
+<b>Un SysAdmin in-chief devrait posséder 4 comptes :</b> T0, T1, T2 et son compte utilisateur standard sans privilège.
+</div></details>
+
+<details class="q"><summary>48. Citez des recommandations générales de durcissement d'un SI.</summary><div class="ans">
+Segmenter puis durcir le réseau physique et logique (macro et micro segmentation) ; contrôle d'accès au réseau physique (NAC 802.1X, port security, filtrage MAC, DHCP snooping) ; gestion de l'obsolescence et des patchs ; gestion des comptes avec le <b>principe du moindre privilège</b> ; démarche DevSecOps (pas de secrets en clair dans la CI/CD) ; durcir les serveurs (chiffrement des disques, AV, EDR, XDR) ; bannir les protocoles non chiffrés (HTTP, TELNET) ; former les équipes ; loguer, alerter et analyser les journaux ; sauvegarder selon le principe <b>3-2-1</b>, chiffré, avec une copie immuable WORM ; auditer proactivement ; disposer d'un plan de réponse aux incidents ; utiliser des bastions après authentification VPN ; mettre en œuvre une <b>deceptive security</b> avec des honeypots.
+</div></details>
+
+<details class="q"><summary>49. Quelles sont les mauvaises pratiques à éviter pendant un test d'intrusion ?</summary><div class="ans">
+Lancer un brute force sans avoir consulté la politique de mot de passe ; utiliser des techniques pouvant impacter la disponibilité ou l'intégrité ; ne pas évaluer l'impact d'une commande avant de l'exécuter ; auditer un réseau adjacent sans autorisation écrite ; utiliser des outils de sources non fiables ; perturber les activités d'un salarié sans informer les tierces parties ; supprimer des fichiers déposés sur le réseau du client ; ne pas respecter les tranches horaires ; négliger la sécurité physique ; juger le SI du client ; oublier de collecter des preuves ; omettre de signaler immédiatement une vulnérabilité critique ou un incident.
+</div></details>
+
+<details class="q"><summary>50. Comment prioriser la correction des vulnérabilités en conditions réelles ?</summary><div class="ans">
+Sur environ 108 000 CVE, moins de 5 % représentent un vrai risque opérationnel ; une vulnérabilité non observée en environnement réel a peu d'impact pratique.
+<ul><li>Présente, PoC public, accessible depuis Internet → priorité <b>urgente</b></li>
+<li>Présente, pas d'exploit connu mais facilement créable, accessible depuis Internet → priorité <b>importante</b></li>
+<li>Présente, sans exploit connu ni accessible depuis Internet → priorité <b>intermédiaire</b></li>
+<li>Présente, sans exploit connu, non accessible depuis Internet, exploitabilité très complexe → priorité <b>basse</b></li>
+<li>Présente mais non observable en environnement réel et non exposée → priorité <b>négligeable</b></li></ul>
+</div></details>
+
+<details class="q"><summary>51. Différenciez IDS, IPS et UTM.</summary><div class="ans">
+L'<b>IDS</b> est un équipement <b>passif</b> qui surveille les activités du réseau ou du système pour <b>détecter</b> des comportements ou signes d'intrusion. L'<b>IPS</b> est un équipement <b>actif</b> qui va au-delà de la détection et peut <b>bloquer ou filtrer</b> le trafic malveillant en prenant des mesures immédiates. L'<b>UTM</b> est une solution « all in one » qui combine plusieurs fonctions dans un seul équipement : IDS, IPS, routing, firewall, filtrage d'URL, VPN.
+</div></details>
+
+<details class="q"><summary>52. Différenciez un exploit d'une payload.</summary><div class="ans">
+L'<b>exploit</b> est le script permettant de vérifier ou d'exploiter la présence d'une vulnérabilité dans un système — l'analogie du cours : le missile. La <b>payload</b> (charge utile) est la portion de code permettant d'exécuter une action malveillante — l'ogive du missile. En règle générale un exploit contient une payload, mais il existe des exploits « payload-less » qui servent uniquement à confirmer la présence de la vulnérabilité.
+</div></details>
+
+<details class="q"><summary>53. Différenciez pivoting, lateral movement et persistence.</summary><div class="ans">
+Le <b>pivoting</b> consiste, après avoir compromis un premier système, à l'utiliser comme point de départ pour attaquer d'autres systèmes d'un réseau <b>initialement inatteignable</b>. Le <b>lateral movement</b> est la progression <b>horizontale</b> à travers le réseau d'un système à l'autre, par exemple par rejeu de mot de passe. La <b>persistence</b> consiste à maintenir sa présence dans le SI après l'intrusion initiale afin d'assurer un accès continu et prolongé.
+</div></details>
+
+<details class="q"><summary>54. Différenciez AppArmor et SELinux.</summary><div class="ans">
+Ce sont deux modules de sécurité Linux avancés de vocation très similaire, fournissant des mécanismes de contrôle d'accès précis au niveau du système d'exploitation. <b>AppArmor</b> utilise un modèle de profil basé sur le <b>chemin d'accès</b> : les profils définissent les chemins auxquels l'application peut accéder. <b>SELinux</b> utilise un modèle basé sur les <b>étiquettes</b> : chaque fichier, processus et ressource reçoit un label, et les politiques sont définies en fonction de ces labels.
+</div></details>
+
+<details class="q"><summary>55. Quels sont les avantages et inconvénients de l'IA agentique pour le pentest ?</summary><div class="ans">
+<b>Avantages :</b> gain de temps pour comprendre des termes techniques complexes, générer ou adapter rapidement des PoC, analyser de grandes quantités de code, suggérer des pistes à partir des résultats observés, rédiger les livrables.<br>
+<b>Inconvénients :</b> perte de maîtrise des outils et techniques à moyen/long terme ; question de la souveraineté des données pour les IA grand public ; risque de DoS si l'IA n'est pas bridée ; fausse impression de fiabilité avec des pistes pertinentes en apparence mais inadaptées ; l'IA ne possède pas la connaissance complète du <b>contexte métier</b> du client.
+</div></details>
+<h2 id="qcm"><span class="n">XI.</span> QCM — 48 questions</h2>
+<p class="note">Une seule bonne réponse par question. Clique sur la réponse que tu penses juste : la correction et l'explication s'affichent immédiatement. Les propositions sont mélangées à chaque rechargement.</p>
+
+<div class="scorebar">
+  <span>Score : <b id="sc">0</b> / <span id="tot">0</span></span>
+  <span id="pct" class="note"></span>
+  <button class="btn" onclick="location.reload()">Recommencer</button>
+</div>
+
+<div id="qcm"></div>
+
+</div>
+
+<footer>
+Fiche de révision — Sécurité offensive des systèmes, cours 1 &amp; 2 · 4ICS<br>
+Source : supports de cours de Geoffrey Sauvageot-Berland. Usage strictement éducatif.
+</footer>
+
+<script>
+const QCM=[
+{q:"Combien de phases compte la méthodologie PTES ?",o:["Cinq phases","Six phases","Sept phases","Huit phases"],a:2,e:"Pre-engagement, Intelligence gathering, Threat modeling, Vulnerability analysis, Exploitation, Post-exploitation, Reporting."},
+{q:"Pendant quelle phase le mandat d'audit est-il rédigé ?",o:["Pre-engagement","Threat modeling","Intelligence gathering","Vulnerability analysis"],a:0,e:"Une fois le contrat conclu, le mandat d'audit est rédigé : périmètre, tranches horaires, IP autorisées, contact technique, signatures."},
+{q:"Un scan de vulnérabilités correspond à quoi ?",o:["Une phase d'un test d'intrusion","Un test d'intrusion complet","Une compétition de type CTF","Un audit de code applicatif"],a:0,e:"Le scan de vulnérabilités n'est qu'une des phases d'un test d'intrusion, pas un test d'intrusion en soi."},
+{q:"Quelle approche ne fournit qu'une liste d'IP, des noms de domaine et le nom de l'entreprise ?",o:["White box","Grey box","Black box","Purple box"],a:2,e:"Black box = aucune information. La white box donne tout, la grey box un nombre limité d'infos."},
+{q:"Dans la caractérisation ANSSI, la traçabilité est classée comme :",o:["Un impact technique","Un impact métier","Une recommandation","Une probabilité"],a:0,e:"Les impacts techniques, appelés menaces, sont la disponibilité, l'intégrité, la confidentialité et la traçabilité."},
+{q:"L'atteinte à l'image de marque est classée comme :",o:["Un impact technique","Un risque métier","Une menace interne","Un score de gravité"],a:1,e:"Les impacts métier, appelés risques : image de marque, financier, violation de la vie privée, non-conformité."},
+{q:"Sur quelle plage s'étend un score CVSS ?",o:["De 0 à 5","De 0 à 10","De 1 à 100","De 0 à 20"],a:1,e:"Le score va de 0 à 10, où 10 correspond à une vulnérabilité critique."},
+{q:"Laquelle n'est pas une métrique principale du CVSS ?",o:["Base","Temporelle","Opérationnelle","Environnementale"],a:2,e:"Les trois métriques principales sont Base, Temporelle et Environnementale."},
+{q:"Quel est le dernier niveau de l'échelle de criticité ANSSI ?",o:["Majeur","Élevé","Critique","Sévère"],a:2,e:"Information, Mineur, Modéré, Majeur, Critique."},
+{q:"Le Directory Listing appartient à quelle famille de vulnérabilité ?",o:["Vulnérabilité technique","Vulnérabilité métier","Vulnérabilité physique","Vulnérabilité humaine"],a:0,e:"C'est une faiblesse de configuration d'un composant, donc une vulnérabilité technique."},
+{q:"L'accès public à des fichiers sensibles appartient à quelle famille ?",o:["Vulnérabilité technique","Vulnérabilité métier","Vulnérabilité réseau","Vulnérabilité logicielle"],a:1,e:"C'est une lacune dans la gestion des données business, donc une vulnérabilité métier, exploitable avec peu de compétences."},
+{q:"Combien de qualités sont attendues chez un auditeur ?",o:["Quatre qualités","Cinq qualités","Six qualités","Sept qualités"],a:2,e:"Compétent, déontologue, méthodique, discret, bon rédacteur, communicatif."},
+{q:"Que désigne le vishing ?",o:["Des appels téléphoniques malicieux","Des SMS frauduleux envoyés en masse","Des QR codes piégés et redirigeants","Des courriels de hameçonnage ciblés"],a:0,e:"Vishing = voice phishing. Smishing pour les SMS, quishing pour les QR codes, phishing pour les courriels."},
+{q:"Que désigne le quishing ?",o:["Attaque par SMS frauduleux","Attaque par QR code piégé","Attaque par appel vocal","Attaque par courriel piégé"],a:1,e:"Le quishing utilise un QR code malveillant pour rediriger la victime."},
+{q:"Qu'est-ce qu'une Purple Team ?",o:["Coopération entre Blue et Red Team","Scénario d'attaque réaliste et furtif","Audit organisationnel du système","Test d'intrusion en boîte blanche"],a:0,e:"La Purple Team fait collaborer la Blue Team défensive et la Red Team offensive."},
+{q:"En quoi consiste le password spraying ?",o:["Un mot de passe testé sur plusieurs utilisateurs","Plusieurs mots de passe testés sur un utilisateur","Le login utilisé comme mot de passe du compte","Des hashs comparés à des bases publiques"],a:0,e:"Password spraying : des utilisateurs réels, un seul mot de passe réel ou probable, pour éviter le verrouillage des comptes."},
+{q:"Face à quoi les rainbow tables deviennent-elles inefficaces ?",o:["Au salage et au poivrage","Au chiffrement des disques","À la signature SMB activée","Aux politiques de mots de passe"],a:0,e:"Le salage et le poivrage modifient l'entrée hachée, ce qui invalide les tables précalculées."},
+{q:"Le poivrage se caractérise par une chaîne :",o:["Aléatoire et unique par utilisateur","Fixe et non stockée en base","Stockée avec le hash en base","Régénérée à chaque connexion"],a:1,e:"Le poivre est le même pour tous les utilisateurs et n'est pas stocké en base de données."},
+{q:"Où est conservé le sel dans le cas du salage ?",o:["De façon sécurisée avec le hash","Uniquement dans le code source","Nulle part, il reste en mémoire","Dans un fichier de configuration"],a:0,e:"Le sel est aléatoire et unique par utilisateur, et il est stocké de manière sécurisée avec le mot de passe haché."},
+{q:"Où trouve-t-on le fichier NTDS.dit ?",o:["Sur tous les postes clients et serveurs Windows","Uniquement sur les contrôleurs de domaine","Uniquement sur les serveurs applicatifs","Sur toutes les machines hors domaine"],a:1,e:"NTDS.dit contient les hashs des comptes du domaine et ne se trouve que sur les DC, dans C:\\Windows\\NTDS\\."},
+{q:"Où LSASS conserve-t-il les secrets d'authentification ?",o:["Dans la base de registre","Dans la mémoire vive","Dans un fichier chiffré","Sur le disque système"],a:1,e:"LSASS garde en RAM les secrets des utilisateurs actuellement ou récemment connectés, d'où l'intérêt d'en faire un dump."},
+{q:"Dans quel répertoire se trouve la base SAM ?",o:["C:\\Windows\\NTDS\\","C:\\Windows\\System32\\Config\\","C:\\Program Files\\Windows\\","C:\\Users\\Default\\AppData\\"],a:1,e:"La SAM contient les hashs des comptes locaux de la machine."},
+{q:"Quelle est la taille du nonce envoyé dans le message CHALLENGE de NTLM ?",o:["4 octets","8 octets","16 octets","32 octets"],a:1,e:"Le serveur répond avec un server challenge, nonce aléatoire de 8 octets."},
+{q:"Via quel protocole le serveur transmet-il le triplet d'authentification NTLM au DC ?",o:["LDAP","Netlogon","Kerberos","SMB"],a:1,e:"Netlogon, c'est-à-dire MS-NRPC. Le DC recalcule la réponse depuis NTDS.dit et répond true ou false."},
+{q:"Sur quel port écoute le KDC ?",o:["Le port 88","Le port 389","Le port 445","Le port 636"],a:0,e:"Le KDC, hébergé sur chaque contrôleur de domaine, écoute sur le port 88."},
+{q:"Quel port est utilisé par LDAPS ?",o:["Le port 389","Le port 443","Le port 636","Le port 3268"],a:2,e:"LDAP utilise le 389 et LDAPS, sa version chiffrée, le 636."},
+{q:"Avec la clé de quel compte le TGT est-il chiffré ?",o:["Le compte krbtgt","Le compte Administrator","Le compte du service visé","Le compte de l'utilisateur"],a:0,e:"Le TGT est chiffré avec la clé du compte krbtgt, ce qui explique la recommandation de rotation de ce compte."},
+{q:"Que contient le PAC d'un ticket Kerberos ?",o:["Le SID et les groupes de l'utilisateur","La clé de session et le challenge serveur","Le hash NT du compte de service","Le mot de passe chiffré du client"],a:0,e:"Le PAC transporte les informations d'autorisation : SID et appartenance aux groupes."},
+{q:"Quels comptes le Kerberoasting cible-t-il ?",o:["Les comptes disposant d'un SPN","Les comptes sans pré-authentification","Les comptes administrateurs du domaine","Les comptes avec délégation activée"],a:0,e:"Le ST demandé est chiffré avec la clé dérivée du mot de passe du compte porteur du SPN, donc cassable hors ligne. Les comptes sans pré-auth concernent l'AS-REP roasting."},
+{q:"Que faut-il posséder pour réaliser une attaque Pass-the-Hash ?",o:["Un hash NT","Une réponse NTLMv2","Un ticket Kerberos","Un mot de passe en clair"],a:0,e:"La réponse NTLMv2 ne permet pas le PtH : elle sert au relais. Le hash NT, lui, est directement rejouable."},
+{q:"À quoi une réponse NTLMv2 peut-elle servir ?",o:["À un NTLM relay","À un pass-the-hash","À un golden ticket","À une pré-authentification"],a:0,e:"La réponse NTLMv2 est relayable mais n'est pas un hash NT, donc elle ne permet pas le pass-the-hash."},
+{q:"Contrairement à NTLM, avec Kerberos le service :",o:["Ne contacte pas le contrôleur de domaine","Interroge le contrôleur à chaque connexion","Relaie l'authentification vers le KDC","Transmet le hash NT au domaine"],a:0,e:"Le service déchiffre lui-même le Service Ticket avec sa propre clé et lit le PAC, sans solliciter le DC."},
+{q:"Sur quel message repose l'authentification mutuelle dans Kerberos ?",o:["L'AS-REQ","L'AP-REP","Le TGS-REP","Le PAC"],a:1,e:"L'AP-REP est optionnel et permet au serveur de prouver à son tour qu'il connaît la clé de session."},
+{q:"Que virtualise un conteneur ?",o:["Des processus","Des composants matériels","Un système d'exploitation","Un réseau complet"],a:0,e:"Le conteneur virtualise des processus pour émuler un service ; la VM virtualise des composants pour émuler un OS."},
+{q:"Sur quel port un socket Docker exposé sans TLS écoute-t-il ?",o:["Le port 2375","Le port 5000","Le port 8080","Le port 6443"],a:0,e:"Le socket Docker sans TLS écoute sur 2375 ; le Docker Registry sur 5000."},
+{q:"Sur quel port écoute un Docker Registry ?",o:["Le port 2375","Le port 5000","Le port 3000","Le port 9000"],a:1,e:"Le registre Docker expose le port 5000 et constitue un vecteur de supply chain attack."},
+{q:"Dans le modèle de tiering, où placer les contrôleurs de domaine ?",o:["Tier -1","Tier 0","Tier 1","Tier 2"],a:1,e:"Le Tier 0 regroupe les composants qui contrôlent les identités : DC, autorité de certification, comptes Domain Admin."},
+{q:"Dans le modèle de tiering, où placer les hyperviseurs et sauvegardes hors AD ?",o:["Tier -1","Tier 0","Tier 1","Tier 2"],a:0,e:"Le Tier -1 est l'infrastructure qui héberge ou restaure les VM mais reste en dehors de l'AD."},
+{q:"Combien de comptes un SysAdmin in-chief devrait-il posséder ?",o:["Deux comptes","Trois comptes","Quatre comptes","Cinq comptes"],a:2,e:"Un compte T0, un T1, un T2 et son compte utilisateur standard sans privilège."},
+{q:"Que signifie le principe de sauvegarde 3-2-1 ?",o:["3 copies, 2 supports, 1 hors site","3 supports, 2 copies, 1 chiffrée","3 sites, 2 serveurs, 1 archive","3 copies, 2 sites, 1 immuable"],a:0,e:"Au moins trois copies, sur au moins deux supports différents, dont une au moins conservée hors site."},
+{q:"Un IDS est un équipement de sécurité :",o:["Passif","Actif","Hybride","Périmétrique"],a:0,e:"L'IDS détecte seulement ; c'est l'IPS qui bloque ou filtre activement le trafic malveillant."},
+{q:"Dans l'analogie du cours, à quoi correspond la payload ?",o:["À l'ogive du missile","Au missile lui-même","Au pas de tir du missile","Au système de guidage"],a:0,e:"L'exploit est le missile, la payload son ogive, c'est-à-dire la portion de code réalisant l'action malveillante."},
+{q:"À quelle obligation un pentester est-il soumis ?",o:["Une obligation de moyens","Une obligation de résultats","Une obligation de silence","Une obligation de conseil"],a:0,e:"Ne pas obtenir de compromission complète sur un OIV ou une entreprise du CAC 40 est normal, et même rassurant."},
+{q:"Dans quelles conditions une attaque MITM est-elle possible ?",o:["Uniquement sur les réseaux internes","Depuis n'importe quel accès Internet","Uniquement sur les réseaux sans fil","Uniquement depuis un contrôleur"],a:0,e:"On ne renifle pas le trafic Internet depuis chez soi : le MITM suppose d'être sur le réseau interne."},
+{q:"Quelle condition est indispensable à une attaque NTLM Relay ?",o:["Que la signature SMB soit désactivée","Que le compte relayé soit administrateur du DC","Que le trafic soit chiffré en TLS","Que les horloges soient synchronisées"],a:0,e:"Les protections contre le relais, dont la signature SMB ou LDAP, doivent être absentes ou désactivées."},
+{q:"Quelle est la valeur maximale de la probabilité d'exploitation dans la fiche vuln ?",o:["Probable","Possible","Quasi certaine","Très élevée"],a:2,e:"Invraisemblable, Improbable, Possible, Probable, Quasi certaine."},
+{q:"Quel protocole est exploité lors de l'énumération anonyme d'un Active Directory ?",o:["LDAP","SMB","RDP","HTTP"],a:0,e:"L'AD est un annuaire LDAP ; une énumération anonyme permet de lister utilisateurs, groupes et ordinateurs sans authentification."},
+{q:"Que signifie l'approche LOTL pour un attaquant ?",o:["Se fondre dans l'activité légitime","Exfiltrer les données du domaine ciblé","Désactiver les journaux système","Chiffrer les postes de travail"],a:0,e:"Living Off The Land : utiliser les outils déjà présents sur le SI pour rester silencieux et éviter la détection."}
+];
+const box=document.getElementById('qcm');
+let score=0,answered=0;
+document.getElementById('tot').textContent=QCM.length;
+QCM.forEach((item,i)=>{
+  const good=item.o[item.a];
+  const opts=item.o.map((t,k)=>({t,k})).sort(()=>Math.random()-0.5);
+  const d=document.createElement('div');d.className='qcm-item';
+  const h=document.createElement('div');h.className='qtxt';
+  h.innerHTML='<span class="num">Q'+(i+1)+'.</span>'+item.q;
+  d.appendChild(h);
+  const ex=document.createElement('div');ex.className='expl';
+  ex.innerHTML='<b>Réponse : '+good.replace(/\\/g,'\\')+'</b> — '+item.e;
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.className='opt';b.type='button';
+    b.textContent=o.t;
+    b.onclick=()=>{
+      if(d.dataset.done)return;
+      d.dataset.done='1';answered++;
+      d.querySelectorAll('.opt').forEach(x=>{
+        x.disabled=true;
+        if(x.textContent===good)x.classList.add('good');
+      });
+      if(o.k!==item.a)b.classList.add('bad');else score++;
+      ex.classList.add('show');
+      document.getElementById('sc').textContent=score;
+      document.getElementById('pct').textContent=answered+' répondues · '+Math.round(score/answered*100)+' %';
+    };
+    d.appendChild(b);
+  });
+  d.appendChild(ex);
+  box.appendChild(d);
+});
+</script>
+</body>
+</html>
